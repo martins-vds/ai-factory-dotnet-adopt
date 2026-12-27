@@ -1,0 +1,41 @@
+epic: 4
+scope: slice-epic-descendants
+generated_by: reconcile_epic.py (ADR-0049)
+issues:
+- number: 5
+  disposition: completed
+  pull_requests:
+  - 7
+  returns:
+  - .migration/returns/5.afs-analyst.yaml
+- number: 9
+  disposition: completed
+  pull_requests:
+  - 10
+  returns:
+  - .migration/returns/9.afs-planner.yaml
+- number: 12
+  disposition: completed
+  pull_requests:
+  - 16
+  returns:
+  - .migration/returns/ABR-301.afs-characterizer.yaml
+- number: 13
+  disposition: completed
+  pull_requests:
+  - 25
+  returns:
+  - .migration/returns/ABR-302.afs-migrator.yaml
+- number: 14
+  disposition: completed
+  pull_requests:
+  - 27
+  returns:
+  - .migration/returns/ABR-303.afs-verifier.yaml
+- number: 15
+  disposition: completed
+  pull_requests:
+  - 29
+  returns:
+  - .migration/returns/ABR-304.afs-program-orchestrator.yaml
+  - .migration/returns/ABR-304.afs-auditor.yaml

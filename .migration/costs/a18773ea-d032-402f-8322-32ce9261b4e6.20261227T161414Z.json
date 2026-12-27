@@ -1,0 +1,2111 @@
+{
+  "activity": [
+    {
+      "at": "2026-12-27T15:40:19.831Z",
+      "detail": "rtk git status --short; gh api repos/martins-vds/ai-factory-dotnet-adopt/actions/permissions --jq .enabled",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T15:40:24.970Z",
+      "detail": "gh pr checks 10 --repo martins-vds/ai-factory-dotnet-adopt --watch --interval 20",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T15:43:11.933Z",
+      "detail": "gh run view 52131706469 --repo martins-vds/ai-factory-dotnet-adopt --job 161199957170 --log-failed",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T15:43:19.680Z",
+      "detail": "python .migration/harness/tools/afs-cost-hook --help; rtk git status --short; gh pr checks 10 --repo martins-vds/ai-fact\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T15:43:19.680Z",
+      "detail": "rtk ls .github/hooks; rtk grep -n 'cost-hook|session.record|ADR-0082' .github/hooks .migration/harness/tools/afs-worker \u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T15:43:24.722Z",
+      "detail": "/home/vinima/repos/ai-factory-dotnet-adopt/.github/hooks/afs-cost.json",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-27T15:43:24.723Z",
+      "detail": "python -c 'import os; print(\"\\n\".join(k for k in os.environ if \"SESSION\" in k or \"COPILOT\" in k))'; rtk ls -la ~/.copilo\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T15:43:41.375Z",
+      "tool": "apply_patch"
+    },
+    {
+      "at": "2026-12-27T15:43:44.020Z",
+      "detail": "python .migration/harness/tools/validate.py .migration; rtk git add .migration/handoffs/9.md .migration/returns/9.afs-pl\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T15:43:47.895Z",
+      "detail": "rtk git status --short; rtk git add .migration/evidence/finish-check/manual-9-afs-planner.json; rtk git commit -m 'Recor\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T15:43:53.987Z",
+      "detail": "rtk gh pr edit 10 --repo martins-vds/ai-factory-dotnet-adopt --body 'Planner draft for ticket #9 under epic #4. Proposes\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T15:43:57.805Z",
+      "detail": "sleep 15; rtk gh pr checks 10 --repo martins-vds/ai-factory-dotnet-adopt --watch --interval 20",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T15:46:59.882Z",
+      "tool": "update_todo"
+    },
+    {
+      "at": "2026-12-27T15:47:09.558Z",
+      "detail": "rtk bash -lc 'gh pr view 10 --repo martins-vds/ai-factory-dotnet-adopt --json number,title,state,isDraft,url,mergeStateS\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T15:47:09.559Z",
+      "detail": "rtk bash -lc 'gh pr checks 10 --repo martins-vds/ai-factory-dotnet-adopt --json name,state,link 2>/dev/null | jq -r '\\''\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T15:47:09.559Z",
+      "detail": "rtk bash -lc 'git --no-pager fetch origin --prune --quiet && git --no-pager switch main >/dev/null 2>&1 || true; git --n\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T15:47:09.559Z",
+      "detail": ".migration/handoffs/*",
+      "tool": "glob"
+    },
+    {
+      "at": "2026-12-27T15:47:09.559Z",
+      "detail": ".migration/costs/*.json",
+      "tool": "glob"
+    },
+    {
+      "at": "2026-12-27T15:47:15.157Z",
+      "detail": "rtk bash -lc 'gh api repos/martins-vds/ai-factory-dotnet-adopt/actions/jobs/161201427954/log 2>/dev/null | tail -80'",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T15:47:15.157Z",
+      "detail": "/home/vinima/repos/ai-factory-dotnet-adopt/.migration/handoffs/9.md",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-27T15:47:15.158Z",
+      "detail": "rtk bash -lc 'git switch afs/planner-9-adoption-plan && git --no-pager status --short --branch && git --no-pager log -3 \u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T15:47:15.158Z",
+      "detail": "rtk bash -lc 'gh pr view 10 --repo martins-vds/ai-factory-dotnet-adopt --json headRefName,files,body'",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T15:47:20.008Z",
+      "detail": "/home/vinima/repos/ai-factory-dotnet-adopt/.migration/handoffs/9.md",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-27T15:47:20.008Z",
+      "detail": "/home/vinima/repos/ai-factory-dotnet-adopt/.migration/returns/9.afs-planner.yaml",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-27T15:47:20.009Z",
+      "detail": "rtk bash -lc 'git --no-pager show --stat --oneline 4563ee7 && git --no-pager ls-tree -r --name-only HEAD | grep \"^\\.migr\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T15:47:20.009Z",
+      "detail": "rtk bash -lc 'python .migration/harness/tools/validate.py .migration && python .migration/harness/tools/afs-preflight'",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T15:47:28.151Z",
+      "detail": "rtk bash -lc 'git add .migration/costs/a18773ea-d032-402f-8322-32ce9261b4e6.20261227T154703Z.json .migration/evidence/fi\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T15:47:33.571Z",
+      "detail": "rtk bash -lc 'gh pr checks 10 --repo martins-vds/ai-factory-dotnet-adopt --watch --interval 10'",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T15:47:38.935Z",
+      "detail": "rtk bash -lc 'gh pr view 10 --repo martins-vds/ai-factory-dotnet-adopt --json state,isDraft,url,statusCheckRollup'",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T15:47:38.935Z",
+      "detail": "rtk bash -lc 'gh run list --repo martins-vds/ai-factory-dotnet-adopt --branch afs/planner-9-adoption-plan --limit 5 --js\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T15:47:38.935Z",
+      "detail": "rtk bash -lc 'git --no-pager status --short --branch'",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T15:47:43.356Z",
+      "detail": "rtk bash -lc 'gh pr checks 10 --repo martins-vds/ai-factory-dotnet-adopt --watch --interval 10'",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T15:50:13.493Z",
+      "detail": "rtk bash -lc 'gh pr checks 10 --repo martins-vds/ai-factory-dotnet-adopt --json name,state,link 2>/dev/null | jq -r '\\''\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T15:50:18.466Z",
+      "detail": "rtk bash -lc 'gh issue comment 4 --repo martins-vds/ai-factory-dotnet-adopt --body \"Planner draft PR is open: martins-vd\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T15:54:31.282Z",
+      "detail": "rtk bash -lc 'gh issue view 11 --repo martins-vds/ai-factory-dotnet-adopt --json number,title,state,body,comments,url'",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T15:54:31.283Z",
+      "detail": "rtk bash -lc 'gh issue view 4 --repo martins-vds/ai-factory-dotnet-adopt --json number,body,url'",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T15:54:31.283Z",
+      "detail": "rtk bash -lc 'gh pr view 10 --repo martins-vds/ai-factory-dotnet-adopt --json number,state,isDraft,url,headRefName,body,\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T15:54:31.283Z",
+      "detail": "rtk bash -lc 'git --no-pager status --short --branch && git --no-pager branch --list afs/planner-9-adoption-plan'",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T15:54:31.284Z",
+      "detail": ".migration/plan/*",
+      "tool": "glob"
+    },
+    {
+      "at": "2026-12-27T15:54:40.491Z",
+      "tool": "task"
+    },
+    {
+      "at": "2026-12-27T15:54:43.747Z",
+      "tool": "skill"
+    },
+    {
+      "at": "2026-12-27T15:54:46.756Z",
+      "tool": "skill"
+    },
+    {
+      "at": "2026-12-27T15:54:51.730Z",
+      "tool": "update_todo"
+    },
+    {
+      "at": "2026-12-27T15:54:51.730Z",
+      "detail": "git status --short --branch && git rev-parse --show-toplevel && git rev-parse --is-shallow-repository && git branch --sh\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T15:54:51.730Z",
+      "detail": "gh issue view 9 --repo martins-vds/ai-factory-dotnet-adopt --json number,title,body,state,url,labels,comments && gh issu\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T15:55:00.021Z",
+      "tool": "update_todo"
+    },
+    {
+      "at": "2026-12-27T15:55:00.022Z",
+      "detail": "python .migration/harness/tools/check_inputs.py <<'TICKET' ## Ticket: ADOPT-02 Planner Produce the operator-approval dra\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T15:55:00.022Z",
+      "detail": "git fetch origin afs/planner-9-adoption-plan && rtk git status --short --branch && git branch -avv && gh pr view 10 --re\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T15:55:00.023Z",
+      "detail": "rg --files .github .migration | rg 'afs-planner|plan/(bookcatalog|adopt)|slices/|returns/9\\.afs-planner|handoffs/9\\.md|a\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T15:55:04.874Z",
+      "detail": "git ls-tree -r --name-only origin/afs/planner-9-adoption-plan -- .migration/evidence/runs/9.md .migration/costs && git s\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T15:55:09.764Z",
+      "detail": "git stash push -u -m 'preserve setup probe journal before branch switch' -- .migration/evidence/runs/9.md && git switch \u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T15:55:12.213Z",
+      "detail": "/home/vinima/repos/ai-factory-dotnet-adopt/.github/agents/afs-planner.agent.md",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-27T15:55:12.214Z",
+      "detail": "/home/vinima/repos/ai-factory-dotnet-adopt/.migration/plan/bookcatalog-read.md",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-27T15:55:12.215Z",
+      "detail": "/home/vinima/repos/ai-factory-dotnet-adopt/.migration/plan/bookcatalog-write.md",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-27T15:55:12.215Z",
+      "detail": "/home/vinima/repos/ai-factory-dotnet-adopt/.migration/returns/9.afs-planner.yaml",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-27T15:55:12.216Z",
+      "detail": "/home/vinima/repos/ai-factory-dotnet-adopt/.migration/handoffs/9.md",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-27T15:55:12.216Z",
+      "detail": "git stash show -p --include-untracked stash@{0} && rtk git show HEAD:.migration/evidence/runs/9.md | tail -n 40 && rtk g\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T15:55:17.155Z",
+      "detail": "git ls-files .migration/plan .migration/slices .migration/returns .migration/handoffs .migration/adoption*",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T15:55:17.155Z",
+      "detail": "/home/vinima/repos/ai-factory-dotnet-adopt/.github/skills/afs-migration-contract/references/adoption.md",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-27T15:55:17.155Z",
+      "detail": "/home/vinima/repos/ai-factory-dotnet-adopt/.migration/plan/adopt-book-reads.md",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-27T15:55:17.156Z",
+      "detail": "/home/vinima/repos/ai-factory-dotnet-adopt/.migration/plan/adopt-book-writes.md",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-27T15:55:17.156Z",
+      "detail": "/home/vinima/repos/ai-factory-dotnet-adopt/.migration/plan/adopt-book-reads.tickets.yaml",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-27T15:55:17.156Z",
+      "detail": "/home/vinima/repos/ai-factory-dotnet-adopt/.migration/plan/adopt-book-writes.tickets.yaml",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-27T15:55:17.156Z",
+      "detail": "/home/vinima/repos/ai-factory-dotnet-adopt/.migration/adoption.yaml",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-27T15:55:29.172Z",
+      "tool": "skill"
+    },
+    {
+      "at": "2026-12-27T15:55:43.131Z",
+      "tool": "apply_patch"
+    },
+    {
+      "at": "2026-12-27T15:55:45.524Z",
+      "tool": "apply_patch"
+    },
+    {
+      "at": "2026-12-27T15:55:49.907Z",
+      "detail": "git stash drop stash@{0} && python .migration/harness/tools/validate.py .migration && python -c 'import yaml; from pathl\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T15:55:49.907Z",
+      "detail": "rtk ls .migration/harness/tools | grep -E 'afs-(gates|preflight|finish-check)|check_plan|validate'",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T15:55:55.383Z",
+      "tool": "update_todo"
+    },
+    {
+      "at": "2026-12-27T15:55:56.506Z",
+      "detail": "python .migration/harness/tools/afs-gates --ticket 9 --base origin/main",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T15:56:11.981Z",
+      "detail": "python .migration/harness/tools/afs-finish-check --help",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T15:56:11.982Z",
+      "detail": "python .migration/harness/tools/afs-preflight --help",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T15:56:11.982Z",
+      "detail": "rtk git status --short --branch && rtk git diff --check && rtk git diff --stat && rtk tail -n 12 .migration/evidence/run\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T15:56:24.236Z",
+      "tool": "apply_patch"
+    },
+    {
+      "at": "2026-12-27T15:56:31.681Z",
+      "tool": "apply_patch"
+    },
+    {
+      "at": "2026-12-27T15:56:41.131Z",
+      "detail": "date -u +%Y-%m-%dT%H:%M:%SZ && gh issue view 4 --repo martins-vds/ai-factory-dotnet-adopt --json number,title,body,comme\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T15:56:41.131Z",
+      "detail": "rtk git diff --check && rtk git status --short --branch && rtk git diff --name-only && rtk git diff -- .migration/return\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T15:57:00.847Z",
+      "tool": "apply_patch"
+    },
+    {
+      "at": "2026-12-27T15:57:04.189Z",
+      "detail": "python .migration/harness/tools/validate.py .migration && rtk git diff --check && ! rtk rg -n -i 'reconcil|acceptance.*b\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T15:57:08.166Z",
+      "detail": "rtk rg -n -i 'reconcil|snapshot/mapping question|until resolved|acceptance (is|remains) blocked|blocked on the operator|\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T15:57:09.973Z",
+      "detail": "python .migration/harness/tools/afs-finish-check --ticket 9 --role afs-planner",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T15:57:14.560Z",
+      "detail": "python .migration/harness/tools/afs-preflight --base origin/main",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T15:57:22.951Z",
+      "detail": "rtk git status --short --branch && rtk git log -2 --oneline && rtk find .migration/evidence/finish-check -maxdepth 1 -ty\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T15:57:25.391Z",
+      "detail": "/home/vinima/repos/ai-factory-dotnet-adopt/.migration/evidence/finish-check/manual-9-afs-planner.json",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-27T15:57:25.391Z",
+      "detail": "/home/vinima/repos/ai-factory-dotnet-adopt/.migration/handoffs/9.md",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-27T15:57:30.307Z",
+      "tool": "apply_patch"
+    },
+    {
+      "at": "2026-12-27T15:57:32.812Z",
+      "detail": "python .migration/harness/tools/afs-finish-check --ticket 9 --role afs-planner && python .migration/harness/tools/valida\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T15:57:37.489Z",
+      "detail": "rtk git add .migration/handoffs/9.md && rtk git commit -m 'Refresh Planner handoff after operator rulings' && python .mi\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T15:57:43.629Z",
+      "detail": "rtk git status --short --branch && rtk git diff --stat && rtk git diff -- .migration/evidence/finish-check/manual-9-afs-\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T15:57:46.135Z",
+      "detail": "rtk git add .migration/evidence/finish-check/manual-9-afs-planner.json && rtk git commit -m 'Record Planner finish-check\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T15:57:54.707Z",
+      "detail": "rtk git push origin afs/planner-9-adoption-plan && gh pr edit 10 --repo martins-vds/ai-factory-dotnet-adopt --body 'Plan\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T15:58:03.275Z",
+      "detail": "gh pr checks 10 --repo martins-vds/ai-factory-dotnet-adopt --watch --interval 20",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T16:01:05.935Z",
+      "tool": "read_bash"
+    },
+    {
+      "at": "2026-12-27T16:01:13.665Z",
+      "tool": "update_todo"
+    },
+    {
+      "at": "2026-12-27T16:01:13.665Z",
+      "detail": "rtk gh run view 52133870578 --repo martins-vds/ai-factory-dotnet-adopt --log-failed",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T16:01:21.258Z",
+      "detail": "gh run view --job 161206827291 --repo martins-vds/ai-factory-dotnet-adopt --log | tail -n 60",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T16:01:21.259Z",
+      "detail": "gh run view --job 161206826467 --repo martins-vds/ai-factory-dotnet-adopt --log | tail -n 60",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T16:01:21.259Z",
+      "detail": "gh run view --job 161206827525 --repo martins-vds/ai-factory-dotnet-adopt --log | tail -n 60",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T16:01:21.259Z",
+      "detail": "gh run view --job 161206826924 --repo martins-vds/ai-factory-dotnet-adopt --log | tail -n 60",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T16:01:21.259Z",
+      "detail": "gh run view --job 161206827185 --repo martins-vds/ai-factory-dotnet-adopt --log | tail -n 60",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T16:01:21.260Z",
+      "detail": "gh run view --job 161206826665 --repo martins-vds/ai-factory-dotnet-adopt --log | tail -n 60",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T16:01:26.540Z",
+      "detail": "gh run view 52133870578 --repo martins-vds/ai-factory-dotnet-adopt --json name,workflowName,status,conclusion,headSha,jo\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T16:01:26.540Z",
+      "detail": "gh api repos/martins-vds/ai-factory-dotnet-adopt/actions/runs/52133870578/jobs --jq '.jobs[] | select(.conclusion == \"fa\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T16:01:26.541Z",
+      "detail": "gh run list --repo martins-vds/ai-factory-dotnet-adopt --branch afs/planner-9-adoption-plan --limit 5 --json databaseId,\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T16:01:31.378Z",
+      "detail": "gh pr checks 10 --repo martins-vds/ai-factory-dotnet-adopt",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T16:01:31.379Z",
+      "detail": "gh run view 52133872977 --repo martins-vds/ai-factory-dotnet-adopt --json status,conclusion,headSha,jobs",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T16:01:31.379Z",
+      "detail": "gh pr view 10 --repo martins-vds/ai-factory-dotnet-adopt --json headRefName,headRefOid,statusCheckRollup",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T16:01:39.518Z",
+      "detail": "rtk git status --short --branch && rtk git log -3 --oneline",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T16:01:39.519Z",
+      "detail": "rtk gh pr checks 10 --repo martins-vds/ai-factory-dotnet-adopt && gh pr view 10 --repo martins-vds/ai-factory-dotnet-ado\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T16:01:39.519Z",
+      "tool": "update_todo"
+    },
+    {
+      "at": "2026-12-27T16:01:53.420Z",
+      "detail": "rtk bash -lc 'gh pr checks 10 --repo martins-vds/ai-factory-dotnet-adopt --json name,state,link 2>/dev/null | jq -r '\\''\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T16:01:56.893Z",
+      "detail": "rtk bash -lc 'gh pr view 10 --repo martins-vds/ai-factory-dotnet-adopt --json state,isDraft,url,headRefName,statusCheckR\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T16:13:02.847Z",
+      "detail": "/home/vinima/repos/ai-factory-dotnet-adopt/.migration/plan/adopt-book-reads.tickets.yaml",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-27T16:13:02.847Z",
+      "detail": "/home/vinima/repos/ai-factory-dotnet-adopt/.migration/plan/adopt-book-reads.md",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-27T16:13:02.848Z",
+      "detail": "/home/vinima/repos/ai-factory-dotnet-adopt/.migration/slices/adopt-book-reads.yaml",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-27T16:13:02.855Z",
+      "detail": "rtk bash -lc 'gh issue view 4 --repo martins-vds/ai-factory-dotnet-adopt --json number,title,state,body,url,subIssues &&\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T16:13:02.856Z",
+      "detail": "rtk bash -lc 'shallow=$(git rev-parse --is-shallow-repository) || exit 1; if [ \"$shallow\" = true ]; then git fetch --uns\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T16:13:02.856Z",
+      "detail": "rtk bash -lc 'command -v afs-where || find .migration/harness/tools -maxdepth 1 -iname \"*where*\" -print'",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T16:13:09.947Z",
+      "detail": "/home/vinima/repos/ai-factory-dotnet-adopt/.github/agents/afs-characterizer.agent.md",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-27T16:13:09.947Z",
+      "detail": "rtk bash -lc '.migration/harness/tools/afs-where afs-characterizer'",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T16:13:09.947Z",
+      "detail": "rtk bash -lc 'git --no-pager status --short --branch && git rev-parse --is-shallow-repository && git rev-parse HEAD && g\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T16:13:09.948Z",
+      "detail": "rtk bash -lc 'gh issue view 6 --repo martins-vds/ai-factory-dotnet-adopt --json state,comments'",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T16:13:09.948Z",
+      "detail": "rtk bash -lc 'gh issue view 11 --repo martins-vds/ai-factory-dotnet-adopt --json state'",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T16:13:18.183Z",
+      "detail": "rtk bash -lc 'gh label list --repo martins-vds/ai-factory-dotnet-adopt --limit 100 --json name --jq \"map(.name) | .[]\"'",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T16:13:23.249Z",
+      "detail": "rtk bash -lc 'gh issue create --repo martins-vds/ai-factory-dotnet-adopt --parent 4 --title \"ABR-301: Characterize book \u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T16:13:30.365Z",
+      "detail": "rtk bash -lc 'cat > /tmp/abr-301.md <<'\"'\"'EOF'\"'\"' ## Parent martins-vds/ai-factory-dotnet-adopt#4 ## What to build Cha\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T16:13:36.501Z",
+      "detail": "rtk bash -lc 'cat > /tmp/abr-302.md <<'\"'\"'EOF'\"'\"' ## Parent martins-vds/ai-factory-dotnet-adopt#4 ## What to build Ver\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T16:13:41.900Z",
+      "detail": "rtk bash -lc 'cat > /tmp/abr-303.md <<'\"'\"'EOF'\"'\"' ## Parent martins-vds/ai-factory-dotnet-adopt#4 ## What to build Ind\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T16:13:46.932Z",
+      "detail": "rtk bash -lc 'cat > /tmp/abr-304.md <<'\"'\"'EOF'\"'\"' ## Parent martins-vds/ai-factory-dotnet-adopt#4 ## What to build Acc\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T16:13:53.716Z",
+      "detail": "rtk bash -lc 'afs-dispatch-cloud --help'",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T16:13:53.716Z",
+      "detail": "rtk bash -lc 'for n in 12 13 14 15; do gh issue view \"$n\" --repo martins-vds/ai-factory-dotnet-adopt --json number,title\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T16:13:53.717Z",
+      "detail": "rtk bash -lc 'gh api repos/martins-vds/ai-factory-dotnet-adopt/issues/13/timeline --jq \".[] | select(.event==\\\"blocked_b\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T16:14:01.763Z",
+      "detail": "rtk bash -lc 'gh issue view 4 --repo martins-vds/ai-factory-dotnet-adopt --json subIssues'",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T16:14:01.763Z",
+      "detail": "rtk bash -lc 'gh issue view 13 --repo martins-vds/ai-factory-dotnet-adopt --json body'",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T16:14:01.763Z",
+      "detail": "rtk bash -lc 'gh api repos/martins-vds/ai-factory-dotnet-adopt/issues/13/dependencies/blocked_by'",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T16:14:04.410Z",
+      "detail": "rtk bash -lc 'afs-dispatch-cloud afs-characterizer --issue 12'",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T20:16:42.563Z",
+      "tool": "skill"
+    },
+    {
+      "at": "2026-12-27T20:16:42.563Z",
+      "tool": "skill"
+    },
+    {
+      "at": "2026-12-27T20:16:42.564Z",
+      "tool": "skill"
+    },
+    {
+      "at": "2026-12-27T20:16:42.564Z",
+      "tool": "skill"
+    },
+    {
+      "at": "2026-12-27T20:16:47.878Z",
+      "detail": "rtk bash -lc 'shallow=$(git rev-parse --is-shallow-repository) || exit 1; if [ \"$shallow\" = true ]; then git fetch --uns\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T20:16:47.879Z",
+      "detail": "rtk bash -lc 'python .migration/harness/tools/validate.py .migration && python .migration/harness/tools/check_runtime.py\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T20:16:47.879Z",
+      "detail": "rtk bash -lc 'cat <<'\"'\"'EOF'\"'\"' | python .migration/harness/tools/check_inputs.py Acceptance ticket ABR-304: .migratio\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T20:16:47.879Z",
+      "detail": "rtk bash -lc 'gh issue view 15 --repo martins-vds/ai-factory-dotnet-adopt --json number,title,state,body,url,subIssues &\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T20:16:47.880Z",
+      "detail": "rtk bash -lc 'gh workflow list --repo martins-vds/ai-factory-dotnet-adopt'",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T20:16:57.923Z",
+      "detail": ".github/workflows/*acceptance*",
+      "tool": "glob"
+    },
+    {
+      "at": "2026-12-27T20:16:57.923Z",
+      "detail": "rtk bash -lc 'python .migration/harness/tools/afs-acceptance --help'",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T20:16:57.923Z",
+      "detail": "rtk bash -lc 'gh issue view 15 --repo martins-vds/ai-factory-dotnet-adopt --json state,body,subIssues,labels,assignees'",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T20:16:57.923Z",
+      "detail": "rtk bash -lc 'git --no-pager log -1 --oneline --decorate && git --no-pager status --short --branch && gh run list --repo\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T20:16:57.923Z",
+      "detail": ".migration/evidence/acceptance-runs/*",
+      "tool": "glob"
+    },
+    {
+      "at": "2026-12-27T20:16:57.923Z",
+      "detail": ".migration/returns/*",
+      "tool": "glob"
+    },
+    {
+      "at": "2026-12-27T20:17:06.907Z",
+      "detail": "/home/vinima/repos/ai-factory-dotnet-adopt/.github/workflows/afs-acceptance.yml",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-27T20:17:06.907Z",
+      "detail": "/home/vinima/repos/ai-factory-dotnet-adopt/.migration/returns/ABR-301.afs-characterizer.yaml",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-27T20:17:06.907Z",
+      "detail": "/home/vinima/repos/ai-factory-dotnet-adopt/.migration/returns/ABR-302.afs-migrator.yaml",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-27T20:17:06.908Z",
+      "detail": "/home/vinima/repos/ai-factory-dotnet-adopt/.migration/returns/ABR-303.afs-verifier.yaml",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-27T20:17:06.908Z",
+      "detail": "rtk bash -lc 'rg -n \"afs-acceptance|workflow_dispatch|acceptance-ticket|ticket:\" .github/workflows/afs-acceptance.yml .m\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T20:17:11.245Z",
+      "detail": "rtk bash -lc 'gh workflow run \"AFS acceptance gates\" --repo martins-vds/ai-factory-dotnet-adopt --ref main -f ticket=ABR\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T20:17:20.417Z",
+      "detail": "rtk bash -lc 'gh run watch 52165606704 --repo martins-vds/ai-factory-dotnet-adopt --exit-status --interval 20'",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T20:17:20.417Z",
+      "detail": "rtk bash -lc 'python .migration/harness/tools/afs-acceptance fetch --help && python .migration/harness/tools/afs-accepta\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T20:17:20.418Z",
+      "detail": "rtk bash -lc 'python .migration/harness/tools/reconcile_epic.py --help'",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T20:17:20.419Z",
+      "detail": "rtk bash -lc '.migration/harness/tools/afs-where afs-auditor'",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T20:17:23.179Z",
+      "detail": "/home/vinima/repos/ai-factory-dotnet-adopt/.github/agents/afs-auditor.agent.md",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-27T20:17:23.179Z",
+      "detail": "rtk bash -lc 'python .migration/harness/tools/afs-worktree --help'",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T20:17:23.180Z",
+      "detail": "/home/vinima/repos/ai-factory-dotnet-adopt/.github/skills/afs-migration-contract/references/gates.md",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-27T20:17:23.180Z",
+      "detail": "rtk bash -lc 'gh run view 52165606704 --repo martins-vds/ai-factory-dotnet-adopt --json status,conclusion,headSha,attemp\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T20:17:36.539Z",
+      "tool": "session_store_sql"
+    },
+    {
+      "at": "2026-12-27T20:17:36.539Z",
+      "detail": "rtk bash -lc 'python .migration/harness/tools/afs-acceptance run --help && python .migration/harness/tools/afs-worktree \u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T20:17:36.539Z",
+      "detail": "rtk bash -lc 'gh run view 52165606704 --repo martins-vds/ai-factory-dotnet-adopt --json status,conclusion,jobs,headSha,a\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T20:17:43.571Z",
+      "detail": "/home/vinima/repos/ai-factory-dotnet-adopt/.migration/harness/tools/afs-worktree",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-27T20:17:43.572Z",
+      "detail": "rtk bash -lc 'gh run view 52165606704 --repo martins-vds/ai-factory-dotnet-adopt --json status,conclusion,jobs,headSha,a\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T20:17:43.572Z",
+      "tool": "session_store_sql"
+    },
+    {
+      "at": "2026-12-27T20:17:49.970Z",
+      "detail": "rtk bash -lc 'python .migration/harness/tools/afs-worktree add /tmp/afs-auditor-abr304-52165606704 --commit b99061255908\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T20:17:59.734Z",
+      "tool": "read_bash"
+    },
+    {
+      "at": "2026-12-27T20:17:59.735Z",
+      "detail": "rtk bash -lc 'python .migration/harness/tools/reconcile_epic.py --repo martins-vds/ai-factory-dotnet-adopt --epic 4 --dr\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T20:17:59.735Z",
+      "detail": "rtk bash -lc 'git status --short --branch && gh run view 52165606704 --repo martins-vds/ai-factory-dotnet-adopt --json s\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T20:18:32.204Z",
+      "tool": "read_bash"
+    },
+    {
+      "at": "2026-12-27T20:18:32.204Z",
+      "tool": "read_bash"
+    },
+    {
+      "at": "2026-12-27T20:18:32.205Z",
+      "detail": "rtk bash -lc 'gh run view 52165606704 --repo martins-vds/ai-factory-dotnet-adopt --json status,conclusion,jobs --jq \"[.j\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T20:19:08.483Z",
+      "detail": "rtk bash -lc 'gh run view 52165606704 --repo martins-vds/ai-factory-dotnet-adopt --json status,conclusion,jobs --jq \"[.j\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T20:19:15.903Z",
+      "detail": "rtk bash -lc 'gh run view 52165606704 --repo martins-vds/ai-factory-dotnet-adopt --json status,conclusion,jobs --jq \"[.j\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T20:19:19.874Z",
+      "tool": "read_bash"
+    },
+    {
+      "at": "2026-12-27T20:20:21.479Z",
+      "tool": "read_bash"
+    },
+    {
+      "at": "2026-12-27T20:22:23.336Z",
+      "detail": "rtk bash -lc 'gh run view 52165606704 --repo martins-vds/ai-factory-dotnet-adopt --json status,conclusion,jobs --jq \"[.j\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T20:22:32.418Z",
+      "detail": "mutation|spec|graph|AFS-RESULT|subprocess",
+      "tool": "rg"
+    },
+    {
+      "at": "2026-12-27T20:22:32.419Z",
+      "detail": "rtk bash -lc 'gh run view 52165606704 --repo martins-vds/ai-factory-dotnet-adopt --json jobs --jq \"[.jobs[] | select(.na\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T20:22:32.419Z",
+      "detail": "rtk bash -lc 'gh issue view 4 --repo martins-vds/ai-factory-dotnet-adopt --json subIssues --jq \".subIssues.nodes[] | [.n\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T20:22:42.362Z",
+      "detail": "rtk bash -lc 'gh run view 52165606704 --repo martins-vds/ai-factory-dotnet-adopt --json status,conclusion,jobs --jq \"[.j\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T20:22:49.558Z",
+      "detail": "rtk bash -lc 'gh run view 52165606704 --repo martins-vds/ai-factory-dotnet-adopt --json status,conclusion,jobs --jq \"[.j\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T20:22:53.745Z",
+      "tool": "read_bash"
+    },
+    {
+      "at": "2026-12-27T20:24:55.440Z",
+      "detail": "rtk bash -lc 'gh run view 52165606704 --repo martins-vds/ai-factory-dotnet-adopt --json jobs --jq \".jobs[] | select(.nam\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T20:24:59.032Z",
+      "detail": "rtk bash -lc 'gh run view 52165606704 --repo martins-vds/ai-factory-dotnet-adopt --job 161309662281 --log 2>&1 | rg \"AFS\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T20:25:02.823Z",
+      "detail": "rtk bash -lc 'gh run view 52165606704 --repo martins-vds/ai-factory-dotnet-adopt --json jobs --jq \".jobs[] | select(.nam\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T20:25:11.018Z",
+      "detail": "rtk bash -lc 'git switch -c afs/acceptance-abr-304'",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T20:25:14.347Z",
+      "detail": "rtk bash -lc 'gh run view 52165606704 --repo martins-vds/ai-factory-dotnet-adopt --json status,conclusion,jobs --jq \"[.j\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T20:25:18.283Z",
+      "tool": "read_bash"
+    },
+    {
+      "at": "2026-12-27T20:27:20.578Z",
+      "detail": "rtk bash -lc 'gh run view 52165606704 --repo martins-vds/ai-factory-dotnet-adopt --json jobs --jq \".jobs[] | select(.nam\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T20:27:26.699Z",
+      "detail": "rtk bash -lc 'gh run view 52165606704 --repo martins-vds/ai-factory-dotnet-adopt --json status,conclusion,jobs --jq \"[.j\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T20:27:29.701Z",
+      "tool": "read_bash"
+    },
+    {
+      "at": "2026-12-27T20:28:36.696Z",
+      "detail": "rtk bash -lc 'gh run view 52165606704 --repo martins-vds/ai-factory-dotnet-adopt --json status,conclusion,jobs --jq \"[.j\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T20:28:39.489Z",
+      "tool": "read_bash"
+    },
+    {
+      "at": "2026-12-27T20:28:42.544Z",
+      "detail": "rtk bash -lc 'gh run view 52165606704 --repo martins-vds/ai-factory-dotnet-adopt --json status,conclusion,headSha,attemp\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T20:28:42.544Z",
+      "detail": "rtk bash -lc 'git ls-remote origin refs/heads/afs/acceptance/52165606704-1'",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T20:28:47.456Z",
+      "detail": "rtk bash -lc 'python .migration/harness/tools/afs-acceptance fetch --run-id 52165606704 --attempt 1 --dest .migration/ru\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T20:28:51.222Z",
+      "detail": ".migration/runs/acceptance-52165606704-1/**/*",
+      "tool": "glob"
+    },
+    {
+      "at": "2026-12-27T20:28:51.223Z",
+      "detail": "rtk bash -lc 'find .migration/runs/acceptance-52165606704-1 -maxdepth 3 -type f -printf \"%p %s bytes\\n\" | sort'",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T20:28:51.223Z",
+      "detail": "rtk bash -lc 'python - <<'\"'\"'PY'\"'\"' import json from pathlib import Path p=Path(\".migration/runs/acceptance-5216560670\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T20:30:12.531Z",
+      "detail": "rtk bash -lc 'python .migration/harness/tools/afs-worktree remove /tmp/afs-auditor-abr304-52165606704 && git switch main\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T20:30:26.556Z",
+      "tool": "task"
+    },
+    {
+      "at": "2026-12-27T20:30:29.331Z",
+      "tool": "skill"
+    },
+    {
+      "at": "2026-12-27T20:30:30.285Z",
+      "tool": "skill"
+    },
+    {
+      "at": "2026-12-27T20:30:37.795Z",
+      "detail": "cd /tmp/afs-auditor-abr304-52165606704 && printf '%s\\n' '--- checkout ---' && git status --short --branch && git rev-par\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T20:30:44.534Z",
+      "tool": "skill"
+    },
+    {
+      "at": "2026-12-27T20:30:45.941Z",
+      "detail": "cd /tmp/afs-auditor-abr304-52165606704 && python .migration/harness/tools/check_graph_fresh.py --require source && pytho\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T20:30:47.785Z",
+      "tool": "skill"
+    },
+    {
+      "at": "2026-12-27T20:30:49.582Z",
+      "tool": "skill"
+    },
+    {
+      "at": "2026-12-27T20:30:54.986Z",
+      "detail": "cd /tmp/afs-auditor-abr304-52165606704 && python .migration/harness/tools/afs-acceptance verify /home/vinima/repos/ai-fa\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T20:30:54.987Z",
+      "detail": "gh run view 52165606704 --repo martins-vds/ai-factory-dotnet-adopt --json databaseId,workflowName,displayTitle,event,sta\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T20:30:54.987Z",
+      "detail": "/home/vinima/repos/ai-factory-dotnet-adopt/.github/skills/afs-migration-contract/references/capability-coverage.md",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-27T20:30:54.987Z",
+      "detail": "/home/vinima/repos/ai-factory-dotnet-adopt/.github/skills/afs-migration-contract/references/final-verification.md",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-27T20:31:01.248Z",
+      "detail": "cd /tmp/afs-auditor-abr304-52165606704 && rtk python .migration/harness/tools/afs-graph-query info && rtk python .migrat\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T20:31:01.248Z",
+      "detail": "find /home/vinima/repos/ai-factory-dotnet-adopt/.migration/runs/acceptance-52165606704-1 -maxdepth 4 -type f -print | so\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T20:31:01.249Z",
+      "detail": "gh issue view 15 --repo martins-vds/ai-factory-dotnet-adopt --json number,title,url,body,labels",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T20:31:01.249Z",
+      "detail": "cd /tmp/afs-auditor-abr304-52165606704 && rtk find .migration/ledger .migration/specs .migration/plan -maxdepth 3 -type \u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T20:31:08.292Z",
+      "detail": "cd /tmp/afs-auditor-abr304-52165606704 && python .migration/harness/tools/afs-graph-query --help",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T20:31:08.292Z",
+      "detail": "/tmp/afs-auditor-abr304-52165606704/.migration/ledger/book.list-active.yaml",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-27T20:31:08.292Z",
+      "detail": "/tmp/afs-auditor-abr304-52165606704/.migration/ledger/book.read.yaml",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-27T20:31:08.293Z",
+      "detail": "/tmp/afs-auditor-abr304-52165606704/.migration/plan/adopt-book-reads.md",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-27T20:31:08.293Z",
+      "detail": "/tmp/afs-auditor-abr304-52165606704/.migration/plan/adopt-book-reads.tickets.yaml",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-27T20:31:08.293Z",
+      "detail": "/home/vinima/repos/ai-factory-dotnet-adopt/.migration/runs/acceptance-52165606704-1/result.json",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-27T20:31:08.293Z",
+      "detail": "/home/vinima/repos/ai-factory-dotnet-adopt/.migration/runs/acceptance-52165606704-1/journals/ABR-304.md",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-27T20:31:08.293Z",
+      "detail": "/home/vinima/repos/ai-factory-dotnet-adopt/.migration/runs/acceptance-52165606704-1/mutants.md",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-27T20:31:15.169Z",
+      "detail": "cd /tmp/afs-auditor-abr304-52165606704 && python .migration/harness/tools/afs-graph-query info --root /home/vinima/repos\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T20:31:15.169Z",
+      "detail": "cd /tmp/afs-auditor-abr304-52165606704 && python .migration/harness/tools/afs-read --help",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T20:31:15.169Z",
+      "detail": "/home/vinima/repos/ai-factory-dotnet-adopt/.migration/runs/acceptance-52165606704-1/graph/target/full/SNAPSHOT.txt",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-27T20:31:15.169Z",
+      "detail": "/home/vinima/repos/ai-factory-dotnet-adopt/.migration/runs/acceptance-52165606704-1/graph/target/full/graph-check.md",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-27T20:31:15.170Z",
+      "detail": "/home/vinima/repos/ai-factory-dotnet-adopt/.migration/runs/acceptance-52165606704-1/graph/target/full/run.md",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-27T20:31:15.170Z",
+      "detail": "cd /tmp/afs-auditor-abr304-52165606704 && rtk git status --short --branch && rtk git diff --stat && rtk git log -5 --one\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T20:31:23.298Z",
+      "detail": "cd /tmp/afs-auditor-abr304-52165606704 && tmp=$(mktemp -d /tmp/abr304-run-graph.XXXXXX) && mkdir -p \"$tmp/.migration/gra\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T20:31:30.411Z",
+      "detail": "cd /tmp/afs-auditor-abr304-52165606704 && tmp=$(find /tmp -maxdepth 1 -type d -name 'abr304-run-graph.*' -print | sort |\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T20:31:30.411Z",
+      "detail": "cd /tmp/afs-auditor-abr304-52165606704 && python .migration/harness/tools/afs-graph-query file shared-legacy-app/src/Boo\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T20:31:30.411Z",
+      "detail": "cd /tmp/afs-auditor-abr304-52165606704 && python .migration/harness/tools/afs-read --root .source --grep 'Index|Details|\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T20:31:30.411Z",
+      "detail": "cd /tmp/afs-auditor-abr304-52165606704 && rtk git show b99061255908e2f873340087b9a40fed583a1d7b:.migration/spec/adopt-bo\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T20:31:43.406Z",
+      "detail": "cd /tmp/afs-auditor-abr304-52165606704 && python .migration/harness/tools/afs-read --grep 'Index|Details|OrderBy|IsActiv\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T20:31:43.407Z",
+      "detail": "cd /tmp/afs-auditor-abr304-52165606704 && rtk git ls-tree -r --name-only HEAD .migration/spec .migration/characterizatio\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T20:31:43.407Z",
+      "detail": "cd /tmp/afs-auditor-abr304-52165606704 && rtk git show b99061255908e2f873340087b9a40fed583a1d7b:.migration/evidence/runs\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T20:31:43.408Z",
+      "detail": "gh run view 52165606704 --repo martins-vds/ai-factory-dotnet-adopt --json workflowDatabaseId,workflowName,event,headSha,\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T20:31:48.204Z",
+      "detail": "/tmp/afs-auditor-abr304-52165606704/src/BookCatalog.Functions/BooksFunctions.cs",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-27T20:31:48.204Z",
+      "detail": "/tmp/afs-auditor-abr304-52165606704/src/BookCatalog.Functions/BookQueries.cs",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-27T20:31:48.204Z",
+      "detail": "/tmp/afs-auditor-abr304-52165606704/src/BookCatalog.Functions/BookCatalogDbContext.cs",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-27T20:31:48.204Z",
+      "detail": "/tmp/afs-auditor-abr304-52165606704/.migration/spec/adopt-book-reads/book.list-active.yaml",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-27T20:31:48.205Z",
+      "detail": "/tmp/afs-auditor-abr304-52165606704/.migration/spec/adopt-book-reads/book.read.yaml",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-27T20:31:48.205Z",
+      "detail": "/tmp/afs-auditor-abr304-52165606704/.migration/characterization/adopt-book-reads/observations.md",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-27T20:31:48.205Z",
+      "detail": "/tmp/afs-auditor-abr304-52165606704/tests/BookCatalog.Functions.Tests/BookQueriesTests.cs",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-27T20:31:48.206Z",
+      "detail": "/tmp/afs-auditor-abr304-52165606704/tests/BookCatalog.Functions.Tests/BooksFunctionsTests.cs",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-27T20:31:48.206Z",
+      "detail": "/tmp/afs-auditor-abr304-52165606704/tests/BookCatalog.Functions.Tests/BooksHttpTests.cs",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-27T20:31:48.206Z",
+      "detail": "/tmp/afs-auditor-abr304-52165606704/tests/BookCatalog.Characterization.Reads/BookReadCharacterizationTests.cs",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-27T20:32:10.510Z",
+      "detail": "gh issue view 19 --repo martins-vds/ai-factory-dotnet-adopt --json number,title,url,state,body,comments",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T20:32:10.511Z",
+      "detail": "gh issue view 17 --repo martins-vds/ai-factory-dotnet-adopt --json number,title,url,state,body,comments && gh issue view\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T20:32:10.511Z",
+      "detail": "cd /tmp/afs-auditor-abr304-52165606704 && python .migration/harness/tools/afs-read --lines 13-31 shared-legacy-app/src/B\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T20:32:10.511Z",
+      "detail": "cd /tmp/afs-auditor-abr304-52165606704 && rtk git ls-tree -r --name-only HEAD .migration/returns .migration/evidence/acc\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T20:32:25.503Z",
+      "detail": "/tmp/afs-auditor-abr304-52165606704/.migration/harness/schemas/return.schema.json",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-27T20:32:25.503Z",
+      "detail": "/tmp/afs-auditor-abr304-52165606704/.migration/evidence/runs/ABR-304.md",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-27T20:32:25.504Z",
+      "detail": "/tmp/afs-auditor-abr304-52165606704/.migration/graphs/target/full/SNAPSHOT.txt",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-27T20:32:25.504Z",
+      "detail": "cd /tmp/afs-auditor-abr304-52165606704 && python .migration/harness/tools/afs-finish-check --help",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T20:32:25.504Z",
+      "detail": "gh pr list --repo martins-vds/ai-factory-dotnet-adopt --head afs/acceptance-abr-304 --state all --json number,title,stat\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T20:32:31.966Z",
+      "detail": "python -c 'import json; p=\"/tmp/afs-auditor-abr304-52165606704/.migration/harness/schemas/return.schema.json\"; d=json.lo\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T20:32:31.968Z",
+      "detail": "cd /tmp/afs-auditor-abr304-52165606704 && tmp=$(find /tmp -maxdepth 1 -type d -name 'abr304-run-graph.*' -print | sort |\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T20:32:31.968Z",
+      "detail": "cd /tmp/afs-auditor-abr304-52165606704 && rtk git status --short --branch && rtk git branch -vv && rtk git remote -v",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T20:32:35.239Z",
+      "detail": "python -c 'import json; d=json.load(open(\"/tmp/afs-auditor-abr304-52165606704/.migration/harness/schemas/return.schema.j\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T20:32:37.746Z",
+      "detail": "python -c 'import json; d=json.load(open(\"/tmp/afs-auditor-abr304-52165606704/.migration/harness/schemas/return.schema.j\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T20:32:40.151Z",
+      "detail": "python -c 'import json; d=json.load(open(\"/tmp/afs-auditor-abr304-52165606704/.migration/harness/schemas/return.schema.j\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T20:32:48.190Z",
+      "detail": "cd /tmp/afs-auditor-abr304-52165606704 && python -c 'from pathlib import Path; import shutil; artifact=Path(\"/home/vinim\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T20:33:02.305Z",
+      "detail": "gh api repos/martins-vds/ai-factory-dotnet-adopt/actions/runs/52165606704/artifacts --jq '.artifacts[] | {name,expired,c\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T20:33:02.306Z",
+      "detail": "/tmp/afs-auditor-abr304-52165606704/src/BookCatalog.Functions/BookMutations.cs",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-27T20:33:02.306Z",
+      "detail": "/tmp/afs-auditor-abr304-52165606704/src/BookCatalog.Functions/BooksEditDeleteFunctions.cs",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-27T20:33:02.306Z",
+      "detail": "cd /tmp/afs-auditor-abr304-52165606704 && python -c 'import json; d=json.load(open(\".migration/evidence/acceptance-runs/\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T20:33:20.289Z",
+      "tool": "apply_patch"
+    },
+    {
+      "at": "2026-12-27T20:33:25.317Z",
+      "detail": "cd /tmp/afs-auditor-abr304-52165606704 && python .migration/harness/tools/validate.py .migration",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T20:33:25.318Z",
+      "detail": "cd /tmp/afs-auditor-abr304-52165606704 && python -c 'from pathlib import Path; a=Path(\"/home/vinima/repos/ai-factory-dot\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T20:33:25.318Z",
+      "detail": "cd /tmp/afs-auditor-abr304-52165606704 && rtk git diff --check && rtk git status --short --branch && rtk git diff --stat\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T20:33:34.911Z",
+      "detail": "cd /tmp/afs-auditor-abr304-52165606704 && python .migration/harness/tools/afs-preflight --help",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T20:33:38.508Z",
+      "detail": "cd /tmp/afs-auditor-abr304-52165606704 && git add .migration/evidence/runs/ABR-304.md .migration/evidence/acceptance-run\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T20:33:48.884Z",
+      "detail": "cd /tmp/afs-auditor-abr304-52165606704 && rtk git status --short && rtk git diff --cached --stat && git -C /tmp/afs-audi\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T20:33:53.171Z",
+      "detail": "cd /tmp/afs-auditor-abr304-52165606704 && python .migration/harness/tools/afs-finish-check --ticket ABR-304 --role afs-a\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T20:33:57.526Z",
+      "detail": "cd /tmp/afs-auditor-abr304-52165606704 && rtk git status --short --branch && rtk git log -1 --oneline --decorate && rtk \u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T20:34:01.567Z",
+      "detail": "/tmp/afs-auditor-abr304-52165606704/.migration/evidence/finish-check/manual-ABR-304-afs-auditor.json",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-27T20:34:03.673Z",
+      "detail": "cd /tmp/afs-auditor-abr304-52165606704 && rtk git add .migration/evidence/finish-check/manual-ABR-304-afs-auditor.json &\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T20:34:13.288Z",
+      "detail": "cd /tmp/afs-auditor-abr304-52165606704 && rtk git push -u origin afs/acceptance-abr-304",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T20:34:19.530Z",
+      "detail": "cd /tmp/afs-auditor-abr304-52165606704 && gh pr create --repo martins-vds/ai-factory-dotnet-adopt --draft --base main --\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T20:34:28.230Z",
+      "detail": "gh pr view 28 --repo martins-vds/ai-factory-dotnet-adopt --json number,title,isDraft,headRefName,baseRefName,url,body,me\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T20:34:28.232Z",
+      "detail": "cd /tmp/afs-auditor-abr304-52165606704 && rtk git status --short --branch && rtk git log -2 --oneline --decorate && rtk \u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T20:34:28.232Z",
+      "detail": "cd /tmp/afs-auditor-abr304-52165606704 && python .migration/harness/tools/validate.py .migration && python .migration/ha\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T20:34:36.930Z",
+      "detail": "cd /tmp/afs-auditor-abr304-52165606704 && rtk git status --short --branch && rtk git diff -- .migration/evidence/finish-\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T20:34:40.337Z",
+      "detail": "cd /tmp/afs-auditor-abr304-52165606704 && rtk git add .migration/evidence/finish-check/manual-ABR-304-afs-auditor.json &\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T20:34:54.591Z",
+      "detail": "gh pr view 28 --repo martins-vds/ai-factory-dotnet-adopt --json number,title,isDraft,headRefName,baseRefName,url,headRef\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T20:34:54.592Z",
+      "detail": "cd /tmp/afs-auditor-abr304-52165606704 && rtk git status --short --branch && rtk git log -3 --oneline --decorate && rtk \u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T20:34:54.593Z",
+      "detail": "cd /tmp/afs-auditor-abr304-52165606704 && python .migration/harness/tools/validate.py .migration && python .migration/ha\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T20:35:01.954Z",
+      "detail": "cd /tmp/afs-auditor-abr304-52165606704 && rtk git status --short && rtk git add .migration/evidence/finish-check/manual-\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-27T20:35:15.091Z",
+      "detail": "gh pr view 28 --repo martins-vds/ai-factory-dotnet-adopt --json number,title,isDraft,headRefOid,headRefName,baseRefName,\u2026",
+      "tool": "bash"
+    }
+  ],
+  "activity_truncated": 220,
+  "agent": "afs-program-orchestrator",
+  "branch": "main",
+  "diagnostics": {
+    "data_keys": {
+      "assistant.message": [
+        "apiCallId",
+        "chunkCount",
+        "chunkIndex",
+        "content",
+        "interactionId",
+        "messageId",
+        "model",
+        "originatingMessageId",
+        "outputTokens",
+        "phase",
+        "providerId",
+        "reasoningBlocks",
+        "reasoningOpaque",
+        "reasoningText",
+        "rte",
+        "serverTools",
+        "toolRequests",
+        "turnId"
+      ],
+      "assistant.turn_end": [
+        "parentToolCallId",
+        "turnId"
+      ],
+      "assistant.turn_start": [
+        "agentMode",
+        "interactionId",
+        "parentToolCallId",
+        "turnId"
+      ],
+      "hook.end": [
+        "hookInvocationId",
+        "hookType",
+        "parentToolCallId",
+        "success"
+      ],
+      "hook.start": [
+        "hookInvocationId",
+        "hookType",
+        "input",
+        "parentToolCallId"
+      ],
+      "instruction.update": [
+        "authority",
+        "boundary",
+        "content",
+        "fallback",
+        "lifetime",
+        "name"
+      ],
+      "permission.completed": [
+        "decisionSource",
+        "requestId",
+        "result",
+        "toolCallId"
+      ],
+      "permission.requested": [
+        "agentMode",
+        "approvalPolicy",
+        "assistedApprovalAssessment",
+        "ownerSessionId",
+        "permissionMode",
+        "permissionRequest",
+        "promptRequest",
+        "requestId"
+      ],
+      "session.auto_mode_resolved": [
+        "autoTier",
+        "availableModels",
+        "candidateModels",
+        "categoryScores",
+        "chosenModel",
+        "endToEndLatencyMs",
+        "escalation",
+        "fallback",
+        "hasImage",
+        "routingMethod",
+        "selectionReason"
+      ],
+      "session.context_changed": [
+        "branch",
+        "cwd",
+        "gitRoot",
+        "headCommit",
+        "hostType",
+        "repository",
+        "repositoryHost"
+      ],
+      "session.info": [
+        "infoType",
+        "message"
+      ],
+      "session.model_change": [
+        "contextTier",
+        "managedModelControls",
+        "newModel",
+        "previousModel",
+        "providerRouting",
+        "reasoningEffort",
+        "source"
+      ],
+      "session.permission_grants_recorded": [
+        "urlsRevoked"
+      ],
+      "session.resume": [
+        "alreadyInUse",
+        "autoTier",
+        "context",
+        "contextTier",
+        "eventCount",
+        "eventsFileSizeBytes",
+        "managedModelControls",
+        "providerRouting",
+        "remoteSteerable",
+        "responsesReasoningKept",
+        "responsesReasoningSource",
+        "resumeTime",
+        "selectedModel",
+        "sessionLimits",
+        "sessionWasActive"
+      ],
+      "session.shutdown": [
+        "accountingSnapshot",
+        "agentInvocationCounts",
+        "agentMetrics",
+        "codeChanges",
+        "conversationTokens",
+        "currentModel",
+        "currentTokens",
+        "eventsFileSizeBytes",
+        "modelMetrics",
+        "providerModelMetrics",
+        "sessionStartTime",
+        "shutdownType",
+        "systemTokens",
+        "tokenDetails",
+        "toolDefinitionsTokens",
+        "totalApiDurationMs",
+        "totalNanoAiu",
+        "totalPremiumRequests",
+        "usageAccountingWatermarks"
+      ],
+      "session.start": [
+        "alreadyInUse",
+        "autoTier",
+        "context",
+        "contextTier",
+        "copilotVersion",
+        "managedModelControls",
+        "producer",
+        "providerRouting",
+        "remoteSteerable",
+        "selectedModel",
+        "sessionId",
+        "startTime",
+        "version"
+      ],
+      "session.tool_baseline": [
+        "model",
+        "surface",
+        "tools"
+      ],
+      "session.usage_checkpoint": [
+        "modelCacheState",
+        "promptCacheBreakState",
+        "totalNanoAiu",
+        "totalPremiumRequests"
+      ],
+      "session.usage_record": [
+        "apiCallIdFromUsageId",
+        "usage"
+      ],
+      "skill.context_delivered_ref": [
+        "contentId",
+        "interactionId",
+        "prefix",
+        "source",
+        "suffix"
+      ],
+      "skill.invoked": [
+        "allowedTools",
+        "content",
+        "description",
+        "invokedAtTurn",
+        "model",
+        "name",
+        "path",
+        "source",
+        "trigger"
+      ],
+      "skill.invoked_ref": [
+        "allowedTools",
+        "contentId",
+        "contentLength",
+        "description",
+        "invokedAtTurn",
+        "model",
+        "name",
+        "path",
+        "source",
+        "trigger"
+      ],
+      "subagent.completed": [
+        "agentDisplayName",
+        "agentName",
+        "durationMs",
+        "firstDispatchedModel",
+        "interactionId",
+        "model",
+        "modelSelectionSource",
+        "toolCallId",
+        "totalTokens",
+        "totalToolCalls"
+      ],
+      "subagent.configured": [
+        "model",
+        "multiTurn"
+      ],
+      "subagent.selected": [
+        "agentDisplayName",
+        "agentName",
+        "tools"
+      ],
+      "subagent.started": [
+        "agentDescription",
+        "agentDisplayName",
+        "agentName",
+        "agentType",
+        "executionMode",
+        "interactionId",
+        "model",
+        "modelSelectionSource",
+        "resumable",
+        "taskModelSource",
+        "toolCallId"
+      ],
+      "system.message": [
+        "content",
+        "contentBlocks",
+        "interactionId",
+        "metadata",
+        "role"
+      ],
+      "tool.execution_complete": [
+        "causalDependencies",
+        "error",
+        "fileEdits",
+        "interactionId",
+        "model",
+        "ownerNativeSessionId",
+        "result",
+        "rte",
+        "sandboxEnforcement",
+        "shellExecution",
+        "success",
+        "toolCallId",
+        "toolTelemetry",
+        "turnId"
+      ],
+      "tool.execution_start": [
+        "arguments",
+        "model",
+        "ownerNativeSessionId",
+        "shellToolInfo",
+        "toolCallId",
+        "toolName",
+        "toolTitle",
+        "turnId"
+      ],
+      "user.message": [
+        "causalDependencies",
+        "content",
+        "delivery",
+        "hasSubmittedTask",
+        "interactionId",
+        "messageId",
+        "parentAgentTaskId",
+        "responsesReasoning",
+        "source",
+        "supportedNativeDocumentMimeTypes",
+        "transformedContent",
+        "turnId"
+      ]
+    },
+    "event_types": {
+      "assistant.message": 380,
+      "assistant.turn_end": 256,
+      "assistant.turn_start": 257,
+      "hook.end": 260,
+      "hook.start": 261,
+      "instruction.update": 6,
+      "permission.completed": 2,
+      "permission.requested": 2,
+      "session.auto_mode_resolved": 3,
+      "session.context_changed": 1,
+      "session.info": 1,
+      "session.model_change": 1,
+      "session.permission_grants_recorded": 5,
+      "session.resume": 4,
+      "session.shutdown": 4,
+      "session.start": 1,
+      "session.tool_baseline": 2,
+      "session.usage_checkpoint": 4,
+      "session.usage_record": 257,
+      "skill.context_delivered_ref": 38,
+      "skill.invoked": 12,
+      "skill.invoked_ref": 26,
+      "subagent.completed": 3,
+      "subagent.configured": 4,
+      "subagent.selected": 5,
+      "subagent.started": 4,
+      "system.message": 7,
+      "tool.execution_complete": 519,
+      "tool.execution_start": 520,
+      "user.message": 9
+    },
+    "events": 2854,
+    "usage_fields": [
+      "accountingSnapshot",
+      "agentInvocationCounts",
+      "agentMetrics",
+      "apiCallIdFromUsageId",
+      "codeChanges",
+      "conversationTokens",
+      "currentModel",
+      "currentTokens",
+      "eventsFileSizeBytes",
+      "modelMetrics",
+      "providerModelMetrics",
+      "sessionStartTime",
+      "shutdownType",
+      "systemTokens",
+      "tokenDetails",
+      "toolDefinitionsTokens",
+      "totalApiDurationMs",
+      "totalNanoAiu",
+      "totalPremiumRequests",
+      "usage",
+      "usageAccountingWatermarks"
+    ]
+  },
+  "ended_at": "2026-12-27T20:35:20.497Z",
+  "event": "agentStop",
+  "harness_tools": [
+    {
+      "count": 7,
+      "exit": 0,
+      "tool": "afs-acceptance"
+    },
+    {
+      "count": 4,
+      "exit": 0,
+      "tool": "afs-adopt"
+    },
+    {
+      "count": 1,
+      "exit": 0,
+      "tool": "afs-cost-hook"
+    },
+    {
+      "count": 12,
+      "exit": 0,
+      "tool": "afs-finish-check"
+    },
+    {
+      "count": 1,
+      "exit": 1,
+      "tool": "afs-finish-check"
+    },
+    {
+      "count": 4,
+      "exit": 0,
+      "tool": "afs-gates"
+    },
+    {
+      "count": 14,
+      "exit": 0,
+      "tool": "afs-preflight"
+    },
+    {
+      "count": 1,
+      "exit": 1,
+      "tool": "afs-preflight"
+    },
+    {
+      "count": 1,
+      "exit": 0,
+      "tool": "afs-quirk-open"
+    },
+    {
+      "count": 1,
+      "exit": 1,
+      "tool": "afs-quirk-open"
+    },
+    {
+      "count": 18,
+      "exit": 0,
+      "tool": "afs-run"
+    },
+    {
+      "count": 1,
+      "exit": 2,
+      "tool": "afs-run"
+    },
+    {
+      "count": 18,
+      "exit": 0,
+      "tool": "afs-services"
+    },
+    {
+      "count": 22,
+      "exit": 0,
+      "tool": "afs-spec"
+    },
+    {
+      "count": 3,
+      "exit": 0,
+      "tool": "afs-test-health"
+    },
+    {
+      "count": 2,
+      "exit": 0,
+      "tool": "afs-understand"
+    },
+    {
+      "count": 5,
+      "exit": 0,
+      "tool": "afs-worktree"
+    },
+    {
+      "count": 11,
+      "exit": 0,
+      "tool": "check_entry_points.py"
+    },
+    {
+      "count": 12,
+      "exit": 0,
+      "tool": "check_graph_fresh.py"
+    },
+    {
+      "count": 6,
+      "exit": 0,
+      "tool": "check_inputs.py"
+    },
+    {
+      "count": 11,
+      "exit": 0,
+      "tool": "check_installed.py"
+    },
+    {
+      "count": 38,
+      "exit": 0,
+      "tool": "check_plan.py"
+    },
+    {
+      "count": 32,
+      "exit": 0,
+      "tool": "check_pr_hygiene.py"
+    },
+    {
+      "count": 1,
+      "exit": 1,
+      "tool": "check_pr_hygiene.py"
+    },
+    {
+      "count": 11,
+      "exit": 0,
+      "tool": "check_recordings.py"
+    },
+    {
+      "count": 11,
+      "exit": 0,
+      "tool": "check_return_contract.py"
+    },
+    {
+      "count": 1,
+      "exit": 1,
+      "tool": "check_return_contract.py"
+    },
+    {
+      "count": 19,
+      "exit": 0,
+      "tool": "check_runtime.py"
+    },
+    {
+      "count": 11,
+      "exit": 0,
+      "tool": "check_verified_merge.py"
+    },
+    {
+      "count": 2,
+      "exit": 0,
+      "tool": "crap.py"
+    },
+    {
+      "count": 27,
+      "exit": 0,
+      "tool": "graph_gate.py"
+    },
+    {
+      "count": 11,
+      "exit": 0,
+      "tool": "preserve_graph.py"
+    },
+    {
+      "count": 1,
+      "exit": 0,
+      "tool": "reconcile_epic.py"
+    },
+    {
+      "count": 1,
+      "exit": 1,
+      "tool": "reconcile_epic.py"
+    },
+    {
+      "count": 38,
+      "exit": 0,
+      "tool": "validate.py"
+    },
+    {
+      "count": 1,
+      "exit": 0,
+      "tool": "afs-cost-hook"
+    }
+  ],
+  "log": "session-state/a18773ea-d032-402f-8322-32ce9261b4e6/events.jsonl",
+  "models": {
+    "gpt-6-luna": {
+      "cache_read": 5713351,
+      "cache_write": 279501,
+      "input": 5993140,
+      "output": 61830,
+      "reasoning": 38716,
+      "requests": 96
+    },
+    "gpt-6.1-terra": {
+      "cache_read": 3123152,
+      "cache_write": 97111,
+      "input": 3220392,
+      "output": 14580,
+      "reasoning": 4516,
+      "requests": 43
+    },
+    "mai-code-2-flash": {
+      "cache_read": 2009088,
+      "cache_write": 0,
+      "input": 2243527,
+      "output": 10587,
+      "reasoning": 2823,
+      "requests": 40
+    }
+  },
+  "prompt_head": null,
+  "recorded_at": "2026-12-27T20:35:22+00:00",
+  "schema": "afs-cost/1",
+  "session_id": "a18773ea-d032-402f-8322-32ce9261b4e6",
+  "shutdown_wait_s": 0.0,
+  "skills_invoked": [
+    {
+      "count": 1,
+      "skill": "afs-data-pipeline"
+    },
+    {
+      "count": 1,
+      "skill": "afs-dotnet-modernization"
+    },
+    {
+      "count": 1,
+      "skill": "afs-evidence"
+    },
+    {
+      "count": 1,
+      "skill": "afs-graph-query"
+    },
+    {
+      "count": 1,
+      "skill": "afs-handoff"
+    },
+    {
+      "count": 1,
+      "skill": "afs-ledger"
+    },
+    {
+      "count": 1,
+      "skill": "afs-migration-contract"
+    },
+    {
+      "count": 1,
+      "skill": "afs-mvc5-to-functions"
+    },
+    {
+      "count": 1,
+      "skill": "afs-quirk-ticket"
+    },
+    {
+      "count": 1,
+      "skill": "afs-setup-check"
+    },
+    {
+      "count": 1,
+      "skill": "afs-slice-acceptance"
+    },
+    {
+      "count": 1,
+      "skill": "afs-to-tickets"
+    }
+  ],
+  "started_at": "2026-12-27T05:12:00.790Z",
+  "surface": "local",
+  "tool_counts": {
+    "apply_patch": 14,
+    "bash": 327,
+    "glob": 15,
+    "read_bash": 10,
+    "rg": 1,
+    "session_store_sql": 2,
+    "skill": 38,
+    "task": 4,
+    "update_todo": 10,
+    "view": 99
+  },
+  "totalApiDurationMs": 861072,
+  "totalPremiumRequests": 4,
+  "trigger_id": "8502bf61-9111-44bc-8742-e5411fbcac74",
+  "usage_checkpoint": {
+    "credits": 34.8603,
+    "nano_aiu": 34860309750,
+    "premium_requests": 4,
+    "source": "session.usage_checkpoint (undocumented)",
+    "verified": false
+  },
+  "usage_records": {
+    "credits": 44.8942,
+    "nano_aiu": 44894174850,
+    "records": 257,
+    "source": "session.usage_record (undocumented)",
+    "status": [
+      "complete"
+    ],
+    "verified": false
+  },
+  "usage_source": "session.shutdown.modelMetrics"
+}
