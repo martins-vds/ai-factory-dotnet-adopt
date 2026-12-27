@@ -91,5 +91,50 @@
       ".migration/spec/adopt-book-reads/book.list-active.yaml": "5bd843108e66b7302c5ce4c27c068dd69ac979d9",
       ".migration/spec/adopt-book-reads/book.read.yaml": "860992a2e537fd70917bad541b0b1f80917325f6"
     }
+  },
+  {
+    "at": "2026-12-27T19:15:51Z",
+    "python": "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python3",
+    "payload_keys": [
+      "cwd",
+      "sessionId",
+      "stopReason",
+      "stop_hook_active",
+      "timestamp",
+      "transcriptPath"
+    ],
+    "prompt_chars": 23859,
+    "prompt_from": "transcript",
+    "scope_lines": [],
+    "enabled": false,
+    "ticket": "ABR-301",
+    "role": "afs-characterizer",
+    "changed": [
+      ".migration/characterization/adopt-book-reads/observations.md",
+      ".migration/characterization/requests/adopt-book-reads.yaml",
+      ".migration/costs/6f842197-92a6-4a18-85b4-77c01fe4af1b.20261227T185859Z.json",
+      ".migration/costs/6f842197-92a6-4a18-85b4-77c01fe4af1b.json",
+      ".migration/evidence/runs/ABR-301.md",
+      ".migration/handoffs/ABR-301.md",
+      ".migration/ledger/book.list-active.yaml",
+      ".migration/ledger/book.read.yaml",
+      ".migration/returns/ABR-301.afs-characterizer.yaml",
+      ".migration/spec/adopt-book-reads/book.list-active.yaml",
+      ".migration/spec/adopt-book-reads/book.read.yaml",
+      "tests/BookCatalog.Characterization.Reads/BookCatalog.Characterization.Reads.csproj",
+      "tests/BookCatalog.Characterization.Reads/BookReadCharacterizationTests.cs",
+      "tests/BookCatalog.Characterization.Reads/LegacyReadStandIns.cs"
+    ],
+    "snapshot_tests": "ok",
+    "test_health": {
+      "block": false,
+      "findings": []
+    },
+    "findings": [
+      "[scope] These files are outside ticket ABR-301's planned files: `.migration/characterization/requests/adopt-book-reads.yaml`. Don't widen your own scope: revert them, or, if the work truly needs them, write a handoff (afs-handoff) that names each file and why, set `handoff:` in your return, and stop. The operator decides."
+    ],
+    "blocks_before": 0,
+    "decision": "allow",
+    "why": "self_heal.enabled is off; would have blocked"
   }
 ]
