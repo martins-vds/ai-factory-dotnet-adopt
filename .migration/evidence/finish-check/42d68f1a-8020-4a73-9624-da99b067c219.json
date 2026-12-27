@@ -1,0 +1,54 @@
+[
+  {
+    "at": "2026-12-27T21:41:01Z",
+    "python": "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python3",
+    "payload_keys": [
+      "cwd",
+      "sessionId",
+      "stopReason",
+      "stop_hook_active",
+      "timestamp",
+      "transcriptPath"
+    ],
+    "prompt_chars": 5078,
+    "prompt_from": "transcript",
+    "scope_lines": [
+      ".migration/spec/adopt-book-writes/",
+      ".migration/ledger/book.create.yaml",
+      ".migration/ledger/book.update.yaml",
+      ".migration/ledger/book.delete.yaml",
+      ".migration/characterization/adopt-book-writes/",
+      "tests/BookCatalog.Characterization.Writes/",
+      ".migration/characterization/requests/adopt-book-writes.yaml",
+      ".migration/characterization/adopt-book-writes.json"
+    ],
+    "enabled": false,
+    "ticket": "ABW-301",
+    "role": "afs-characterizer",
+    "changed": [
+      ".migration/characterization/adopt-book-writes/observations.md",
+      ".migration/characterization/requests/adopt-book-writes.yaml",
+      ".migration/evidence/runs/ABW-301.md",
+      ".migration/handoffs/ABW-301.md",
+      ".migration/ledger/book.create.yaml",
+      ".migration/ledger/book.delete.yaml",
+      ".migration/ledger/book.update.yaml",
+      ".migration/quirks/abw-tokenless-post.md",
+      ".migration/returns/ABW-301.afs-characterizer.yaml"
+    ],
+    "snapshot_tests": "ok",
+    "test_health": {
+      "block": false,
+      "findings": []
+    },
+    "findings": [],
+    "blocks_before": 0,
+    "decision": "allow",
+    "why": "clean",
+    "owned": {
+      ".migration/characterization/requests/adopt-book-writes.yaml": "79363bacc2914b8ab79032f5bdf39f55f009d32d",
+      ".migration/handoffs/ABW-301.md": "2a92f3d50916e22e861bc4ff15e34d853ba1f629",
+      ".migration/returns/ABW-301.afs-characterizer.yaml": "49370ddb4a2a49bf895ce446dc2fd19fcf002de6"
+    }
+  }
+]
