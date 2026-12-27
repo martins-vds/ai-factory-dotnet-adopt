@@ -1,0 +1,18 @@
+id: book.delete
+kind: behavioral
+title: Delete a book
+source:
+  graph_node: endpoint:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:POST /Books/Delete/{id}
+  flow: Delete Book
+  location: shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:99-108
+  risk: { crap: 6, complexity: 2, coverage: 0 }
+boundary: "Deleting a book by id, including the result for a missing id and the persisted deletion."
+tickets: [martins-vds/ai-factory-dotnet-adopt#5]
+target:
+  components:
+    - src/BookCatalog.Functions/BooksEditDeleteFunctions.cs:DeleteBook
+    - src/BookCatalog.Functions/BookMutations.cs:DeleteAsync
+    - src/BookCatalog.Functions/Book.cs:Book
+status: adopted
+verification: pending
+notes: "Legacy POST /Books/Delete/{id} removes a found row and redirects to Index; an absent id is a no-op followed by the same redirect. Adopted API graph reports DELETE /api/books/{id} as 204 or 404; see .migration/quirks/delete-missing-noop.md for the decision draft."

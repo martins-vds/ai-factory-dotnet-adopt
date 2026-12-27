@@ -1,0 +1,18 @@
+id: book.create
+kind: behavioral
+title: Create a book
+source:
+  graph_node: endpoint:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:POST /Books/Create
+  flow: Add Book
+  location: shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:38-51
+  risk: { crap: 6, complexity: 2, coverage: 0 }
+boundary: "Creating a valid book persists it with a creation timestamp; invalid model input is rejected without saving."
+tickets: [martins-vds/ai-factory-dotnet-adopt#5]
+target:
+  components:
+    - src/BookCatalog.Functions/BooksCreateFunctions.cs:CreateBook
+    - src/BookCatalog.Functions/BookMutations.cs:CreateAsync
+    - src/BookCatalog.Functions/Book.cs:Book
+status: adopted
+verification: pending
+notes: "The legacy POST requires an anti-forgery token, validates ModelState, stamps DateTime.Now, saves, and redirects to Index; invalid input re-renders the submitted model."

@@ -1,0 +1,18 @@
+id: book.update
+kind: behavioral
+title: Update a book
+source:
+  graph_node: endpoint:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:POST /Books/Edit
+  flow: Edit Book
+  location: shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:63-85
+  risk: { crap: 12, complexity: 3, coverage: 0 }
+boundary: "Updating a book validates input, changes editable fields only when the record exists, and reports a missing record."
+tickets: [martins-vds/ai-factory-dotnet-adopt#5]
+target:
+  components:
+    - src/BookCatalog.Functions/BooksEditDeleteFunctions.cs:EditBook
+    - src/BookCatalog.Functions/BookMutations.cs:UpdateAsync
+    - src/BookCatalog.Functions/Book.cs:Book
+status: adopted
+verification: pending
+notes: "The legacy POST validates ModelState, looks up the submitted id, returns not-found for a missing row, and copies Title, Author, ISBN, PublishedYear, and IsActive before saving; invalid input re-renders the model."
