@@ -14,5 +14,22 @@
       ".migration/slices/adopt-book-reads.yaml": "d451876952cd846ad872ac5b1ac7ce7737581e14",
       ".migration/slices/adopt-book-writes.yaml": "39272d94e826f6a2390f4a55a295358847ce88fe"
     }
+  },
+  {
+    "at": "2026-12-27T15:43:45Z",
+    "ticket": "9",
+    "role": "afs-planner",
+    "decision": "pass",
+    "why": "clean (by hand)",
+    "owned": {
+      ".migration/handoffs/9.md": "e857afa8d7e1c9ab9bbc17cf1d207fa91eb00101",
+      ".migration/plan/adopt-book-reads.md": "f2dc3d097724ae12e0d9a87b6b3c6dcd0f9e352a",
+      ".migration/plan/adopt-book-reads.tickets.yaml": "15dc3b995b9922172d7618be9f10339bc39f8849",
+      ".migration/plan/adopt-book-writes.md": "8ee0c24afea889d11b1fcc55b4f8a4f34b98b9fa",
+      ".migration/plan/adopt-book-writes.tickets.yaml": "f2b28594210bb82c7dff6b940828335ec245a04b",
+      ".migration/returns/9.afs-planner.yaml": "150b0a77c0fff56738eb2a32c113539d36ef8e2f",
+      ".migration/slices/adopt-book-reads.yaml": "d451876952cd846ad872ac5b1ac7ce7737581e14",
+      ".migration/slices/adopt-book-writes.yaml": "39272d94e826f6a2390f4a55a295358847ce88fe"
+    }
   }
 ]
