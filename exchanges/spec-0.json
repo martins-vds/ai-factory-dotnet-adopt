@@ -1,0 +1,206 @@
+{
+ "format": 1,
+ "adapter": "HttpAdapter",
+ "exchanges": [
+  {
+   "case": ".migration/spec/adopt-book-reads/book.list-active.yaml#1",
+   "phase": "when",
+   "request": {
+    "method": "GET",
+    "path": "/api/books",
+    "headers": {},
+    "body": null
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sun, 27 Dec 2026 20:22:27 GMT",
+     "server": "Kestrel",
+     "transfer-encoding": "chunked"
+    },
+    "body": "[{\"id\":101,\"title\":\"alpha\",\"author\":\"Ada Alpha\",\"isbn\":\"9780000000101\",\"publishedYear\":2001,\"isActive\":true,\"createdDate\":\"2020-01-02T03:04:05\"},{\"id\":102,\"title\":\"Alpha\",\"author\":\"Alan Beta\",\"isbn\":null,\"publishedYear\":null,\"isActive\":true,\"createdDate\":\"2021-02-03T04:05:06\"},{\"id\":103,\"title\":\"Beta\",\"author\":\"B. Reader\",\"isbn\":\"9780000000103\",\"publishedYear\":2003,\"isActive\":true,\"createdDate\":\"2022-03-04T05:06:07\"},{\"id\":104,\"title\":\"Eclair\",\"author\":\"C. Reader\",\"isbn\":\"9780000000104\",\"publishedYear\":2004,\"isActive\":true,\"createdDate\":\"2023-04-05T06:07:08\"},{\"id\":105,\"title\":\"\u00c9clair\",\"author\":\"D. Reader\",\"isbn\":\"9780000000105\",\"publishedYear\":2005,\"isActive\":true,\"createdDate\":\"2024-05-06T07:08:09\"}]"
+   }
+  },
+  {
+   "case": ".migration/spec/adopt-book-reads/book.list-active.yaml#2",
+   "phase": "setup",
+   "request": {
+    "method": "POST",
+    "path": "/api/books",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"alpha\", \"author\": \"First\", \"isActive\": true}"
+   },
+   "response": {
+    "status": 201,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sun, 27 Dec 2026 20:22:32 GMT",
+     "server": "Kestrel",
+     "location": "/api/books/107",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":107,\"title\":\"alpha\",\"author\":\"First\",\"isbn\":null,\"publishedYear\":null,\"isActive\":true,\"createdDate\":\"2026-12-27T20:22:32.8871192\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/adopt-book-reads/book.list-active.yaml#2",
+   "phase": "setup",
+   "request": {
+    "method": "POST",
+    "path": "/api/books",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Alpha\", \"author\": \"Second\", \"isActive\": true}"
+   },
+   "response": {
+    "status": 201,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sun, 27 Dec 2026 20:22:32 GMT",
+     "server": "Kestrel",
+     "location": "/api/books/108",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":108,\"title\":\"Alpha\",\"author\":\"Second\",\"isbn\":null,\"publishedYear\":null,\"isActive\":true,\"createdDate\":\"2026-12-27T20:22:33.0555083\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/adopt-book-reads/book.list-active.yaml#2",
+   "phase": "setup",
+   "request": {
+    "method": "POST",
+    "path": "/api/books",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"\\u00c9clair\", \"author\": \"Fourth\", \"isActive\": true}"
+   },
+   "response": {
+    "status": 201,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sun, 27 Dec 2026 20:22:32 GMT",
+     "server": "Kestrel",
+     "location": "/api/books/109",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":109,\"title\":\"\u00c9clair\",\"author\":\"Fourth\",\"isbn\":null,\"publishedYear\":null,\"isActive\":true,\"createdDate\":\"2026-12-27T20:22:33.0728308\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/adopt-book-reads/book.list-active.yaml#2",
+   "phase": "setup",
+   "request": {
+    "method": "POST",
+    "path": "/api/books",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": "{\"title\": \"Eclair\", \"author\": \"Third\", \"isActive\": true}"
+   },
+   "response": {
+    "status": 201,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sun, 27 Dec 2026 20:22:32 GMT",
+     "server": "Kestrel",
+     "location": "/api/books/110",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":110,\"title\":\"Eclair\",\"author\":\"Third\",\"isbn\":null,\"publishedYear\":null,\"isActive\":true,\"createdDate\":\"2026-12-27T20:22:33.0782997\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/adopt-book-reads/book.list-active.yaml#2",
+   "phase": "when",
+   "request": {
+    "method": "GET",
+    "path": "/api/books",
+    "headers": {},
+    "body": null
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sun, 27 Dec 2026 20:22:32 GMT",
+     "server": "Kestrel",
+     "transfer-encoding": "chunked"
+    },
+    "body": "[{\"id\":101,\"title\":\"alpha\",\"author\":\"Ada Alpha\",\"isbn\":\"9780000000101\",\"publishedYear\":2001,\"isActive\":true,\"createdDate\":\"2020-01-02T03:04:05\"},{\"id\":102,\"title\":\"Alpha\",\"author\":\"Alan Beta\",\"isbn\":null,\"publishedYear\":null,\"isActive\":true,\"createdDate\":\"2021-02-03T04:05:06\"},{\"id\":107,\"title\":\"alpha\",\"author\":\"First\",\"isbn\":null,\"publishedYear\":null,\"isActive\":true,\"createdDate\":\"2026-12-27T20:22:32.8871192\"},{\"id\":108,\"title\":\"Alpha\",\"author\":\"Second\",\"isbn\":null,\"publishedYear\":null,\"isActive\":true,\"createdDate\":\"2026-12-27T20:22:33.0555083\"},{\"id\":103,\"title\":\"Beta\",\"author\":\"B. Reader\",\"isbn\":\"9780000000103\",\"publishedYear\":2003,\"isActive\":true,\"createdDate\":\"2022-03-04T05:06:07\"},{\"id\":104,\"title\":\"Eclair\",\"author\":\"C. Reader\",\"isbn\":\"9780000000104\",\"publishedYear\":2004,\"isActive\":true,\"createdDate\":\"2023-04-05T06:07:08\"},{\"id\":110,\"title\":\"Eclair\",\"author\":\"Third\",\"isbn\":null,\"publishedYear\":null,\"isActive\":true,\"createdDate\":\"2026-12-27T20:22:33.0782997\"},{\"id\":105,\"title\":\"\u00c9clair\",\"author\":\"D. Reader\",\"isbn\":\"9780000000105\",\"publishedYear\":2005,\"isActive\":true,\"createdDate\":\"2024-05-06T07:08:09\"},{\"id\":109,\"title\":\"\u00c9clair\",\"author\":\"Fourth\",\"isbn\":null,\"publishedYear\":null,\"isActive\":true,\"createdDate\":\"2026-12-27T20:22:33.0728308\"}]"
+   }
+  },
+  {
+   "case": ".migration/spec/adopt-book-reads/book.read.yaml#1",
+   "phase": "when",
+   "request": {
+    "method": "GET",
+    "path": "/api/books/101",
+    "headers": {},
+    "body": null
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sun, 27 Dec 2026 20:22:37 GMT",
+     "server": "Kestrel",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":101,\"title\":\"alpha\",\"author\":\"Ada Alpha\",\"isbn\":\"9780000000101\",\"publishedYear\":2001,\"isActive\":true,\"createdDate\":\"2020-01-02T03:04:05\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/adopt-book-reads/book.read.yaml#2",
+   "phase": "when",
+   "request": {
+    "method": "GET",
+    "path": "/api/books/106",
+    "headers": {},
+    "body": null
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "connection": "close",
+     "content-type": "application/json; charset=utf-8",
+     "date": "Sun, 27 Dec 2026 20:22:42 GMT",
+     "server": "Kestrel",
+     "transfer-encoding": "chunked"
+    },
+    "body": "{\"id\":106,\"title\":\"Hidden book\",\"author\":\"H. Reader\",\"isbn\":null,\"publishedYear\":null,\"isActive\":false,\"createdDate\":\"2025-06-07T08:09:10\"}"
+   }
+  },
+  {
+   "case": ".migration/spec/adopt-book-reads/book.read.yaml#3",
+   "phase": "when",
+   "request": {
+    "method": "GET",
+    "path": "/api/books/2147483647",
+    "headers": {},
+    "body": null
+   },
+   "response": {
+    "status": 404,
+    "headers": {
+     "content-length": "0",
+     "connection": "close",
+     "date": "Sun, 27 Dec 2026 20:22:48 GMT",
+     "server": "Kestrel"
+    },
+    "body": ""
+   }
+  }
+ ]
+}
