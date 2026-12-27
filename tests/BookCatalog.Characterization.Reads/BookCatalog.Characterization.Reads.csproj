@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.5" />
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="$(LegacySourceRoot)/src/BookCatalog.Web/Controllers/BooksController.cs" Link="Legacy/BooksController.cs" />
+    <Compile Include="$(LegacySourceRoot)/src/BookCatalog.Web/Models/Book.cs" Link="Legacy/Book.cs" />
+  </ItemGroup>
+
+  <Target Name="RequireLegacySourceCopy" BeforeTargets="CoreCompile">
+    <Error Condition="'$(LegacySourceRoot)' == ''" Text="Set LegacySourceRoot to a writable afs-source-copy directory." />
+    <Error Condition="$([System.String]::Copy('$(LegacySourceRoot)').Contains('.source'))" Text="Do not compile the pinned .source checkout; use afs-source-copy." />
+    <Error Condition="!Exists('$(LegacySourceRoot)/src/BookCatalog.Web/Controllers/BooksController.cs')" Text="LegacySourceRoot must contain the copied BookCatalog.Web source." />
+  </Target>
+</Project>
