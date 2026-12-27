@@ -1,0 +1,48 @@
+[
+  {
+    "at": "2026-12-27T16:23:52Z",
+    "python": "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python3",
+    "payload_keys": [
+      "cwd",
+      "sessionId",
+      "stopReason",
+      "stop_hook_active",
+      "timestamp",
+      "transcriptPath"
+    ],
+    "prompt_chars": 4235,
+    "prompt_from": "transcript",
+    "scope_lines": [],
+    "enabled": false,
+    "ticket": "ABR-301",
+    "role": "afs-characterizer",
+    "changed": [
+      ".migration/characterization/adopt-book-reads/observations.md",
+      ".migration/evidence/runs/ABR-301.md",
+      ".migration/handoffs/ABR-301.md",
+      ".migration/ledger/book.list-active.yaml",
+      ".migration/ledger/book.read.yaml",
+      ".migration/returns/ABR-301.afs-characterizer.yaml",
+      ".migration/spec/adopt-book-reads/book.list-active.yaml",
+      ".migration/spec/adopt-book-reads/book.read.yaml",
+      "tests/BookCatalog.Characterization.Reads/BookCatalog.Characterization.Reads.csproj",
+      "tests/BookCatalog.Characterization.Reads/BookReadCharacterizationTests.cs",
+      "tests/BookCatalog.Characterization.Reads/LegacyReadStandIns.cs"
+    ],
+    "snapshot_tests": "ok",
+    "test_health": {
+      "block": false,
+      "findings": []
+    },
+    "findings": [],
+    "blocks_before": 0,
+    "decision": "allow",
+    "why": "clean",
+    "owned": {
+      ".migration/handoffs/ABR-301.md": "1b2bf77fa69d3e6b282e6a710090b3b5e19b4b42",
+      ".migration/returns/ABR-301.afs-characterizer.yaml": "e4f63526b04c8023256cef35705a235c989f6dd6",
+      ".migration/spec/adopt-book-reads/book.list-active.yaml": "fa8547f0de8389fb9e9117952963b7eec93868c5",
+      ".migration/spec/adopt-book-reads/book.read.yaml": "c899713cf3243dd520dfd87db3f251b765e9cbd6"
+    }
+  }
+]
