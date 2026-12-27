@@ -15,4 +15,6 @@ target:
     - src/BookCatalog.Functions/Book.cs:Book
 status: adopted
 verification: pending
-notes: "Legacy POST /Books/Delete/{id} removes a found row and redirects to Index; an absent id is a no-op followed by the same redirect. Adopted API graph reports DELETE /api/books/{id} as 204 or 404; see .migration/quirks/delete-missing-noop.md for the decision draft."
+notes: "Legacy POST /Books/Delete/{id} removes a found row and redirects to Index; an absent id is a no-op followed by the same redirect. Adopted API graph reports DELETE /api/books/{id} as 204 or 404; human decision is tracked by quirk martins-vds/ai-factory-dotnet-adopt#6."
+quirks:
+  - martins-vds/ai-factory-dotnet-adopt#6

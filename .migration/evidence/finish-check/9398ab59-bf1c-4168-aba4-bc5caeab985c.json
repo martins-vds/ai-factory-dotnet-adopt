@@ -1,0 +1,50 @@
+[
+  {
+    "at": "2026-12-27T05:17:19Z",
+    "python": "/home/vinima/repos/ai-factory-dotnet-adopt/.afs-local/venv/bin/python3",
+    "payload_keys": [
+      "agentId",
+      "agentType",
+      "cwd",
+      "parentAgentId",
+      "sessionId",
+      "stopReason",
+      "stop_hook_active",
+      "timestamp",
+      "transcriptPath"
+    ],
+    "prompt_chars": 1912,
+    "prompt_from": "transcript",
+    "scope_lines": [],
+    "enabled": false,
+    "ticket": "5",
+    "role": "afs-analyst",
+    "changed": [
+      ".migration/evidence/runs/5.md",
+      ".migration/evidence/runs/setup-check.md",
+      ".migration/handoffs/5.md",
+      ".migration/ledger/book.create.yaml",
+      ".migration/ledger/book.delete.yaml",
+      ".migration/ledger/book.list-active.yaml",
+      ".migration/ledger/book.read.yaml",
+      ".migration/ledger/book.update.yaml",
+      ".migration/quirks/delete-missing-noop.md",
+      ".migration/returns/5.afs-analyst.yaml",
+      ".migration/risk-map/5.md"
+    ],
+    "snapshot_tests": "ok",
+    "test_health": {
+      "block": false,
+      "findings": []
+    },
+    "findings": [],
+    "blocks_before": 0,
+    "decision": "allow",
+    "why": "clean",
+    "owned": {
+      ".migration/handoffs/5.md": "cc7c4bb1f8e8a6cd9fa099d8d42f7149ecfa9a3d",
+      ".migration/returns/5.afs-analyst.yaml": "be65f7846600c247167696fafd73e4abd742df26",
+      ".migration/risk-map/5.md": "d920abfb7c6a04bcfc9cd0bb57530f1a225e8bc3"
+    }
+  }
+]
