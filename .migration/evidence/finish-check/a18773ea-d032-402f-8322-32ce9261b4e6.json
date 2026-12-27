@@ -43,5 +43,106 @@
       ".migration/returns/5.afs-analyst.yaml": "be65f7846600c247167696fafd73e4abd742df26",
       ".migration/risk-map/5.md": "d920abfb7c6a04bcfc9cd0bb57530f1a225e8bc3"
     }
+  },
+  {
+    "at": "2026-12-27T15:50:21Z",
+    "python": "/home/vinima/repos/ai-factory-dotnet-adopt/.afs-local/venv/bin/python3",
+    "payload_keys": [
+      "cwd",
+      "sessionId",
+      "stopReason",
+      "stop_hook_active",
+      "timestamp",
+      "transcriptPath"
+    ],
+    "prompt_chars": 4052,
+    "prompt_from": "transcript",
+    "scope_lines": [],
+    "enabled": false,
+    "ticket": "9",
+    "role": "afs-planner",
+    "changed": [
+      ".migration/costs/a18773ea-d032-402f-8322-32ce9261b4e6.20261227T154703Z.json",
+      ".migration/evidence/runs/9.md",
+      ".migration/handoffs/9.md",
+      ".migration/plan/adopt-book-reads.md",
+      ".migration/plan/adopt-book-reads.tickets.yaml",
+      ".migration/plan/adopt-book-writes.md",
+      ".migration/plan/adopt-book-writes.tickets.yaml",
+      ".migration/returns/9.afs-planner.yaml",
+      ".migration/slices/adopt-book-reads.yaml",
+      ".migration/slices/adopt-book-writes.yaml"
+    ],
+    "snapshot_tests": "ok",
+    "test_health": {
+      "block": false,
+      "findings": []
+    },
+    "findings": [],
+    "blocks_before": 0,
+    "decision": "allow",
+    "why": "clean",
+    "owned": {
+      ".migration/handoffs/9.md": "e857afa8d7e1c9ab9bbc17cf1d207fa91eb00101",
+      ".migration/plan/adopt-book-reads.md": "f2dc3d097724ae12e0d9a87b6b3c6dcd0f9e352a",
+      ".migration/plan/adopt-book-reads.tickets.yaml": "15dc3b995b9922172d7618be9f10339bc39f8849",
+      ".migration/plan/adopt-book-writes.md": "8ee0c24afea889d11b1fcc55b4f8a4f34b98b9fa",
+      ".migration/plan/adopt-book-writes.tickets.yaml": "f2b28594210bb82c7dff6b940828335ec245a04b",
+      ".migration/returns/9.afs-planner.yaml": "150b0a77c0fff56738eb2a32c113539d36ef8e2f",
+      ".migration/slices/adopt-book-reads.yaml": "d451876952cd846ad872ac5b1ac7ce7737581e14",
+      ".migration/slices/adopt-book-writes.yaml": "39272d94e826f6a2390f4a55a295358847ce88fe"
+    }
+  },
+  {
+    "at": "2026-12-27T16:02:01Z",
+    "python": "/home/vinima/repos/ai-factory-dotnet-adopt/.afs-local/venv/bin/python3",
+    "payload_keys": [
+      "cwd",
+      "sessionId",
+      "stopReason",
+      "stop_hook_active",
+      "timestamp",
+      "transcriptPath"
+    ],
+    "prompt_chars": 6761,
+    "prompt_from": "transcript",
+    "scope_lines": [],
+    "enabled": false,
+    "ticket": "9",
+    "role": "afs-planner",
+    "changed": [
+      ".migration/adoption-rulings.yaml",
+      ".migration/costs/a18773ea-d032-402f-8322-32ce9261b4e6.20261227T154703Z.json",
+      ".migration/costs/a18773ea-d032-402f-8322-32ce9261b4e6.20261227T155023Z.json",
+      ".migration/costs/a18773ea-d032-402f-8322-32ce9261b4e6.20261227T160148Z.json",
+      ".migration/evidence/runs/9.md",
+      ".migration/handoffs/9.md",
+      ".migration/plan/adopt-book-reads.md",
+      ".migration/plan/adopt-book-reads.tickets.yaml",
+      ".migration/plan/adopt-book-writes.md",
+      ".migration/plan/adopt-book-writes.tickets.yaml",
+      ".migration/returns/9.afs-planner.yaml",
+      ".migration/slices/adopt-book-reads.yaml",
+      ".migration/slices/adopt-book-writes.yaml"
+    ],
+    "snapshot_tests": "ok",
+    "test_health": {
+      "block": false,
+      "findings": []
+    },
+    "findings": [],
+    "blocks_before": 0,
+    "decision": "allow",
+    "why": "clean",
+    "owned": {
+      ".migration/handoffs/9.md": "004aa0b19e36e2391d57ff06ecadea5fd9d11c9b",
+      ".migration/plan/adopt-book-reads.md": "b68994900c3e9743ed82fb724366e4974ad5c30d",
+      ".migration/plan/adopt-book-reads.tickets.yaml": "15dc3b995b9922172d7618be9f10339bc39f8849",
+      ".migration/plan/adopt-book-writes.md": "cd6cb73a5edc975b388aacd3bd1b973725b6b392",
+      ".migration/plan/adopt-book-writes.tickets.yaml": "f2b28594210bb82c7dff6b940828335ec245a04b",
+      ".migration/returns/9.afs-planner.yaml": "d9d718567d003cbf9f9c2a6f231da0396ad56c81",
+      ".migration/slices/adopt-book-reads.yaml": "d451876952cd846ad872ac5b1ac7ce7737581e14",
+      ".migration/slices/adopt-book-writes.yaml": "39272d94e826f6a2390f4a55a295358847ce88fe"
+    }
   }
 ]

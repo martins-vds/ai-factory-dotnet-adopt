@@ -1,0 +1,8 @@
+epic: 4
+data_paths:
+  source:
+    - "endpoint=GET /Books"
+    - "endpoint=GET /Books/Details/{id}"
+  target:
+    - "endpoint=GET /api/books"
+    - "endpoint=GET /api/books/{id}"

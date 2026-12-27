@@ -1,0 +1,19 @@
+role: afs-planner
+ticket: "9"
+issue: martins-vds/ai-factory-dotnet-adopt#9
+pr: martins-vds/ai-factory-dotnet-adopt#10
+handoff: .migration/handoffs/9.md
+plan: .migration/plan/
+slices:
+  - name: adopt-book-reads
+    anchor: "GET /Books and GET /Books/Details/{id}"
+    tickets: 4
+    blocked_by: []
+  - name: adopt-book-writes
+    anchor: "POST /Books/Create, POST /Books/Edit and POST /Books/Delete/{id}"
+    tickets: 4
+    blocked_by: [adopt-book-reads]
+design_tickets: []
+data_slices: []
+unmapped_capabilities: []
+open_questions: []
