@@ -15,8 +15,15 @@ public sealed class BooksCreateFunctions(BookMutations mutations)
         CreateBookRequest? input;
         try
         {
-            input = await JsonSerializer.DeserializeAsync<CreateBookRequest>(
-                request.Body, JsonSerializerOptions.Web, cancellationToken);
+            var parsed = await BookRequestJson.ReadAsync<CreateBookRequest>(request.Body, cancellationToken);
+            if (parsed.Errors.Count > 0)
+            {
+                return new ProblemResult(new ValidationProblemDetails(parsed.Errors)
+                {
+                    Status = StatusCodes.Status400BadRequest
+                });
+            }
+            input = parsed.Input;
         }
         catch (JsonException)
         {

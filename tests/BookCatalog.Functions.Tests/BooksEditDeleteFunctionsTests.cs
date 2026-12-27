@@ -75,7 +75,6 @@ public class BooksEditDeleteFunctionsTests
     [InlineData("{\"title\":")]
     [InlineData("null")]
     [InlineData("[]")]
-    [InlineData("{\"isActive\":\"wrong\"}")]
     public async Task EditBook_InvalidJson_ReturnsProblemWithoutChangingBook(string json)
     {
         await using var database = new SqlTestDatabase();
@@ -91,6 +90,53 @@ public class BooksEditDeleteFunctionsTests
         var problem = Assert.IsType<ProblemDetails>(badRequest.Value);
         Assert.Equal(StatusCodes.Status400BadRequest, problem.Status);
         Assert.Equal("Invalid JSON request body.", problem.Title);
+        Assert.Equal("Original", (await database.Db.Books.AsNoTracking().SingleAsync()).Title);
+    }
+
+    [Fact]
+    public async Task EditBook_NonnumericYear_ReturnsFieldErrorWithoutChangingBook()
+    {
+        await using var database = new SqlTestDatabase();
+        await database.Db.Database.EnsureCreatedAsync();
+        var book = await new BookMutations(database.Db).CreateAsync(new Book { Title = "Original", Author = "Writer" });
+        var request = new DefaultHttpContext().Request;
+        request.Body = new MemoryStream(Encoding.UTF8.GetBytes("""{"title":"Changed","author":"Writer","publishedYear":"not-a-year"}"""));
+
+        var result = await new BooksEditDeleteFunctions(new BookMutations(database.Db)).EditBook(request, book.Id, default);
+
+        var badRequest = Assert.IsAssignableFrom<BadRequestObjectResult>(result);
+        Assert.Contains("application/problem+json", badRequest.ContentTypes);
+        var problem = Assert.IsType<ValidationProblemDetails>(badRequest.Value);
+        Assert.Equal(["The value 'not-a-year' is not valid for Published Year."], problem.Errors["publishedYear"]);
+        Assert.Equal("Original", (await database.Db.Books.AsNoTracking().SingleAsync()).Title);
+        request.HttpContext.Response.Body = new MemoryStream();
+        await badRequest.ExecuteResultAsync(new ActionContext(request.HttpContext, new RouteData(), new ActionDescriptor()));
+        Assert.Equal("application/problem+json", request.HttpContext.Response.ContentType);
+        Assert.Equal(StatusCodes.Status400BadRequest, request.HttpContext.Response.StatusCode);
+        request.HttpContext.Response.Body.Position = 0;
+        using var body = await JsonDocument.ParseAsync(request.HttpContext.Response.Body);
+        Assert.Equal("The value 'not-a-year' is not valid for Published Year.",
+            body.RootElement.GetProperty("errors").GetProperty("publishedYear")[0].GetString());
+    }
+
+    [Theory]
+    [InlineData("""{"title":12}""", "title", "The value '12' is not valid for Title.")]
+    [InlineData("""{"author":false}""", "author", "The value 'false' is not valid for Author.")]
+    [InlineData("""{"isbn":[]}""", "isbn", "The value '[]' is not valid for ISBN.")]
+    [InlineData("""{"isActive":"wrong"}""", "isActive", "The value 'wrong' is not valid for Active.")]
+    [InlineData("""{"PUBLISHEDYEAR":2147483648}""", "publishedYear", "The value '2147483648' is not valid for Published Year.")]
+    public async Task EditBook_WrongTypedField_ReturnsValidationError(string json, string field, string message)
+    {
+        await using var database = new SqlTestDatabase();
+        await database.Db.Database.EnsureCreatedAsync();
+        var book = await new BookMutations(database.Db).CreateAsync(new Book { Title = "Original", Author = "Writer" });
+        var request = new DefaultHttpContext().Request;
+        request.Body = new MemoryStream(Encoding.UTF8.GetBytes(json));
+
+        var result = await new BooksEditDeleteFunctions(new BookMutations(database.Db)).EditBook(request, book.Id, default);
+
+        var problem = Assert.IsType<ValidationProblemDetails>(Assert.IsAssignableFrom<BadRequestObjectResult>(result).Value);
+        Assert.Equal([message], problem.Errors[field]);
         Assert.Equal("Original", (await database.Db.Books.AsNoTracking().SingleAsync()).Title);
     }
 

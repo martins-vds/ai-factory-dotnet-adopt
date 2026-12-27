@@ -16,8 +16,15 @@ public sealed class BooksEditDeleteFunctions(BookMutations mutations)
         EditBookRequest? input;
         try
         {
-            input = await JsonSerializer.DeserializeAsync<EditBookRequest>(
-                request.Body, JsonSerializerOptions.Web, cancellationToken);
+            var parsed = await BookRequestJson.ReadAsync<EditBookRequest>(request.Body, cancellationToken);
+            if (parsed.Errors.Count > 0)
+            {
+                return new ProblemResult(new ValidationProblemDetails(parsed.Errors)
+                {
+                    Status = StatusCodes.Status400BadRequest
+                });
+            }
+            input = parsed.Input;
         }
         catch (JsonException)
         {

@@ -23,6 +23,8 @@ evidence:
   - .migration/characterization/requests/adopt-book-writes.yaml
   - .migration/characterization/adopt-book-writes.json
   - .migration/evidence/runs/ABW-301.md
+  - .migration/evidence/runs/ABW-302.md
+  - tests/BookCatalog.Functions.Tests/BooksCreateFunctionsTests.cs::CreateBook_NonnumericYear_ReturnsFieldErrorWithoutPersisting
 notes: "Tier-A recording confirms valid POSTs redirect to /, invalid form input re-renders with field messages, and a tokenless POST returns the ASP.NET anti-forgery 500. Ruling #38 says this 500 is not carried into the JSON API and the target asserts no status for the tokenless-form scenario. Target JSON responses and validation use #20/#21; live function-key enforcement is deferred by #19. Capability remains adopted pending slice acceptance."
 quirks:
   - martins-vds/ai-factory-dotnet-adopt#20
@@ -30,11 +32,6 @@ quirks:
   - martins-vds/ai-factory-dotnet-adopt#19
   - martins-vds/ai-factory-dotnet-adopt#38
   - martins-vds/ai-factory-dotnet-adopt#39
-divergences:
-  - case: book.create.yaml#9
-    title: "A nonnumeric year returns the recorded field validation message"
-    reason: "a wrongly typed field in well-formed JSON gets a problem body, not the legacy model-binding field error"
-    ruling: martins-vds/ai-factory-dotnet-adopt#39
 rules:
   - {id: title-required, rule: "A title is required.", source: "shared-legacy-app/src/BookCatalog.Web/Models/Book.cs:10-12"}
   - {id: title-length, rule: "A title is at most 200 characters.", source: "shared-legacy-app/src/BookCatalog.Web/Models/Book.cs:10-12"}
