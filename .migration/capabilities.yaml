@@ -6,8 +6,8 @@ characterization:
   source_builds: unknown
   blockers:
   - 'Windows-only: IIS Express, SQL Server LocalDB, .NET Framework 4.8'
-  tier: B
-  reason: Linux sessions build and test at seams; Windows recording on windows-latest is planned.
+  tier: A
+  reason: afs-record (.github/workflows/afs-record.yml) records the pinned legacy commit on windows-latest, as the stand-in did (martins-vds/ai-factory-dotnet-target 50a6df9); Linux sessions still build and test at seams (tier B).
 capabilities:
 - id: stack-pack
   applies_to: source
