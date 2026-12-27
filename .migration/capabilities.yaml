@@ -2,10 +2,10 @@
 harness_version: 0.2.0
 checked_at: '2026-12-23T00:02:59Z'
 characterization:
-  legacy_environment: unavailable
+  legacy_environment: available
   source_builds: unknown
   blockers:
-  - 'Windows-only: IIS Express, SQL Server LocalDB, .NET Framework 4.8'
+  - 'Windows-only: IIS Express, SQL Server LocalDB, .NET Framework 4.8 (available on windows-latest through afs-record, not in Linux sessions)'
   tier: A
   reason: afs-record (.github/workflows/afs-record.yml) records the pinned legacy commit on windows-latest, as the stand-in did (martins-vds/ai-factory-dotnet-target 50a6df9); Linux sessions still build and test at seams (tier B).
 capabilities:
