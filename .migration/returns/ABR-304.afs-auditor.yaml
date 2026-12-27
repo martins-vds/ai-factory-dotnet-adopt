@@ -1,0 +1,11 @@
+role: afs-auditor
+ticket: ABR-304
+issue: martins-vds/ai-factory-dotnet-adopt#15
+scope: adopt-book-reads
+report: .migration/evidence/adopt-book-reads/audit.md
+capabilities_checked: 2
+gaps: []
+graph_inconsistencies:
+  - "Scratch-root graph-query printed target build commit as '?'; the verified result and target SNAPSHOT both identify b99061255908e2f873340087b9a40fed583a1d7b, and the acceptance target graph gate passed; no graph-content discrepancy."
+verdict: complete
+acceptance_run: .migration/evidence/acceptance-runs/52165606704-1.json
