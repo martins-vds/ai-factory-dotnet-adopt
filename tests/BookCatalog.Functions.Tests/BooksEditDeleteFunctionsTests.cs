@@ -141,6 +141,24 @@ public class BooksEditDeleteFunctionsTests
     }
 
     [Fact]
+    public async Task EditBook_TypeAndRequiredErrors_ReturnsAllFieldErrors()
+    {
+        await using var database = new SqlTestDatabase();
+        await database.Db.Database.EnsureCreatedAsync();
+        var book = await new BookMutations(database.Db).CreateAsync(new Book { Title = "Original", Author = "Writer" });
+        var request = new DefaultHttpContext().Request;
+        request.Body = new MemoryStream(Encoding.UTF8.GetBytes("""{"title":"","author":"","publishedYear":"not-a-year"}"""));
+
+        var result = await new BooksEditDeleteFunctions(new BookMutations(database.Db)).EditBook(request, book.Id, default);
+
+        var problem = Assert.IsType<ValidationProblemDetails>(Assert.IsAssignableFrom<BadRequestObjectResult>(result).Value);
+        Assert.Equal(["The Title field is required."], problem.Errors["title"]);
+        Assert.Equal(["The Author field is required."], problem.Errors["author"]);
+        Assert.Equal(["The value 'not-a-year' is not valid for Published Year."], problem.Errors["publishedYear"]);
+        Assert.Equal("Original", (await database.Db.Books.AsNoTracking().SingleAsync()).Title);
+    }
+
+    [Fact]
     public async Task EditBook_InvalidFields_ReturnsSharedErrorsWithoutChangingBook()
     {
         await using var database = new SqlTestDatabase();

@@ -16,6 +16,7 @@ internal static class BookRequestJson
     {
         using var document = await JsonDocument.ParseAsync(body, cancellationToken: cancellationToken);
         var errors = new Dictionary<string, string[]>();
+        var invalidFields = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         if (document.RootElement.ValueKind == JsonValueKind.Object)
         {
             foreach (var property in document.RootElement.EnumerateObject())
@@ -43,13 +44,30 @@ internal static class BookRequestJson
                     var value = property.Value;
                     var attempted = value.ValueKind == JsonValueKind.String ? value.GetString() : value.GetRawText();
                     errors[key!] = [$"The value '{attempted}' is not valid for {displayName}."];
+                    invalidFields.Add(property.Name);
                 }
             }
         }
 
-        return errors.Count == 0
-            ? (document.RootElement.Deserialize<T>(JsonSerializerOptions.Web), errors)
-            : (default, errors);
+        if (errors.Count == 0)
+        {
+            return (document.RootElement.Deserialize<T>(JsonSerializerOptions.Web), errors);
+        }
+
+        using var buffer = new MemoryStream();
+        using (var writer = new Utf8JsonWriter(buffer))
+        {
+            writer.WriteStartObject();
+            foreach (var property in document.RootElement.EnumerateObject())
+            {
+                if (!invalidFields.Contains(property.Name))
+                {
+                    property.WriteTo(writer);
+                }
+            }
+            writer.WriteEndObject();
+        }
+        return (JsonSerializer.Deserialize<T>(buffer.ToArray(), JsonSerializerOptions.Web), errors);
     }
 }
 
@@ -96,15 +114,19 @@ public sealed class BookMutations(BookCatalogDbContext db)
         return true;
     }
 
-    private static void Validate(Book book)
+    internal static void Validate(Book book, Dictionary<string, string[]>? bindingErrors = null)
     {
         var results = new List<ValidationResult>();
-        if (!Validator.TryValidateObject(book, new ValidationContext(book), results, validateAllProperties: true))
+        Validator.TryValidateObject(book, new ValidationContext(book), results, validateAllProperties: true);
+        var errors = bindingErrors ?? [];
+        foreach (var group in results
+            .SelectMany(result => result.MemberNames.Select(name => (name, result.ErrorMessage)))
+            .GroupBy(result => JsonNamingPolicy.CamelCase.ConvertName(result.name)))
         {
-            var errors = results
-                .SelectMany(result => result.MemberNames.Select(name => (name, result.ErrorMessage)))
-                .GroupBy(result => JsonNamingPolicy.CamelCase.ConvertName(result.name))
-                .ToDictionary(group => group.Key, group => group.Select(result => result.ErrorMessage!).ToArray());
+            errors.TryAdd(group.Key, group.Select(result => result.ErrorMessage!).ToArray());
+        }
+        if (errors.Count > 0)
+        {
             throw new BookValidationException(errors);
         }
     }

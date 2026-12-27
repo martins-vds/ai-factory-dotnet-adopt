@@ -120,6 +120,23 @@ public class BooksCreateFunctionsTests
     }
 
     [Fact]
+    public async Task CreateBook_TypeAndRequiredErrors_ReturnsAllFieldErrors()
+    {
+        await using var database = new SqlTestDatabase();
+        await database.Db.Database.EnsureCreatedAsync();
+        var request = new DefaultHttpContext().Request;
+        request.Body = new MemoryStream(Encoding.UTF8.GetBytes("""{"title":"","author":"","publishedYear":"not-a-year"}"""));
+
+        var result = await new BooksCreateFunctions(new BookMutations(database.Db)).CreateBook(request, default);
+
+        var problem = Assert.IsType<ValidationProblemDetails>(Assert.IsAssignableFrom<BadRequestObjectResult>(result).Value);
+        Assert.Equal(["The Title field is required."], problem.Errors["title"]);
+        Assert.Equal(["The Author field is required."], problem.Errors["author"]);
+        Assert.Equal(["The value 'not-a-year' is not valid for Published Year."], problem.Errors["publishedYear"]);
+        Assert.Empty(await database.Db.Books.AsNoTracking().ToListAsync());
+    }
+
+    [Fact]
     public async Task CreateBook_InvalidFields_ReturnsSharedValidationErrorsWithoutPersisting()
     {
         await using var database = new SqlTestDatabase();
