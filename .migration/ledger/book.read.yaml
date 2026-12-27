@@ -14,9 +14,10 @@ target:
     - src/BookCatalog.Functions/BookQueries.cs:FindAsync
     - src/BookCatalog.Functions/Book.cs:Book
 status: adopted
-characterization_tier: B
+characterization_tier: A
 evidence:
   - .migration/characterization/adopt-book-reads/observations.md
+  - .migration/characterization/adopt-book-reads.json
   - tests/BookCatalog.Characterization.Reads/BookReadCharacterizationTests.cs::Details_ReturnsAnInactiveBookById
   - tests/BookCatalog.Characterization.Reads/BookReadCharacterizationTests.cs::Details_MissingIdReturnsNotFound
   - .migration/evidence/runs/ABR-301.md

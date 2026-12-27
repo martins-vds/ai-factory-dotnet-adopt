@@ -1,34 +1,53 @@
 capability: book.read
 title: Read a book by id
 cases:
-  - title: An inactive book can be read with the approved JSON fields
+  - title: An active book can be read by id
     rule: lookup-by-id
-    oracle: .migration/characterization/adopt-book-reads/observations.md
     ruling: martins-vds/ai-factory-dotnet-adopt#17
-    given:
-      requests:
-        - method: POST
-          path: /api/books
-          json: {title: Inactive, author: Writer, isbn: null, publishedYear: null, isActive: false}
-          capture: {book_id: id, created_date: createdDate}
     when:
-      http: {method: GET, path: "/api/books/${book_id}"}
+      replay:
+        recording: .migration/characterization/adopt-book-reads.json
+        exchange: active-details
+        as: {method: GET, path: /api/books/101}
     then:
       status: 200
+      replay: {body: ignore}
       json:
-        id: "${book_id}"
-        title: Inactive
-        author: Writer
+        id: 101
+        title: alpha
+        author: Ada Alpha
+        isbn: "9780000000101"
+        publishedYear: 2001
+        isActive: true
+        createdDate: "2020-01-02T03:04:05"
+  - title: An inactive book can be read by id
+    rule: lookup-by-id
+    ruling: martins-vds/ai-factory-dotnet-adopt#17
+    when:
+      replay:
+        recording: .migration/characterization/adopt-book-reads.json
+        exchange: inactive-details
+        as: {method: GET, path: /api/books/106}
+    then:
+      status: 200
+      replay: {body: ignore}
+      json:
+        id: 106
+        title: Hidden book
+        author: H. Reader
         isbn: null
         publishedYear: null
         isActive: false
-        createdDate: "${created_date}"
+        createdDate: "2025-06-07T08:09:10"
   - title: A missing id returns not found with no response body
     rule: missing-id
-    oracle: .migration/characterization/adopt-book-reads/observations.md
     ruling: martins-vds/ai-factory-dotnet-adopt#17
     when:
-      http: {method: GET, path: /api/books/2147483647}
+      replay:
+        recording: .migration/characterization/adopt-book-reads.json
+        exchange: missing-details
+        as: {method: GET, path: /api/books/2147483647}
     then:
       status: 404
+      replay: {body: ignore}
       empty: true

@@ -14,9 +14,10 @@ target:
     - src/BookCatalog.Functions/BookQueries.cs:ListAsync
     - src/BookCatalog.Functions/Book.cs:Book
 status: adopted
-characterization_tier: B
+characterization_tier: A
 evidence:
   - .migration/characterization/adopt-book-reads/observations.md
+  - .migration/characterization/adopt-book-reads.json
   - tests/BookCatalog.Characterization.Reads/BookReadCharacterizationTests.cs::Index_ExcludesInactiveBooksAndOrdersActiveBooksByTitle
   - tests/BookCatalog.Characterization.Reads/BookReadCharacterizationTests.cs::Index_WithNoActiveBooks_ReturnsAnEmptyList
   - tests/BookCatalog.Functions.Tests/BookQueriesTests.cs::ListAsync_NoActiveBooks_ReturnsEmpty
