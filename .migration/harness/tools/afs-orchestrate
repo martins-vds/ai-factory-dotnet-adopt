@@ -1,0 +1,283 @@
+#!/usr/bin/env python3
+"""afs-orchestrate — start the Program Orchestrator on the operator's machine with a session's tools (ADR-0106).
+
+  python .migration/harness/tools/afs-orchestrate [--home .afs-local] [--skip-setup] [-- COPILOT_ARGS...]
+
+The target's hooks run before every tool call: RTK's `rtk hook copilot`, and the harness's own hooks under the
+pinned Python. A cloud session gets those tools from copilot-setup-steps, and a local worker from afs-worker
+(ADR-0085). The Program Orchestrator runs from a plain clone under the operator's own sign-in, so it got neither:
+in M7 every one of its tool calls was denied ("hook errored"), and it stopped before planning anything; once
+RTK was there, its setup check stopped on the profile's .NET 11 SDK, which the machine didn't have; and the Analyst
+it dispatched stopped on the missing `.source`; and the Auditor it dispatched had no Graphify. RTK's hook
+stays as RTK writes it (ADR-0054); the orchestrator starts like any other session instead.
+
+This runs `afs-session-setup source rtk python runtimes tools services graphify` (the pinned source read-only in
+`.source`, where the Analyst and Characterizer it dispatches read it; then the tools into `--home`, default
+`.afs-local` in the clone, git-excluded, nothing in the operator's home; and the profile's test services as the
+session's own compose project, reached through sockets like a local worker's, ADR-0087; or, when they can't
+run on this machine, none, with AFS_LOCAL_SERVICES=unavailable for afs-where, ADR-0110), then starts `copilot --agent=afs-program-orchestrator` with RTK and the venv first on the
+PATH. Arguments after `--` go to copilot in place of the default `--agent=afs-program-orchestrator`, e.g.
+`-- --agent=afs-program-orchestrator -p "Start the migration: plan the first slice."`.
+"""
+import argparse
+import json
+import os
+import pathlib
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+
+HERE = pathlib.Path(__file__).resolve().parent
+SETUP = HERE / "afs-session-setup"
+DEFAULT = ["--agent=afs-program-orchestrator"]
+
+
+def session_env(base, env_file, path_file):
+    """The session's environment: ours, plus what setup exported, its PATH entries first (later lines win)."""
+    env = dict(base)
+    for line in pathlib.Path(env_file).read_text(encoding="utf-8").splitlines():
+        key, sep, value = line.partition("=")
+        if sep and key:
+            env[key] = value
+    dirs = [d for d in pathlib.Path(path_file).read_text(encoding="utf-8").splitlines() if d]
+    env["PATH"] = os.pathsep.join([*reversed(dirs), env.get("PATH", "")])
+    return env
+
+
+def exclude(root, pattern):
+    path = root / ".git/info/exclude"
+    if not (root / ".git").is_dir():
+        return
+    have = path.read_text(encoding="utf-8").splitlines() if path.exists() else []
+    if pattern not in have:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with path.open("a", encoding="utf-8") as f:
+            f.write(f"# afs-orchestrate (ADR-0106)\n{pattern}\n")
+
+
+def install_gh_shim(home, env):
+    """With the AFS GitHub App configured, `gh pr create` in this session runs as the App (afs-gh), so the operator
+    can approve the PRs it opens; without it, say what that costs (M7: the stand-in's acceptance PR, opened under
+    the approver's own login, could never be signed off)."""
+    real = shutil.which("gh", path=env["PATH"])
+    if not (env.get("AFS_APP_CLIENT_ID") and env.get("AFS_APP_PRIVATE_KEY_FILE")):
+        print("afs-orchestrate: warning: the AFS GitHub App isn't configured here (AFS_APP_CLIENT_ID, "
+              "AFS_APP_PRIVATE_KEY_FILE), so the PRs this session opens are yours, and you can't approve your own "
+              "PR: a slice's sign-off (an approver's review) needs them opened as the App (docs/operator-setup.md)",
+              file=sys.stderr)
+        return
+    if not real:
+        return
+    shim = home / "gh-shim"
+    shim.mkdir(parents=True, exist_ok=True)
+    (shim / "gh").write_text(f'#!/bin/sh\nexec "{sys.executable}" "{HERE / "afs-gh"}" "$@"\n', encoding="utf-8")
+    (shim / "gh").chmod(0o755)
+    env.update(AFS_REAL_GH=real, AFS_HOME=str(home))
+    env["PATH"] = os.pathsep.join([str(shim), env["PATH"]])
+    print("afs-orchestrate: `gh pr create` runs as the AFS GitHub App in this session (afs-gh)", flush=True)
+
+
+ISOLATE = "orchestrator"
+
+
+def isolated(root, home):
+    """The session's compose project and home: services as `afs-orchestrator`, reached through sockets."""
+    return ["--root", str(root), "--home", str(home), "--isolate", ISOLATE]
+
+
+def services_here(root, home):
+    """("ok", "") when the profile's test services can run on this machine, else ("unavailable", why): no Docker,
+    or an image with no build for this machine's architecture (`afs-services platforms`, which reads single- and
+    multi-arch images). A profile without services is "ok": there's nothing to start."""
+    venv = home / "venv/bin/python"
+    py = str(venv) if venv.is_file() else sys.executable
+    if not (root / ".migration/profile.yaml").is_file():
+        return "ok", ""
+    if not shutil.which("docker"):
+        why = "docker isn't on the PATH"
+    else:
+        r = subprocess.run([py, str(HERE / "afs-services"), "platforms"], cwd=root, capture_output=True, text=True)
+        if r.returncode == 0:
+            return "ok", ""
+        lines = [ln.strip() for ln in (r.stderr + "\n" + r.stdout).splitlines()
+                 if ln.strip() and not ln.startswith("AFS-")]
+        why = lines[0] if lines else f"afs-services platforms exited {r.returncode}"
+    print(f"afs-orchestrate: the test services can't run on this machine ({why}); the session starts without them, "
+          "and `afs-where <role>` sends the roles that need them to the Copilot cloud agent (ADR-0110)", flush=True)
+    return "unavailable", why
+
+
+def services_down(root, home):
+    """Stop the session's test services when it ends, as afs-worker does."""
+    r = subprocess.run([sys.executable, str(SETUP), "down", *isolated(root, home)], capture_output=True, text=True)
+    if r.returncode:
+        print(f"afs-orchestrate: couldn't stop the test services: {(r.stderr or r.stdout).strip()[-300:]}",
+              file=sys.stderr)
+
+
+def main(argv=None):
+    argv = sys.argv[1:] if argv is None else argv
+    rest = []
+    if "--" in argv:
+        i = argv.index("--")
+        argv, rest = argv[:i], argv[i + 1:]
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--home", default=".afs-local", help="where RTK and the venv go (default: .afs-local here)")
+    ap.add_argument("--skip-setup", action="store_true", help="reuse what an earlier run put in --home")
+    ap.add_argument("--commit-record", metavar="BRANCH", action="append",
+                    help="only commit the clone's uncommitted session records to BRANCH (repeatable) and push: for a "
+                         "PR an earlier session opened before it did this itself")
+    a = ap.parse_args(argv)
+    root = pathlib.Path(".").resolve()
+    if a.commit_record:
+        with tempfile.TemporaryDirectory() as d:
+            listed = pathlib.Path(d) / "branches"
+            listed.write_text("\n".join(a.commit_record) + "\n", encoding="utf-8")
+            lines = commit_session_records(root, listed, 0)
+        for line in lines:
+            print(f"afs-orchestrate: {line}")
+        return 0 if lines and all(not ln.startswith(("couldn't", "no session")) for ln in lines) else 1
+    if not (root / ".migration/harness").is_dir():
+        print("afs-orchestrate: run it from the target clone (no .migration/harness here)", file=sys.stderr)
+        return 2
+    home = pathlib.Path(a.home)
+    home = (root / home) if not home.is_absolute() else home
+    if home.is_relative_to(root):
+        exclude(root, home.relative_to(root).as_posix() + "/")
+    with tempfile.TemporaryDirectory() as d:
+        env_file, path_file = pathlib.Path(d) / "session.env", pathlib.Path(d) / "session.path"
+        env_file.write_text("", encoding="utf-8")
+        path_file.write_text("", encoding="utf-8")
+        local_services = None
+        if not a.skip_setup:
+            # services: the agents this session dispatches run the gates and the spec host in it, so they need
+            # the test database as much as a local worker does (M7: the write slice's Analyst got 14 failing
+            # tests, "ConnectionStrings__BookCatalog is required", and the orchestrator stopped on them). When
+            # they can't run on this machine at all, the session starts without them and afs-where routes the
+            # roles that need them to the Copilot cloud agent (ADR-0110).
+            for steps in (["source", "rtk", "python", "runtimes", "tools"], None, ["graphify"]):
+                if steps is None:
+                    local_services = services_here(root, home)
+                    if local_services[0] != "ok":
+                        continue
+                    steps = ["services"]
+                r = subprocess.run([sys.executable, str(SETUP), *steps, *isolated(root, home),
+                                    "--env-file", str(env_file), "--path-file", str(path_file)])
+                if r.returncode:
+                    print("afs-orchestrate: session setup failed; the orchestrator isn't started, since every tool "
+                          "call would be denied by the target's hooks", file=sys.stderr)
+                    return 1
+        else:
+            path_file.write_text("\n".join(str(p) for p in (home / "bin", home / "venv/bin", home / "dotnet")
+                                           if p.is_dir()) + "\n",
+                                 encoding="utf-8")
+        env = session_env(os.environ, env_file, path_file)
+        if local_services:
+            env["AFS_LOCAL_SERVICES"], env["AFS_LOCAL_SERVICES_REASON"] = local_services
+    if not shutil.which("rtk", path=env["PATH"]):
+        print(f"afs-orchestrate: no rtk on the session's PATH after setup ({home}/bin); the target's RTK hook would "
+              "deny every tool call", file=sys.stderr)
+        return 1
+    env["AFS_ORCHESTRATED"] = "1"   # afs-preflight opens quirk drafts itself in such a session (ADR-0106)
+    install_gh_shim(home, env)
+    copilot = shutil.which("copilot", path=env["PATH"])
+    if not copilot:
+        print("afs-orchestrate: the Copilot CLI (copilot) isn't installed; see docs/operator-setup.md", file=sys.stderr)
+        return 1
+    args = [copilot, *(rest or DEFAULT)]
+    print(f"afs-orchestrate: starting {' '.join(args[1:])} with {home}/bin first on the PATH", flush=True)
+    opened = home / "opened-branches"
+    if opened.exists():
+        opened.unlink()
+    started = time.time()
+    try:
+        code = subprocess.run(args, env=env).returncode
+    finally:
+        if not a.skip_setup and env.get("AFS_LOCAL_SERVICES") == "ok":
+            services_down(root, home)
+    for line in commit_session_records(root, opened, started):
+        print(f"afs-orchestrate: {line}", flush=True)
+    return code
+
+
+COST_RECORD = re.compile(r"\.migration/(costs/[A-Za-z0-9._-]+\.json|evidence/finish-check/[A-Za-z0-9._-]+\.json"
+                         r"|evidence/runs/[A-Za-z0-9._-]+\.md)")
+
+
+def place_record(src, dest, wt=None):
+    """Put the session record `src` in the worktree as a new file, and return its repo path (None if the branch
+    already holds this exact snapshot). Records are append-only (ADR-0021). A resumed session (the orchestrator is
+    long-lived) already has `<session>.json` on the branch from an earlier PR, so a later snapshot goes to
+    `<session>.<recorded UTC>.json`: afs-costs keeps each session's latest snapshot, so nothing is counted twice."""
+    data = src.read_bytes()
+    folder = dest.parent
+    folder.mkdir(parents=True, exist_ok=True)
+    wt = wt or folder.parent.parent
+    if "costs" not in dest.parts:      # a finish check's evidence or a run journal: the session's latest copy
+        if dest.exists() and dest.read_bytes() == data:
+            return None
+        dest.write_bytes(data)
+        return dest.relative_to(wt).as_posix()
+    if any(p.read_bytes() == data for p in folder.glob(f"{src.stem}*.json")):
+        return None
+    if dest.exists():
+        try:
+            stamp = json.loads(data).get("recorded_at") or ""
+        except ValueError:
+            stamp = ""
+        stamp = re.sub(r"[^0-9T]", "", stamp[:19])            # whole seconds: 2026-12-24T13:34:02.0000 → …T133402
+        stamp = f"{stamp}Z" if len(stamp) == 15 else time.strftime("%Y%m%dT%H%M%SZ", time.gmtime())
+        dest = folder / f"{src.stem}.{stamp}.json"
+    dest.write_bytes(data)
+    return dest.relative_to(wt).as_posix()
+
+
+def commit_session_records(root, opened, started):
+    """The session's last step, as Copilot's final commit is in the cloud and afs-worker's locally: the cost hook
+    writes .migration/costs/<session>.json when the session ends, so commit the records this session wrote (and
+    nothing else) to each branch it opened a PR for through afs-gh, in a throwaway worktree, and push. A PR whose
+    author is the App is an agent PR, and the PR check fails one without a session record (ADR-0082, ADR-0107)."""
+    branches = opened.read_text(encoding="utf-8").split() if opened.is_file() else []
+    if not branches:
+        return []
+    def git(*a, cwd=root, check=True):
+        return subprocess.run(["git", "-C", str(cwd), *a], capture_output=True, text=True, check=check)
+    # the session's records: its cost record, its finish checks' evidence (ADR-0111) and the run journals it wrote,
+    # which otherwise stayed untracked in the clone and blocked the next session's finish check (M7)
+    status = git("status", "--porcelain", "--untracked-files=all", "--", ".migration/costs",
+                 ".migration/evidence/finish-check", ".migration/evidence/runs").stdout
+    files = [ln[3:].strip() for ln in status.splitlines() if COST_RECORD.fullmatch(ln[3:].strip())
+             and (root / ln[3:].strip()).stat().st_mtime >= started - 1]
+    if not files:
+        return [f"no session record to commit to {', '.join(branches)}"]
+    who = [] if git("config", "user.email", check=False).stdout.strip() else [
+        "-c", "user.name=afs-orchestrate", "-c", "user.email=afs-orchestrate@users.noreply.github.com"]
+    out = []
+    for branch in branches:
+        with tempfile.TemporaryDirectory() as d:
+            wt = pathlib.Path(d) / "wt"
+            try:
+                git("fetch", "-q", "origin", branch)
+                git("worktree", "add", "-q", "--detach", str(wt), "FETCH_HEAD")
+                written = [w for w in (place_record(root / f, wt / f, wt) for f in files) if w]
+                if not written:
+                    out.append(f"{branch} already has the session record")
+                    continue
+                git("add", "--", *written, cwd=wt)
+                git(*who, "commit", "-q", "-m", "Session record (ADR-0021)", "--", *written, cwd=wt)
+                git("push", "-q", "origin", f"HEAD:refs/heads/{branch}", cwd=wt)
+                out.append(f"committed {', '.join(written)} to {branch}")
+            except subprocess.CalledProcessError as e:
+                out.append(f"couldn't commit the session record to {branch}: {(e.stderr or e.stdout or str(e)).strip()}")
+            finally:
+                git("worktree", "remove", "--force", str(wt), check=False)
+    return out
+
+
+if __name__ == "__main__":
+    sys.path.insert(0, str(HERE))
+    import afs_trace
+    afs_trace.run(main)

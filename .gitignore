@@ -1,2 +1,9 @@
 bin/
 obj/
+.source/
+/.source
+.migration/runs/
+.migration/data/snapshot/
+.migration/data/target-export/
+__pycache__/
+*.afs-spec-mutation
