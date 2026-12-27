@@ -1,6 +1,7 @@
 role: afs-characterizer
 ticket: ABR-301
 issue: martins-vds/ai-factory-dotnet-adopt#12
+pr: martins-vds/ai-factory-dotnet-adopt#16
 tier_used: {A: 0, B: 2, C: 0}
 suite:
   path: tests/BookCatalog.Characterization.Reads/BookCatalog.Characterization.Reads.csproj
@@ -11,11 +12,11 @@ predicted_vs_observed: {match: 4, differs: 0}
 ledger_updated: [book.list-active, book.read]
 quirk_tickets: []
 review_only_requests:
-  - "book.list-active, book.read: real-host function-key evidence is unavailable; target issue martins-vds/ai-factory-dotnet-target#51 remains open."
+  - "book.list-active, book.read: live function-key enforcement is deferred to a deployment slice under martins-vds/ai-factory-dotnet-adopt#19."
 spec:
   files:
     - .migration/spec/adopt-book-reads/book.list-active.yaml
     - .migration/spec/adopt-book-reads/book.read.yaml
-  cases: 5
-  rules_proved: 5
-handoff: .migration/handoffs/ABR-301.md
+  cases: 4
+  rules_proved: 4
+handoff: null
