@@ -86,6 +86,7 @@ public class BooksCreateFunctionsTests
         var badRequest = Assert.IsAssignableFrom<BadRequestObjectResult>(result);
         Assert.Contains("application/problem+json", badRequest.ContentTypes);
         var problem = Assert.IsType<ValidationProblemDetails>(badRequest.Value);
+        Assert.Single(problem.Errors);
         Assert.Equal(["The value 'not-a-year' is not valid for Published Year."], problem.Errors["publishedYear"]);
         Assert.Empty(await database.Db.Books.AsNoTracking().ToListAsync());
         request.HttpContext.Response.Body = new MemoryStream();

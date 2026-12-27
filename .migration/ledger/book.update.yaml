@@ -35,14 +35,17 @@ quirks:
 rules:
   - {id: editable-fields, rule: "An update changes title, author, ISBN, published year and active status for an existing book.", source: "shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:75-81"}
   - {id: preserve-server-fields, rule: "An update preserves the existing id and creation date.", source: "shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:69-81"}
-  - {id: update-response, rule: "A valid JSON update returns 200 with the updated book.", source: "martins-vds/ai-factory-dotnet-adopt#21"}
-  - {id: missing-id, rule: "A valid update for a missing id returns 404 with an empty body.", source: "martins-vds/ai-factory-dotnet-adopt#21"}
+  - {id: update-response, kind: interface, rule: "A valid JSON update returns 200 with the updated book.", source: "martins-vds/ai-factory-dotnet-adopt#21"}
+  - {id: missing-id, kind: interface, rule: "A valid update for a missing id returns 404 with an empty body.", source: "martins-vds/ai-factory-dotnet-adopt#21"}
   - {id: title-required, rule: "A title is required.", source: "shared-legacy-app/src/BookCatalog.Web/Models/Book.cs:10-12"}
+  - {id: title-length, rule: "A title is at most 200 characters.", source: "shared-legacy-app/src/BookCatalog.Web/Models/Book.cs:10-12", no_spec: "The update spec has no overlength title case; the direct use-case test covers it."}
   - {id: author-required, rule: "An author is required.", source: "shared-legacy-app/src/BookCatalog.Web/Models/Book.cs:14-16"}
+  - {id: author-length, rule: "An author is at most 100 characters.", source: "shared-legacy-app/src/BookCatalog.Web/Models/Book.cs:14-16", no_spec: "The update spec has no overlength author case; the direct use-case test covers it."}
   - {id: isbn-length, rule: "ISBN is optional and at most 13 characters.", source: "shared-legacy-app/src/BookCatalog.Web/Models/Book.cs:18-19"}
   - {id: published-year-range, rule: "Published year is optional and, when present, is from 1800 through 2100.", source: "shared-legacy-app/src/BookCatalog.Web/Models/Book.cs:21-23"}
-  - {id: invalid-json, rule: "Malformed or missing JSON returns a 400 problem response.", source: "martins-vds/ai-factory-dotnet-adopt#21"}
+  - {id: invalid-json, kind: interface, rule: "Malformed or missing JSON returns a 400 problem response.", source: "martins-vds/ai-factory-dotnet-adopt#21"}
   - id: function-key-authorization
+    kind: interface
     rule: "The function endpoint is configured for function-key authorization."
     source: "martins-vds/ai-factory-dotnet-adopt#19"
     no_spec: "The local spec host does not enforce function keys; live enforcement is verified in the deployment slice."

@@ -54,6 +54,19 @@ public class BooksEditDeleteFunctionsTests
     }
 
     [Fact]
+    public async Task DeleteBook_MissingBook_ReturnsNotFoundWithEmptyBodyOverHttp()
+    {
+        await using var database = new SqlTestDatabase();
+        await database.Db.Database.EnsureCreatedAsync();
+        await using var host = await BookCatalogHttpHost.StartAsync(database.ConnectionString, enableAuth: false);
+
+        using var response = await host.Client.DeleteAsync("/api/books/2147483647");
+
+        Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
+        Assert.Equal(string.Empty, await response.Content.ReadAsStringAsync());
+    }
+
+    [Fact]
     public async Task EditBook_NullOptionalValuesAndActive_UpdatesBook()
     {
         await using var database = new SqlTestDatabase();
@@ -107,6 +120,7 @@ public class BooksEditDeleteFunctionsTests
         var badRequest = Assert.IsAssignableFrom<BadRequestObjectResult>(result);
         Assert.Contains("application/problem+json", badRequest.ContentTypes);
         var problem = Assert.IsType<ValidationProblemDetails>(badRequest.Value);
+        Assert.Single(problem.Errors);
         Assert.Equal(["The value 'not-a-year' is not valid for Published Year."], problem.Errors["publishedYear"]);
         Assert.Equal("Original", (await database.Db.Books.AsNoTracking().SingleAsync()).Title);
         request.HttpContext.Response.Body = new MemoryStream();
@@ -117,6 +131,25 @@ public class BooksEditDeleteFunctionsTests
         using var body = await JsonDocument.ParseAsync(request.HttpContext.Response.Body);
         Assert.Equal("The value 'not-a-year' is not valid for Published Year.",
             body.RootElement.GetProperty("errors").GetProperty("publishedYear")[0].GetString());
+    }
+
+    [Fact]
+    public async Task EditBook_NonnumericYear_ReturnsValidationProblemOverHttp()
+    {
+        await using var database = new SqlTestDatabase();
+        await database.Db.Database.EnsureCreatedAsync();
+        var book = await new BookMutations(database.Db).CreateAsync(new Book { Title = "Original", Author = "Writer" });
+        await using var host = await BookCatalogHttpHost.StartAsync(database.ConnectionString, enableAuth: false);
+
+        using var response = await host.Client.PutAsync($"/api/books/{book.Id}",
+            new StringContent("""{"title":"Changed","author":"Writer","publishedYear":"not-a-year"}""", Encoding.UTF8, "application/json"));
+
+        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+        Assert.Equal("application/problem+json", response.Content.Headers.ContentType?.MediaType);
+        using var body = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
+        Assert.Equal("The value 'not-a-year' is not valid for Published Year.",
+            body.RootElement.GetProperty("errors").GetProperty("publishedYear")[0].GetString());
+        Assert.Equal("Original", (await database.Db.Books.AsNoTracking().SingleAsync()).Title);
     }
 
     [Theory]
@@ -171,6 +204,7 @@ public class BooksEditDeleteFunctionsTests
 
         var badRequest = Assert.IsAssignableFrom<BadRequestObjectResult>(result);
         var problem = Assert.IsType<ValidationProblemDetails>(badRequest.Value);
+        Assert.Equal(StatusCodes.Status400BadRequest, problem.Status);
         Assert.Equal(["The Title field is required."], problem.Errors["title"]);
         Assert.Equal(["The Author field is required."], problem.Errors["author"]);
         Assert.Equal(["The field ISBN must be a string with a maximum length of 13."], problem.Errors["isbn"]);
@@ -188,6 +222,7 @@ public class BooksEditDeleteFunctionsTests
         Assert.Equal(StatusCodes.Status400BadRequest, request.HttpContext.Response.StatusCode);
         request.HttpContext.Response.Body.Position = 0;
         using var body = await JsonDocument.ParseAsync(request.HttpContext.Response.Body);
+        Assert.Equal(StatusCodes.Status400BadRequest, body.RootElement.GetProperty("status").GetInt32());
         Assert.Equal("The Title field is required.", body.RootElement.GetProperty("errors").GetProperty("title")[0].GetString());
     }
 

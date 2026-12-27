@@ -33,8 +33,9 @@ quirks:
   - martins-vds/ai-factory-dotnet-adopt#38
 rules:
   - {id: delete-existing, rule: "Deleting an existing book removes it and the API returns 204 with no body.", source: "shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:101-107"}
-  - {id: missing-id, rule: "Deleting a missing book returns 404 with an empty body.", source: "martins-vds/ai-factory-dotnet-adopt#6"}
+  - {id: missing-id, kind: interface, rule: "Deleting a missing book returns 404 with an empty body.", source: "martins-vds/ai-factory-dotnet-adopt#6"}
   - id: function-key-authorization
+    kind: interface
     rule: "The function endpoint is configured for function-key authorization."
     source: "martins-vds/ai-factory-dotnet-adopt#19"
     no_spec: "The local spec host does not enforce function keys; live enforcement is verified in the deployment slice."

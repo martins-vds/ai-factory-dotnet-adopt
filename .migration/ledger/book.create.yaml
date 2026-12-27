@@ -40,11 +40,12 @@ rules:
   - {id: isbn-length, rule: "ISBN is optional and at most 13 characters.", source: "shared-legacy-app/src/BookCatalog.Web/Models/Book.cs:18-19"}
   - {id: published-year-range, rule: "Published year is optional and, when present, is from 1800 through 2100.", source: "shared-legacy-app/src/BookCatalog.Web/Models/Book.cs:21-23"}
   - {id: freeform-isbn, rule: "ISBN accepts arbitrary short text without format validation.", source: "martins-vds/ai-factory-dotnet-adopt#20"}
-  - {id: optional-fields, rule: "Omitted or empty ISBN and published year are represented as null in the JSON API.", source: "martins-vds/ai-factory-dotnet-adopt#21"}
-  - {id: missing-active-false, rule: "An omitted active flag defaults to false in the JSON API.", source: "martins-vds/ai-factory-dotnet-adopt#21"}
-  - {id: create-response, rule: "A valid JSON create returns 201, the created book, and its Location.", source: "martins-vds/ai-factory-dotnet-adopt#21"}
-  - {id: invalid-json, rule: "Malformed or missing JSON returns a 400 problem response.", source: "martins-vds/ai-factory-dotnet-adopt#21"}
+  - {id: optional-fields, kind: interface, rule: "Omitted or empty ISBN and published year are represented as null in the JSON API.", source: "martins-vds/ai-factory-dotnet-adopt#21"}
+  - {id: missing-active-false, kind: interface, rule: "An omitted active flag defaults to false in the JSON API.", source: "martins-vds/ai-factory-dotnet-adopt#21"}
+  - {id: create-response, kind: interface, rule: "A valid JSON create returns 201, the created book, and its Location.", source: "martins-vds/ai-factory-dotnet-adopt#21"}
+  - {id: invalid-json, kind: interface, rule: "Malformed or missing JSON returns a 400 problem response.", source: "martins-vds/ai-factory-dotnet-adopt#21"}
   - id: function-key-authorization
+    kind: interface
     rule: "The function endpoint is configured for function-key authorization."
     source: "martins-vds/ai-factory-dotnet-adopt#19"
     no_spec: "The local spec host does not enforce function keys; live enforcement is verified in the deployment slice."
