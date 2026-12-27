@@ -1,0 +1,12 @@
+[
+  {
+    "at": "2026-12-27T20:09:21Z",
+    "ticket": "ABR-303",
+    "role": "afs-verifier",
+    "decision": "pass",
+    "why": "clean (by hand)",
+    "owned": {
+      ".migration/returns/ABR-303.afs-verifier.yaml": "2d4a226149a7ec1a2b82812d8ca11e74e092f475"
+    }
+  }
+]

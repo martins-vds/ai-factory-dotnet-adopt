@@ -1,0 +1,97 @@
+role: afs-verifier
+ticket: ABR-303
+issue: martins-vds/ai-factory-dotnet-adopt#14
+pr: martins-vds/ai-factory-dotnet-adopt#27
+verdict: pass
+gates:
+  build: 0
+  behavior: 0
+  idiom: 0
+  spec: 0
+  crap: "n/a: no C# files to analyze"
+  mutation_changed: "n/a: no-mutable-code-changed"
+  regression: 0
+evidence_logs: [.migration/evidence/runs/ABR-303.md]
+findings: []
+tests_added: []
+ledger_issues: []
+quirk_tickets: []
+rules:
+  - capability: book.list-active
+    ledger_rule: active-only
+    rule: Only active books appear in the list.
+    use_case: BookQueries.ListAsync
+    test: tests/BookCatalog.Functions.Tests/BookQueriesTests.cs::ListAsync_ExcludesInactiveBooks
+    enforced: true
+  - capability: book.list-active
+    ledger_rule: title-order
+    rule: Order active titles using the ruled collation and ascending Id tie-break.
+    use_case: BookQueries.ListAsync
+    test: tests/BookCatalog.Functions.Tests/BookQueriesTests.cs::ListAsync_OrdersBySqlCollationThenId
+    enforced: true
+  - capability: book.list-active
+    ledger_rule: empty-list
+    rule: Return an empty list when no books are active.
+    use_case: BookQueries.ListAsync
+    test: tests/BookCatalog.Functions.Tests/BookQueriesTests.cs::ListAsync_NoActiveBooks_ReturnsEmpty
+    enforced: true
+  - capability: book.read
+    ledger_rule: lookup-by-id
+    rule: Find books by id including inactive books.
+    use_case: BookQueries.FindAsync
+    test: tests/BookCatalog.Functions.Tests/BookQueriesTests.cs::FindAsync_IncludesInactiveAndReturnsNullForMissing
+    enforced: true
+  - capability: book.read
+    ledger_rule: missing-id
+    rule: Return no book for a missing id.
+    use_case: BookQueries.FindAsync
+    test: tests/BookCatalog.Functions.Tests/BookQueriesTests.cs::FindAsync_IncludesInactiveAndReturnsNullForMissing
+    enforced: true
+no_rules: {}
+differential_review:
+  source_revision: b5a660551c75405a0a1e5ac7e7cdc06379b429c8
+  target_revision: c1aa58687104c092877a161f69926c0507f8037d
+  evidence: .migration/evidence/runs/ABR-303.md
+  cases:
+    - input: "GET /Books; target GET /api/books with default reset"
+      source: "200 HTML with six active source books in title order; inactive book omitted."
+      target: "200 JSON array with five active reset books, ordered as specified; inactive reset book omitted."
+      expected: "Active-only list; ruled JSON fields and ordering, with target fixture IDs and values."
+      classification: approved divergence
+      decision: "martins-vds/ai-factory-dotnet-adopt#17 and #18; spec book.list-active case 1."
+    - input: "GET /api/books after inserting case and accent variants"
+      source: "Source query orders by title; its tier-B in-memory seam does not establish SQL collation ties."
+      target: "200 JSON in the specified case-insensitive, accent-sensitive order with ascending Id ties."
+      expected: "SQL_Latin1_General_CP1_CI_AS title order followed by Id."
+      classification: approved divergence
+      decision: "martins-vds/ai-factory-dotnet-adopt#18; spec book.list-active case 2."
+    - input: "GET /Books/Details/1; target GET /api/books/101"
+      source: "200 HTML for active The Hitchhiker's Guide to the Galaxy."
+      target: "200 JSON for active reset book alpha, including all seven specified fields."
+      expected: "Active record and ruled JSON fields for the mapped target fixture."
+      classification: approved divergence
+      decision: "martins-vds/ai-factory-dotnet-adopt#17; spec book.read case 1."
+    - input: "GET /Books/Details/7; target GET /api/books/106"
+      source: "200 HTML for inactive The Matrix: The Shooting Script."
+      target: "200 JSON for inactive reset book Hidden book, with null ISBN and year."
+      expected: "Inactive records remain readable; ruled JSON includes nulls."
+      classification: approved divergence
+      decision: "martins-vds/ai-factory-dotnet-adopt#17; spec book.read case 2."
+    - input: "GET /Books/Details/2147483647; target GET /api/books/2147483647"
+      source: "404 HTML error page."
+      target: "404 with empty body, separately asserted by BooksHttpTests.GetBook_MissingId_Returns404WithEmptyBody."
+      expected: "404 with empty body."
+      classification: approved divergence
+      decision: "martins-vds/ai-factory-dotnet-adopt#17; spec book.read case 3 and tests-0."
+    - input: "GET /api/books with no active records"
+      source: "Source query and supplemental characterization return an empty list."
+      target: "200 with [] in the SQL-backed HTTP test."
+      expected: "Empty JSON array."
+      classification: approved divergence
+      decision: "martins-vds/ai-factory-dotnet-adopt#17 and #12; tests-0."
+notes:
+  - "Both read triggers declare function authorization; live enforcement is deferred to deployment by martins-vds/ai-factory-dotnet-adopt#19."
+  - "No snapshot or reconciliation is authorized by martins-vds/ai-factory-dotnet-adopt#11. The inventory does not include deployed Book DDL, so schema compatibility remains unverified."
+  - "The target graph has no recorded snapshot commit; reviewed target source directly. Both ledger entries remain adopted for ABR-304."
+  - "The use-case queries directly depend on EF Core and SQL Server collation; this is inherited architectural coupling, not changed by ABR-302 or this verification."
+  - "No scoped test changes were needed: direct use-case tests, the HTTP tests and the five spec cases cover the planned outcomes."
