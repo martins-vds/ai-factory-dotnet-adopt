@@ -1,0 +1,58 @@
+files:
+  - path: BookCatalog.slnx
+    ruling: martins-vds/ai-factory-dotnet-adopt#11
+    reason: Solution file, no behaviour
+  - path: README.md
+    ruling: martins-vds/ai-factory-dotnet-adopt#11
+    reason: Documentation
+  - path: compose.yaml
+    ruling: martins-vds/ai-factory-dotnet-adopt#11
+    reason: Local service setup (SQL Server for tests)
+  - path: src/BookCatalog.Functions/.gitignore
+    ruling: martins-vds/ai-factory-dotnet-adopt#11
+    reason: VCS config
+  - path: src/BookCatalog.Functions/BookCatalog.Functions.csproj
+    ruling: martins-vds/ai-factory-dotnet-adopt#11
+    reason: Project file
+  - path: src/BookCatalog.Functions/Program.cs
+    ruling: martins-vds/ai-factory-dotnet-adopt#11
+    reason: Functions host startup glue
+  - path: src/BookCatalog.Functions/host.json
+    ruling: martins-vds/ai-factory-dotnet-adopt#11
+    reason: Host configuration (route prefix)
+  - path: src/BookCatalog.Functions/local.settings.json
+    ruling: martins-vds/ai-factory-dotnet-adopt#11
+    reason: Local development settings
+  - path: tests/BookCatalog.Functions.Tests/.gitignore
+    ruling: martins-vds/ai-factory-dotnet-adopt#11
+    reason: VCS config
+  - path: tests/BookCatalog.Functions.Tests/BookCatalog.Functions.Tests.csproj
+    ruling: martins-vds/ai-factory-dotnet-adopt#11
+    reason: Test project file
+  - path: tests/BookCatalog.Functions.Tests/FunctionsHostReadiness.cs
+    ruling: martins-vds/ai-factory-dotnet-adopt#11
+    reason: Test host-readiness helper
+  - path: tests/BookCatalog.Functions.Tests/FunctionsHostReadinessTests.cs
+    ruling: martins-vds/ai-factory-dotnet-adopt#11
+    reason: Tests of that helper
+  - path: tests/BookCatalog.Functions.Tests/ResetRunnerTests.cs
+    ruling: martins-vds/ai-factory-dotnet-adopt#11
+    reason: Tests of the spec-reset tool
+  - path: tests/BookCatalog.Functions.Tests/ResetSafetyTests.cs
+    ruling: martins-vds/ai-factory-dotnet-adopt#11
+    reason: Tests of the spec-reset tool
+  - path: tests/BookCatalog.SpecReset/.gitignore
+    ruling: martins-vds/ai-factory-dotnet-adopt#11
+    reason: VCS config
+  - path: tests/BookCatalog.SpecReset/BookCatalog.SpecReset.csproj
+    ruling: martins-vds/ai-factory-dotnet-adopt#11
+    reason: Spec-reset project file
+  - path: tests/BookCatalog.SpecReset/Program.cs
+    ruling: martins-vds/ai-factory-dotnet-adopt#11
+    reason: Spec-reset tool (test infrastructure)
+  - path: tests/BookCatalog.SpecReset/ResetRunner.cs
+    ruling: martins-vds/ai-factory-dotnet-adopt#11
+    reason: Spec-reset tool (test infrastructure)
+  - path: tests/BookCatalog.SpecReset/ResetSafety.cs
+    ruling: martins-vds/ai-factory-dotnet-adopt#11
+    reason: Spec-reset tool (test infrastructure)

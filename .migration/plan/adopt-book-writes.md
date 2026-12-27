@@ -15,13 +15,13 @@ planned here.
    shared profile or harness file is outside the ticket.
 2. **ABW-302 — Verify adopted book writes** (blocked by ABW-301 and ABR-303): **mode: adopt**.
    Run the spec, existing tests and gates against the existing whole files; fix only failures in
-   scoped files, never rebuild the feature. Run data reconciliation for the Book data path once
-   the snapshot/mapping question in the read plan is resolved. Record ledger evidence and the
+   scoped files, never rebuild the feature. Check the ported schema against the inventoried
+   `Book` table; report unsupported schema changes as findings. Record ledger evidence and the
    approved delete divergence.
 3. **ABW-303 — Independently verify adopted writes** (blocked by ABW-302): rerun gates and
    independently review the evidence and spec; strengthen scoped tests if needed.
 4. **ABW-304 — Accept adopted writes** (blocked by ABW-303): run slice acceptance including graph
-   ownership, full mutation, reconciliation, independent capability coverage and human sign-off.
+   ownership, full mutation, independent capability coverage and human sign-off.
 
 ## Boundaries and decisions
 
@@ -34,8 +34,9 @@ planned here.
   and SQL test helper). The two Characterizers can run independently. Source CRAP peaks at 12,
   below 30; no hot-spot design ticket. Three related writes share one mutation service and are
   grouped to avoid splitting whole files; reassess size against the 0.45 working budget at approval.
-- Reconciliation and acceptance are blocked on the operator question in the read plan. No
-  production data pipeline is implicitly approved by this verification-only plan.
+- **Data ruling (#11):** no snapshot, mapping, loader or data migration is authorized for this
+  slice. The Migrator checks the ported schema against the inventoried `Book` table and reports
+  unsupported schema changes as findings.
 
 `builds` in the machine-readable plan records ownership of the **existing** anchors for the
 harness; it does not authorize building or replacing the adopted endpoints.
