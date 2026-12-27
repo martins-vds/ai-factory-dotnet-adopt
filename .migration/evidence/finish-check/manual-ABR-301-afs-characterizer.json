@@ -11,5 +11,18 @@
       ".migration/spec/adopt-book-reads/book.list-active.yaml": "5bd843108e66b7302c5ce4c27c068dd69ac979d9",
       ".migration/spec/adopt-book-reads/book.read.yaml": "860992a2e537fd70917bad541b0b1f80917325f6"
     }
+  },
+  {
+    "at": "2026-12-27T19:32:57Z",
+    "ticket": "ABR-301",
+    "role": "afs-characterizer",
+    "decision": "pass",
+    "why": "clean (by hand)",
+    "owned": {
+      ".migration/handoffs/ABR-301.md": "fb0e5ded47ba7669148f42c0f88b9c520d93d74b",
+      ".migration/returns/ABR-301.afs-characterizer.yaml": "f184672413fc52703edacb011c37c345246b862a",
+      ".migration/spec/adopt-book-reads/book.list-active.yaml": "d0a2552b6a111383f57d451011e2301337b17109",
+      ".migration/spec/adopt-book-reads/book.read.yaml": "0ddf44d3d0cd84145da8ff66590ca4902153f0e2"
+    }
   }
 ]
