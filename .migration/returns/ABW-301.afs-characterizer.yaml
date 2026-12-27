@@ -1,0 +1,21 @@
+role: afs-characterizer
+ticket: ABW-301
+issue: martins-vds/ai-factory-dotnet-adopt#31
+pr: martins-vds/ai-factory-dotnet-adopt#35
+tier_used: {A: 0, B: 0, C: 0}
+tier_a_skipped: "Recording request is ready; issue #31 reserves dispatch to the operator and the recording is not yet on this branch."
+suite:
+  path: null
+  cases: null
+  passing: null
+  run_log: .migration/evidence/runs/ABW-301.md
+predicted_vs_observed: {match: null, differs: null}
+ledger_updated: [book.create, book.update, book.delete]
+quirk_tickets:
+  - .migration/quirks/abw-tokenless-post.md
+review_only_requests: []
+spec:
+  files: []
+  cases: null
+  rules_proved: null
+handoff: .migration/handoffs/ABW-301.md
