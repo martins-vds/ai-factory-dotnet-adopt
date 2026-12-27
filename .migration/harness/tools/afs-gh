@@ -1,0 +1,185 @@
+#!/usr/bin/env python3
+"""afs-gh — the `gh` a local orchestrator session runs: `gh pr create` as the AFS GitHub App, the rest as you (M7).
+
+afs-orchestrate puts this first on the session's PATH as `gh`. A PR the orchestrator opens under the operator's
+own login can't be approved by the operator (GitHub refuses a review from the PR's author), so the slice's sign-off
+(check_signoff.py: an approving review by a profile approver) could never be given when the approver is the
+operator. So:
+
+* `gh pr create ...` runs with an installation token from the AFS GitHub App (afs_app_token.py): the PR's author
+  is the App, and the operator approves it as a reviewer.
+* Each branch it opens a PR for is noted in $AFS_HOME/opened-branches; afs-orchestrate commits the session's
+  record (.migration/costs/<session>.json) to it when the session ends, as Copilot does in the cloud: a PR whose
+  author is the App is an agent PR, and needs one (ADR-0082).
+* `gh issue close|comment|reopen|edit|create` runs as the App too when the App has Issues: Read and write, so an
+  epic the orchestrator closes shows the App in its timeline; never one that assigns (assigning the Copilot coding
+  agent needs a person's token). Without that permission they run as the operator, with a notice.
+* Everything else (assigning Copilot, merges, `gh api` calls) runs as the operator's own `gh`, unchanged.
+* An agent doesn't reopen an issue a person closed (`gh issue reopen`, or `gh api` setting `state=open`): a person's
+  close is a decision newer than the session's prompt, so the session reports the conflict instead (M7: run 56
+  reopened #167 an hour after the operator closed it with a ruling, because its prompt predated the ruling).
+
+The App is AFS_APP_CLIENT_ID with the private key file AFS_APP_PRIVATE_KEY_FILE (the operator's own file; see
+docs/operator-setup.md). AFS_REAL_GH is the real gh. The repository is the clone's (`gh repo view`), or --repo.
+"""
+import json
+import os
+import pathlib
+import re
+import subprocess
+import sys
+
+HERE = pathlib.Path(__file__).resolve().parent
+
+
+def real_gh():
+    gh = os.environ.get("AFS_REAL_GH")
+    if not gh:
+        sys.exit("afs-gh: AFS_REAL_GH isn't set (afs-orchestrate sets it to the real gh)")
+    return gh
+
+
+def repo_of(args, gh):
+    if "--repo" in args:
+        return args[args.index("--repo") + 1]
+    if "-R" in args:
+        return args[args.index("-R") + 1]
+    r = subprocess.run([gh, "repo", "view", "--json", "nameWithOwner", "-q", ".nameWithOwner"],
+                       capture_output=True, text=True)
+    if r.returncode:
+        sys.exit(f"afs-gh: can't tell the repository for `gh pr create`: {r.stderr.strip()}")
+    return r.stdout.strip()
+
+
+ISSUE_ACTIONS = {"close", "comment", "reopen", "edit", "create"}
+ASSIGNING = ("--assignee", "-a", "--add-assignee", "--remove-assignee")
+
+
+def is_issue_action(args):
+    """An issue action the App can take as itself: never one that assigns, since assigning the Copilot coding agent
+    needs a person's token."""
+    return (args[:1] == ["issue"] and args[1:2] and args[1] in ISSUE_ACTIONS
+            and not any(a == f or a.startswith(f + "=") for a in args for f in ASSIGNING))
+
+
+def app_token(args, gh, need=None):
+    """(token, permissions) from the AFS GitHub App, or exit with the reason."""
+    given = os.environ.get("AFS_APP_TOKEN")                 # tests, or a pre-minted token
+    if given:
+        perms = os.environ.get("AFS_APP_PERMISSIONS")
+        return given, dict(p.split("=", 1) for p in perms.split(",")) if perms else {"pull_requests": "write"}
+    client, key = os.environ.get("AFS_APP_CLIENT_ID"), os.environ.get("AFS_APP_PRIVATE_KEY_FILE")
+    if not (client and key):
+        if need:
+            return None, {}
+        sys.exit("afs-gh: `gh pr create` needs the AFS GitHub App (AFS_APP_CLIENT_ID and "
+                 "AFS_APP_PRIVATE_KEY_FILE): a PR opened under your own login can't be signed off by you "
+                 "(docs/operator-setup.md)")
+    sys.path.insert(0, str(HERE))
+    import afs_app_token
+    try:
+        cache = pathlib.Path(os.environ.get("AFS_HOME", ".afs-local")) / "app-token.json"
+        return afs_app_token.mint_with_permissions(client, key, repo_of(args, gh), cache=cache)
+    except afs_app_token.AppTokenError as e:
+        if need:
+            print(f"afs-gh: couldn't get a token from the AFS GitHub App ({e}); this runs as you", file=sys.stderr)
+            return None, {}
+        sys.exit(f"afs-gh: couldn't get a token from the AFS GitHub App: {e}")
+
+
+def issue_number(ref):
+    tail = str(ref).rstrip("/").rsplit("/", 1)[-1].lstrip("#")
+    return tail if tail.isdigit() else None
+
+
+def reopen_target(args):
+    """(repository or None, issue number) an agent's command would reopen, or None."""
+    if args[:2] == ["issue", "reopen"] and len(args) > 2:
+        n = issue_number(args[2])
+        m = re.match(r"https://github\.com/([^/]+/[^/]+)/issues/\d+", str(args[2]))
+        return (m.group(1) if m else None, n) if n else None
+    if args[:1] == ["api"]:
+        joined = " ".join(args)
+        if re.search(r"\bstate=open\b", joined) or re.search(r'"state"\s*:\s*"open"', joined):
+            for a in args[1:]:
+                m = re.fullmatch(r"/?repos/([^/]+/[^/]+)/issues/(\d+)", a)
+                if m:
+                    return m.group(1), m.group(2)
+    return None
+
+
+def closed_by_person(gh, args, repo, number):
+    """Who closed the issue, when that was a person (not a bot or Copilot); None otherwise or if unknown."""
+    repo = repo or repo_of(args, gh)
+    r = subprocess.run([gh, "api", f"repos/{repo}/issues/{number}"], capture_output=True, text=True)
+    if r.returncode:
+        return None
+    try:
+        issue = json.loads(r.stdout)
+    except ValueError:
+        return None
+    who = issue.get("closed_by") or {}
+    if issue.get("state") != "closed" or not who or who.get("type") == "Bot" or who.get("login") == "Copilot":
+        return None
+    return who.get("login"), issue.get("closed_at")
+
+
+def main(argv=None):
+    args = sys.argv[1:] if argv is None else argv
+    if args[:1] in (["-h"], ["--help"]) and not os.environ.get("AFS_REAL_GH"):
+        print(__doc__)                     # outside a session there's no gh to forward to: describe the shim
+        return 0
+    gh = real_gh()
+    env = dict(os.environ)
+    target = reopen_target(args)
+    if target:
+        repo, number = target
+        person = closed_by_person(gh, args, repo, number)
+        if person:
+            print(f"afs-gh: #{number} was closed by {person[0]} at {person[1]}, a person: that is a decision newer "
+                  f"than this session's instructions, so it isn't reversed here. Report the conflict to the operator "
+                  f"(what you were told, and that #{number} is now closed) and go on with the rest.", file=sys.stderr)
+            return 3
+    if is_issue_action(args):
+        token, perms = app_token(args, gh, need="issues")
+        if token and perms.get("issues") == "write":
+            env["GH_TOKEN"] = token
+            env.pop("GITHUB_TOKEN", None)
+        elif token:
+            print("afs-gh: the AFS GitHub App has no Issues: Read and write permission, so this issue action runs "
+                  "as you (docs/operator-setup.md, optional)", file=sys.stderr)
+        os.execve(gh, [gh, *args], env)
+    if args[:2] == ["pr", "create"]:
+        token, _ = app_token(args, gh)
+        env["GH_TOKEN"] = token
+        env.pop("GITHUB_TOKEN", None)
+        print("afs-gh: opening the PR as the AFS GitHub App, so you can approve it as a reviewer", file=sys.stderr)
+        r = subprocess.run([gh, *args], env=env)
+        if r.returncode == 0:
+            note_branch(head_of(args))
+        return r.returncode
+    os.execve(gh, [gh, *args], env)
+
+
+def head_of(args):
+    for flag in ("--head", "-H"):
+        if flag in args:
+            return args[args.index(flag) + 1].split(":")[-1]
+    return subprocess.run(["git", "rev-parse", "--abbrev-ref", "HEAD"], capture_output=True, text=True).stdout.strip()
+
+
+def note_branch(branch):
+    """afs-orchestrate commits the session's record to each branch this session opened a PR for, when the session
+    ends: the PR is an agent PR (its author is the App), so it needs one (ADR-0082)."""
+    home = os.environ.get("AFS_HOME")
+    if not (home and branch and branch != "HEAD"):
+        return
+    f = pathlib.Path(home) / "opened-branches"
+    seen = f.read_text(encoding="utf-8").split() if f.is_file() else []
+    if branch not in seen:
+        with f.open("a", encoding="utf-8") as out:
+            out.write(branch + "\n")
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,114 @@
+# The adoption baseline (ADR-0112), written once at setup; never edit it.
+# What is still unverified is derived from it (afs-adopt status), not written back.
+adr: ADR-0112
+adopted_at: a35067afc925ec9ce39197c399aa0551ed80d72f
+harness_commit: 8aec24d9fa1013a613f8647a284d41a9ff3b27dc
+date: '2026-12-26'
+entry_points:
+- verb: DELETE
+  route: /api/books/{id}
+  file: src/BookCatalog.Functions/BooksEditDeleteFunctions.cs
+- verb: GET
+  route: /api/books
+  file: src/BookCatalog.Functions/BooksFunctions.cs
+- verb: GET
+  route: /api/books/{id}
+  file: src/BookCatalog.Functions/BooksFunctions.cs
+- verb: POST
+  route: /api/books
+  file: src/BookCatalog.Functions/BooksCreateFunctions.cs
+- verb: PUT
+  route: /api/books/{id}
+  file: src/BookCatalog.Functions/BooksEditDeleteFunctions.cs
+files:
+- path: .gitignore
+  blob: cd42ee34e873b4ddf17cdeeed2e6c0d4e094c62b
+- path: BookCatalog.slnx
+  blob: fd65bc6110530f3e6327058442a08278e5ab4647
+- path: README.md
+  blob: 4c265b120e4c5c44109e4e5827c81b0c27cfdcad
+- path: compose.yaml
+  blob: 40186101a579b1361d4ba9251fc0a7a1c8783645
+- path: src/BookCatalog.Functions/.gitignore
+  blob: cd42ee34e873b4ddf17cdeeed2e6c0d4e094c62b
+- path: src/BookCatalog.Functions/Book.cs
+  blob: 10245182d4414280b644e9ca9894e81ccc03933d
+- path: src/BookCatalog.Functions/BookCatalog.Functions.csproj
+  blob: 3b7b9577a4cc5140e41ebf4e23c121795ee12906
+- path: src/BookCatalog.Functions/BookCatalogDbContext.cs
+  blob: 6d9f9a8def4505677abbb9963fc2c8671ce5d5e1
+- path: src/BookCatalog.Functions/BookMutations.cs
+  blob: 4f8aa66c26219359c8524cf39d6cd076907a2725
+- path: src/BookCatalog.Functions/BookQueries.cs
+  blob: 7ce49ede01822e716807edc0c1955ed430feeec0
+- path: src/BookCatalog.Functions/BooksCreateFunctions.cs
+  blob: 87e851f70669fefad22ed8d92bfd26eb0ecdf824
+- path: src/BookCatalog.Functions/BooksEditDeleteFunctions.cs
+  blob: 8cbe7a85b423f5f2ff2ce8744bf275b62abaef7b
+- path: src/BookCatalog.Functions/BooksFunctions.cs
+  blob: d5758749d6feca1f1e804956b59684278c8d9bd8
+- path: src/BookCatalog.Functions/Program.cs
+  blob: 3f70039840632f837e711eee547dcace54da7f21
+- path: src/BookCatalog.Functions/host.json
+  blob: d2059a46b515b80dd8c49a9ad4c3bf21097f4800
+- path: src/BookCatalog.Functions/local.settings.json
+  blob: ae030051b60947bf3650d428ce08465895c14691
+- path: tests/BookCatalog.Functions.Tests/.gitignore
+  blob: cd42ee34e873b4ddf17cdeeed2e6c0d4e094c62b
+- path: tests/BookCatalog.Functions.Tests/BookCatalog.Functions.Tests.csproj
+  blob: 778ee15a0ea5e92c2213cde959dc429f9fcc7a01
+- path: tests/BookCatalog.Functions.Tests/BookMutationsTests.cs
+  blob: eb3764d869160dd417ad9f1ec0f24b3b3105bb22
+- path: tests/BookCatalog.Functions.Tests/BookQueriesTests.cs
+  blob: 3a1d90c62f08537c0805e0866f63a6859f990f08
+- path: tests/BookCatalog.Functions.Tests/BooksCreateFunctionsTests.cs
+  blob: de5f49722c57426d00ad5f20c8ed04cb72be20d8
+- path: tests/BookCatalog.Functions.Tests/BooksEditDeleteFunctionsTests.cs
+  blob: 7664a3fd99e6686e3165a2b7a4d02be0c5a20358
+- path: tests/BookCatalog.Functions.Tests/BooksFunctionsTests.cs
+  blob: 5d4f8a409d75abee238a4828db8214ea708c214d
+- path: tests/BookCatalog.Functions.Tests/BooksHttpTests.cs
+  blob: 8df94e800e5c2e86f3651cd0a37d4bd3fed46d10
+- path: tests/BookCatalog.Functions.Tests/FunctionsHostReadiness.cs
+  blob: df3830a41f3dd5437b7063d4b649a5684a18cddd
+- path: tests/BookCatalog.Functions.Tests/FunctionsHostReadinessTests.cs
+  blob: 731ddedad713fea02334af9ad2608e383964fe80
+- path: tests/BookCatalog.Functions.Tests/ResetRunnerTests.cs
+  blob: 3c3122993f0dc13602b09ed9951a3d9f55dd12f3
+- path: tests/BookCatalog.Functions.Tests/ResetSafetyTests.cs
+  blob: 894d57e7ae06357cb95d397ef76188e5f28f50ff
+- path: tests/BookCatalog.Functions.Tests/SqlTestDatabase.cs
+  blob: 24f7e6f44b0db23b1309b80427bf78591b211c4a
+- path: tests/BookCatalog.SpecReset/.gitignore
+  blob: cd42ee34e873b4ddf17cdeeed2e6c0d4e094c62b
+- path: tests/BookCatalog.SpecReset/BookCatalog.SpecReset.csproj
+  blob: b176bf4cce6fa43513dbd18eea03db746b5f31c0
+- path: tests/BookCatalog.SpecReset/Program.cs
+  blob: ac7d5d3d819d9acf39a0fa9a7d15d6225b1b2591
+- path: tests/BookCatalog.SpecReset/ResetRunner.cs
+  blob: 654a81262ec4739d675af093a087f446acda8a26
+- path: tests/BookCatalog.SpecReset/ResetSafety.cs
+  blob: 0af7b5e8560c55a09a7e88fe2e15ea77d72a6a11
+data:
+  files: []
+  tables:
+  - Book
+tests:
+- tests/BookCatalog.Functions.Tests/.gitignore
+- tests/BookCatalog.Functions.Tests/BookCatalog.Functions.Tests.csproj
+- tests/BookCatalog.Functions.Tests/BookMutationsTests.cs
+- tests/BookCatalog.Functions.Tests/BookQueriesTests.cs
+- tests/BookCatalog.Functions.Tests/BooksCreateFunctionsTests.cs
+- tests/BookCatalog.Functions.Tests/BooksEditDeleteFunctionsTests.cs
+- tests/BookCatalog.Functions.Tests/BooksFunctionsTests.cs
+- tests/BookCatalog.Functions.Tests/BooksHttpTests.cs
+- tests/BookCatalog.Functions.Tests/FunctionsHostReadiness.cs
+- tests/BookCatalog.Functions.Tests/FunctionsHostReadinessTests.cs
+- tests/BookCatalog.Functions.Tests/ResetRunnerTests.cs
+- tests/BookCatalog.Functions.Tests/ResetSafetyTests.cs
+- tests/BookCatalog.Functions.Tests/SqlTestDatabase.cs
+- tests/BookCatalog.SpecReset/.gitignore
+- tests/BookCatalog.SpecReset/BookCatalog.SpecReset.csproj
+- tests/BookCatalog.SpecReset/Program.cs
+- tests/BookCatalog.SpecReset/ResetRunner.cs
+- tests/BookCatalog.SpecReset/ResetSafety.cs

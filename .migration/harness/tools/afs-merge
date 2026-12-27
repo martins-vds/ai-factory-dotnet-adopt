@@ -1,0 +1,296 @@
+#!/usr/bin/env python3
+"""Merge agent PRs only the safe way (ADR-0047; amends ADR-0038 and ADR-0040).
+
+  afs-merge work     --repo OWNER/NAME --pr N [--dry-run]
+  afs-merge verifier   --repo OWNER/NAME --pr N [--dry-run]   (run in a clone whose `origin` it may push to)
+  afs-merge recordings --repo OWNER/NAME --pr N [--dry-run]   (likewise)
+  afs-merge continuation --repo OWNER/NAME --pr N [--dry-run] (likewise)
+
+The operator decides that a PR merges; this tool decides how, and refuses the ways that went wrong:
+
+* **work** merges a work PR into the default branch through the merge API. It refuses when:
+  - the PR is a draft, closed, or targets another branch (a stacked PR: merge the one below it first). A draft
+    whose session handed off and whose continuations have merged into its branch is marked ready instead, once
+    every check is green (M7 #180);
+  - another open PR is stacked on it (merge or close that first; merging the bottom of a stack while PRs
+    sit on it left them on a moved base, synthetic #123);
+  - any check on its head hasn't finished green, or a workflow run waits for approval (the operator
+    approves runs; this tool never does);
+  - the verified-merge check (`check_verified_merge.py`, ADR-0040/0045) isn't green.
+  It uses `merge-async` only when GitHub refuses the synchronous merge because the PR belongs to a native
+  stack, and then only for the stack's bottom with nothing open above it, so it merges exactly this PR: that
+  endpoint merges every PR up to the one asked for, and once merged a stacked PR before its stack was verified
+  (pilot HR-04C).
+* **verifier** merges an audit Verifier's PR into the work branch it targets, with `git merge --no-ff`, so
+  the Verifier's tests and return join the work PR's history. It refuses when the PR targets the default
+  branch, or the branch it targets isn't an open PR's head.
+* **recordings** merges the AFS record workflow's PR (`afs/recordings-<run>`, ADR-0104) into the Characterizer's
+  branch it was recorded on, the same way: the recordings are the oracle the Characterizer's work then reads, so
+  its PR can't merge first (M7: the write slice's #84 sat on #83 with no way in). It refuses a PR whose head isn't
+  an `afs/recordings-` branch, one that targets the default branch (merge that with `work`), or a base that isn't
+  an open PR's head.
+* **continuation** merges the PR of a fix or continuation issue (agents/README.md: a fresh worker on its own
+  sub-issue of the ticket, with `base_branch` set to the work PR's head) into that work branch, the same way. It
+  refuses unless the PR closes an issue whose parent is an issue the work PR closes, which is what keeps the work
+  ticket itself from being closed by a stacked merge (pilot HR-04A/B; M7: the write slice's #87 on #83). After the
+  merge it closes those sub-issues itself (completed, with a comment): GitHub's closing keywords fire only on the
+  default branch.
+
+Exit 0 merged (or would merge, with --dry-run), 1 refused (the reason is printed), 2 usage or API error.
+Standard library plus git and gh.
+"""
+import argparse
+import json
+import pathlib
+import subprocess
+import sys
+
+VERIFIED = "Migrator work is verified before it merges"
+GREEN = {"success", "skipped", "neutral"}
+
+
+class Refused(Exception):
+    pass
+
+
+def api(path, method="GET", fields=None):
+    args = ["gh", "api", "-X", method, path]
+    for k, v in (fields or {}).items():
+        args += ["-f", f"{k}={v}"]
+    r = subprocess.run(args, capture_output=True, text=True)
+    if r.returncode != 0:
+        raise RuntimeError(f"gh api {method} {path}: {r.stderr.strip() or r.stdout.strip()}")
+    return json.loads(r.stdout) if r.stdout.strip() else {}
+
+
+def paged(path):
+    out = subprocess.run(["gh", "api", "--paginate", path], capture_output=True, text=True, check=True).stdout
+    return json.loads(out.replace("][", ",")) if out.strip() else []
+
+
+def git(*args, check=True):
+    return subprocess.run(["git", *args], capture_output=True, text=True, check=check)
+
+
+def latest_runs(runs):
+    """Each check's latest run on the head decides. A run cancelled because the workflow was triggered again on the
+    same commit (ready for review, a stack refresh) is superseded by the later one (M7: #124's three cancelled
+    runs, each followed by green re-runs, blocked the merge forever)."""
+    latest = {}
+    for r in sorted(runs, key=lambda r: (r.get("started_at") or "", r.get("id") or 0)):
+        latest[(r.get("app") or {}).get("id"), r["name"]] = r
+    return list(latest.values())
+
+
+def checks_green(repo, sha):
+    """Every check on `sha` finished green, no workflow run waits for approval, and the verified-merge
+    check (when the harness CI runs it) is green."""
+    runs = latest_runs(api(f"repos/{repo}/commits/{sha}/check-runs?per_page=100").get("check_runs", []))
+    pending = [r["name"] for r in runs if r.get("status") != "completed"]
+    if pending:
+        raise Refused(f"checks still running: {', '.join(sorted(set(pending)))}")
+    red = [f"{r['name']} ({r.get('conclusion')})" for r in runs if r.get("conclusion") not in GREEN]
+    if red:
+        raise Refused(f"checks not green: {', '.join(sorted(set(red)))}")
+    latest = {}
+    for w in sorted(api(f"repos/{repo}/actions/runs?head_sha={sha}&per_page=100").get("workflow_runs", []),
+                    key=lambda w: w["id"]):
+        latest[w["name"]] = w          # a workflow's latest run on this head decides
+    waiting = [n for n, w in latest.items() if w.get("conclusion") == "action_required"]
+    if waiting:
+        raise Refused(f"workflow runs wait for the operator's approval: {', '.join(sorted(set(waiting)))}")
+    if not runs:
+        raise Refused("no checks have run on its head; approve its workflow runs first")
+    verified = [r for r in runs if r["name"] == VERIFIED]
+    if verified and not all(r.get("conclusion") == "success" for r in verified):
+        raise Refused(f"'{VERIFIED}' isn't green")
+
+
+def continued_into(repo, head_ref):
+    """Merged continuation PRs into this branch (`afs-merge continuation` merges them with git, so GitHub shows
+    them merged into it): the sign that a handed-off session's work was finished by its sub-issues."""
+    return sorted(p["number"] for p in paged(f"repos/{repo}/pulls?state=closed&base={head_ref}&per_page=100")
+                  if p.get("merged_at") and p["base"]["ref"] == head_ref)
+
+
+def stacked_on(repo, head_ref, number):
+    return [p["number"] for p in paged(f"repos/{repo}/pulls?state=open&per_page=100")
+            if p["base"]["ref"] == head_ref and p["number"] != number]
+
+
+def merge_work(repo, number, dry_run=False):
+    pr = api(f"repos/{repo}/pulls/{number}")
+    default = api(f"repos/{repo}")["default_branch"]
+    if pr.get("state") != "open":
+        raise Refused(f"#{number} is {pr.get('state')}")
+    finished = []
+    if pr.get("draft"):
+        finished = continued_into(repo, pr["head"]["ref"])
+        if not finished:
+            raise Refused(f"#{number} is a draft; mark it ready for review first")
+    if pr["base"]["ref"] != default:
+        if pr["head"]["ref"].startswith("afs/recordings-"):
+            raise Refused(f"#{number} is the record workflow's PR on `{pr['base']['ref']}`: merge it into that "
+                          f"branch with `afs-merge recordings`")
+        raise Refused(f"#{number} targets `{pr['base']['ref']}`, not `{default}`: it is stacked. Merge the PR "
+                      f"below it first; GitHub then retargets this one")
+    above = stacked_on(repo, pr["head"]["ref"], number)
+    if above:
+        raise Refused(f"open PRs are stacked on #{number}: {', '.join(f'#{n}' for n in above)}. Merge "
+                      f"(`afs-merge verifier`, `recordings` or `continuation`) or close them first")
+    checks_green(repo, pr["head"]["sha"])
+    if finished:
+        # M7 #180: its session handed off, continuations finished the work into its branch, and the draft flag
+        # was all that stopped the merge. With every check green, lift it (and say so) rather than refuse.
+        note = (f"#{number} is a draft whose work continuations finished ({', '.join(f'#{n}' for n in finished)} "
+                f"merged into its branch) and every check is green")
+        if dry_run:
+            return f"{note}: it would be marked ready and merge into `{default}`"
+        subprocess.run(["gh", "pr", "ready", str(number), "--repo", repo], capture_output=True, text=True,
+                       check=True)
+        print(f"afs-merge: {note}; marked it ready for review")
+    if dry_run:
+        return f"#{number} would merge into `{default}`"
+    try:
+        api(f"repos/{repo}/pulls/{number}/merge", "PUT", {"merge_method": "merge", "sha": pr["head"]["sha"]})
+    except RuntimeError as e:
+        if STACKED_REFUSAL not in str(e):
+            raise
+        return merge_stack_bottom(repo, number, pr["head"]["sha"], default)
+    return f"#{number} merged into `{default}`"
+
+
+# GitHub's answer when the PR belongs to a native stack (stacked pull requests, 2026): only the async merge API
+# merges one. Seen in M7 on #83 after a continuation PR stacked on it had merged into it.
+STACKED_REFUSAL = "Merging stacked PRs via this endpoint is not supported"
+
+
+def merge_stack_bottom(repo, number, sha, default, poll=5, timeout=300, sleep=None):
+    """Merge a PR GitHub counts as stacked through the async merge API, but only as its stack's bottom.
+
+    ADR-0047 kept merge-async out because it merged a whole stack into the default branch (pilot HR-04C): it merges
+    every PR up to and including the one asked for. merge_work only gets here for a PR that targets the default
+    branch, so nothing in its stack sits below it, and with no open PR stacked on it, nothing above it merges
+    either. The head sha is pinned, so a push after the checks cancels the merge."""
+    import time
+    sleep = sleep or time.sleep
+    out = api(f"repos/{repo}/pulls/{number}/merge-async", "PUT",
+              {"merge_method": "merge", "merge_action": "direct_merge", "sha": sha})
+    if out.get("status") == "merged":
+        return f"#{number} merged into `{default}` (async merge API: GitHub counts it as stacked)"
+    uuid = (out.get("details") or {}).get("uuid") or out.get("uuid")
+    if not uuid:
+        raise RuntimeError(f"the async merge of #{number} returned no request id: {out}")
+    waited = 0
+    while waited <= timeout:
+        got = api(f"repos/{repo}/pulls/{number}/merge-async/{uuid}")
+        state = got.get("status")
+        if state == "merged":
+            return f"#{number} merged into `{default}` (async merge API: GitHub counts it as stacked)"
+        if state in ("failed", "enqueued"):
+            raise Refused(f"the async merge of #{number} ended `{state}`: {(got.get('details') or {}).get('message', '')}")
+        sleep(poll)
+        waited += poll
+    raise Refused(f"the async merge of #{number} was still pending after {timeout}s (request {uuid})")
+
+
+CLOSES = __import__("re").compile(r"(?i)\b(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?)\s+#(\d+)")
+
+
+def closes(pr):
+    return {int(n) for n in CLOSES.findall(pr.get("body") or "")}
+
+
+def merge_continuation(repo, number, dry_run=False):
+    pr = api(f"repos/{repo}/pulls/{number}")
+    base = pr["base"]["ref"]
+    work = [p for p in paged(f"repos/{repo}/pulls?state=open&per_page=100") if p["head"]["ref"] == base]
+    if not work:
+        raise Refused(f"`{base}` isn't the head of an open work PR")
+    tickets = closes(work[0])
+    mine = closes(pr)
+    if not mine:
+        raise Refused(f"#{number} closes no issue: a continuation PR comes from its own sub-issue of the ticket")
+    for n in sorted(mine):
+        if n in tickets:
+            raise Refused(f"#{number} closes #{n}, the work ticket itself: dispatch a sub-issue instead "
+                          "(afs-dispatch-cloud --parent)")
+        parent = (api(f"repos/{repo}/issues/{n}").get("parent_issue_url") or "").rsplit("/", 1)[-1]
+        if not parent.isdigit() or int(parent) not in tickets:
+            raise Refused(f"#{n}, which #{number} closes, isn't a sub-issue of the ticket work PR "
+                          f"#{work[0]['number']} closes ({', '.join(f'#{t}' for t in sorted(tickets)) or 'none'})")
+    out = merge_verifier(repo, number, dry_run, what="continuation PR", pr=pr)
+    if dry_run:
+        return out + f"; then close {', '.join(f'#{n}' for n in sorted(mine))}"
+    # GitHub's closing keywords fire only on the default branch, so a sub-issue whose PR merged into the work branch
+    # stays open (M7: #120 and #123 after #121 and #124 merged; #86 closed only through Copilot's own link). Its work
+    # is done and on the work branch, which the ticket the work PR closes still tracks.
+    for n in sorted(mine):
+        issue = api(f"repos/{repo}/issues/{n}")
+        if issue.get("state") == "open":
+            api(f"repos/{repo}/issues/{n}/comments", "POST",
+                {"body": f"Done: PR #{number} merged into `{base}` (afs-merge continuation, ADR-0047). The work "
+                         f"reaches the default branch with #{work[0]['number']}."})
+            api(f"repos/{repo}/issues/{n}", "PATCH", {"state": "closed", "state_reason": "completed"})
+    return out + f"; closed {', '.join(f'#{n}' for n in sorted(mine))}"
+
+
+def merge_recordings(repo, number, dry_run=False):
+    pr = api(f"repos/{repo}/pulls/{number}")
+    if not pr["head"]["ref"].startswith("afs/recordings-"):
+        raise Refused(f"#{number} isn't the record workflow's PR (its head `{pr['head']['ref']}` isn't "
+                      "`afs/recordings-<run>`)")
+    return merge_verifier(repo, number, dry_run, what="recordings PR", pr=pr)
+
+
+def merge_verifier(repo, number, dry_run=False, what="Verifier PR", pr=None):
+    pr = pr or api(f"repos/{repo}/pulls/{number}")
+    default = api(f"repos/{repo}")["default_branch"]
+    base, head = pr["base"]["ref"], pr["head"]["ref"]
+    if pr.get("state") != "open":
+        raise Refused(f"#{number} is {pr.get('state')}")
+    if base == default:
+        raise Refused(f"#{number} targets `{default}`: a {what} merges into the work branch it was made for"
+                      + (" (merge one on the default branch with `afs-merge work`)" if what != "Verifier PR" else ""))
+    work = [p for p in paged(f"repos/{repo}/pulls?state=open&per_page=100") if p["head"]["ref"] == base]
+    if not work:
+        raise Refused(f"`{base}` isn't the head of an open work PR")
+    checks_green(repo, pr["head"]["sha"])
+    if dry_run:
+        return f"#{number} would merge into `{base}` (work PR #{work[0]['number']}) with --no-ff"
+    git("fetch", "--quiet", "origin", f"+refs/heads/{base}:refs/remotes/origin/{base}",
+        f"+refs/heads/{head}:refs/remotes/origin/{head}")
+    git("checkout", "--quiet", "-B", base, f"origin/{base}")
+    r = git("merge", "--no-ff", "--quiet", f"origin/{head}", "-m",
+            f"Merge {what} #{number} into {base} (afs-merge, ADR-0047)", check=False)
+    if r.returncode != 0:
+        git("merge", "--abort", check=False)
+        raise Refused(f"merging `{head}` into `{base}` conflicts; resolve it in the {what}'s branch")
+    git("push", "--quiet", "origin", f"HEAD:refs/heads/{base}")
+    return f"#{number} merged into `{base}` (work PR #{work[0]['number']})"
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("kind", choices=["work", "verifier", "recordings", "continuation"])
+    ap.add_argument("--repo", required=True)
+    ap.add_argument("--pr", type=int, required=True)
+    ap.add_argument("--dry-run", action="store_true")
+    a = ap.parse_args(argv)
+    try:
+        merge = {"work": merge_work, "verifier": merge_verifier, "recordings": merge_recordings,
+                 "continuation": merge_continuation}[a.kind]
+        print(merge(a.repo, a.pr, a.dry_run))
+        return 0
+    except Refused as e:
+        print(f"afs-merge: refused: {e}")
+        return 1
+    except (RuntimeError, subprocess.CalledProcessError, KeyError) as e:
+        print(f"afs-merge: error: {getattr(e, 'stderr', '') or e}")
+        return 2
+
+
+if __name__ == "__main__":
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+    import afs_trace
+    afs_trace.run(main)
