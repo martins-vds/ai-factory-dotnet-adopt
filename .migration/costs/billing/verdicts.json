@@ -1,0 +1,13 @@
+{
+  "days": {},
+  "schema": "afs-cost-verdicts/1",
+  "sessions": {
+    "a18773ea-d032-402f-8322-32ce9261b4e6": {
+      "credits": 3.993,
+      "cross_checked": null,
+      "day": "2026-12-27",
+      "source": "usage_records",
+      "usd": 0.0399
+    }
+  }
+}
