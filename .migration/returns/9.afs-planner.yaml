@@ -2,6 +2,7 @@ role: afs-planner
 ticket: "9"
 issue: martins-vds/ai-factory-dotnet-adopt#9
 pr: martins-vds/ai-factory-dotnet-adopt#10
+handoff: .migration/handoffs/9.md
 plan: .migration/plan/
 slices:
   - name: adopt-book-reads
