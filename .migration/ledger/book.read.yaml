@@ -7,13 +7,18 @@ source:
   location: shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:23-31
   risk: { crap: 6, complexity: 2, coverage: 0 }
 boundary: "Reading a book by id returns the record when found and not-found when absent; details can include inactive records."
-tickets: [martins-vds/ai-factory-dotnet-adopt#5, martins-vds/ai-factory-dotnet-adopt#13]
+tickets:
+  - martins-vds/ai-factory-dotnet-adopt#5
+  - martins-vds/ai-factory-dotnet-adopt#12
+  - martins-vds/ai-factory-dotnet-adopt#13
+  - martins-vds/ai-factory-dotnet-adopt#14
+  - martins-vds/ai-factory-dotnet-adopt#15
 target:
   components:
     - src/BookCatalog.Functions/BooksFunctions.cs:GetBook
     - src/BookCatalog.Functions/BookQueries.cs:FindAsync
     - src/BookCatalog.Functions/Book.cs:Book
-status: adopted
+status: migrated
 characterization_tier: A
 evidence:
   - .migration/characterization/adopt-book-reads/observations.md
@@ -25,6 +30,9 @@ evidence:
   - tests/BookCatalog.Functions.Tests/BooksFunctionsTests.cs::ReadFunctions_RequireFunctionAuthorization
   - tests/BookCatalog.Functions.Tests/BooksHttpTests.cs::GetBook_MissingId_Returns404WithEmptyBody
   - .migration/evidence/runs/ABR-302.md
+  - .migration/evidence/runs/ABR-304.md
+  - .migration/evidence/adopt-book-reads/audit.md
+  - .migration/evidence/adopt-book-reads/report.md
 verification: characterized
 quirks:
   - "martins-vds/ai-factory-dotnet-adopt#17"

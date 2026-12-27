@@ -1,0 +1,32 @@
+[
+  {
+    "at": "2026-12-27T20:33:55Z",
+    "ticket": "ABR-304",
+    "role": "afs-auditor",
+    "decision": "pass",
+    "why": "clean (by hand)",
+    "owned": {
+      ".migration/returns/ABR-304.afs-auditor.yaml": "85cd210d91d5827e422bf18bae95d0b1dbbe4f99"
+    }
+  },
+  {
+    "at": "2026-12-27T20:34:31Z",
+    "ticket": "ABR-304",
+    "role": "afs-auditor",
+    "decision": "pass",
+    "why": "clean (by hand)",
+    "owned": {
+      ".migration/returns/ABR-304.afs-auditor.yaml": "85cd210d91d5827e422bf18bae95d0b1dbbe4f99"
+    }
+  },
+  {
+    "at": "2026-12-27T20:34:57Z",
+    "ticket": "ABR-304",
+    "role": "afs-auditor",
+    "decision": "pass",
+    "why": "clean (by hand)",
+    "owned": {
+      ".migration/returns/ABR-304.afs-auditor.yaml": "85cd210d91d5827e422bf18bae95d0b1dbbe4f99"
+    }
+  }
+]
