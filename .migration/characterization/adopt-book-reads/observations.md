@@ -29,9 +29,10 @@ The characterization tests passed 4/4. The four predictions above match; no disc
 
 ## Approved divergences and evidence gaps
 
-- The MVC actions return HTML views, not JSON. Expected API field names, nullable fields, `createdDate`, the empty array for an empty list, and an empty-body 404 come from the closed JSON ruling `martins-vds/ai-factory-dotnet-target#23`, not from a legacy JSON recording.
-- The source query orders by `Title` only (`BooksController.cs:15`). This seam uses in-memory LINQ, so it does not observe SQL Server ordering or tie behavior. The corrected ruling `martins-vds/ai-factory-dotnet-target#24` specifies default `SQL_Latin1_General_CP1_CI_AS` collation (case-insensitive, accent-sensitive) and permits an ascending `Id` tie-break where the legacy order is undefined.
-- The adopted Functions triggers declare `AuthorizationLevel.Function`, but this session has no real Azure Functions host/environment that enforces keys. The existing metadata assertion and local host do not establish real-host key enforcement; issue `martins-vds/ai-factory-dotnet-target#51` remains open. No key material was used or recorded.
+- The MVC actions return HTML views, not JSON. Expected API field names, nullable fields, `createdDate`, the empty array for an empty list, and an empty-body 404 come from the closed JSON ruling `martins-vds/ai-factory-dotnet-adopt#17`, not from a legacy JSON recording.
+- The source query orders by `Title` only (`BooksController.cs:15`). This seam uses in-memory LINQ, so it does not observe SQL Server ordering or tie behavior. The corrected ruling `martins-vds/ai-factory-dotnet-adopt#18` specifies default `SQL_Latin1_General_CP1_CI_AS` collation (case-insensitive, accent-sensitive) and permits an ascending `Id` tie-break where the legacy order is undefined.
+- The adopted Functions triggers declare `AuthorizationLevel.Function`, but this session has no real Azure Functions host/environment that enforces keys. The existing metadata assertion and local host do not establish real-host key enforcement; ruling `martins-vds/ai-factory-dotnet-adopt#19` leaves this review-only and defers live enforcement to a deployment slice. No key material was used or recorded.
+- The default spec reset seeds five active and one inactive book. The operator directs in `martins-vds/ai-factory-dotnet-adopt#12` that the empty-list outcome be proved by the adopted SQL-backed tests instead of a spec case; the JSON empty-array contract is ruling #17.
 - The controller has no custom error handling around database access; database failures were not induced by the in-memory stand-in. The characterized error outcome is the missing-record 404 only.
 
 ## Run evidence

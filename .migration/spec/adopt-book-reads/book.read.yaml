@@ -4,7 +4,7 @@ cases:
   - title: An inactive book can be read with the approved JSON fields
     rule: lookup-by-id
     oracle: .migration/characterization/adopt-book-reads/observations.md
-    ruling: martins-vds/ai-factory-dotnet-target#23
+    ruling: martins-vds/ai-factory-dotnet-adopt#17
     given:
       requests:
         - method: POST
@@ -26,7 +26,7 @@ cases:
   - title: A missing id returns not found with no response body
     rule: missing-id
     oracle: .migration/characterization/adopt-book-reads/observations.md
-    ruling: martins-vds/ai-factory-dotnet-target#23
+    ruling: martins-vds/ai-factory-dotnet-adopt#17
     when:
       http: {method: GET, path: /api/books/2147483647}
     then:

@@ -4,7 +4,7 @@ cases:
   - title: Active books appear in title order and inactive books are omitted
     rule: [active-only, title-order]
     oracle: .migration/characterization/adopt-book-reads/observations.md
-    ruling: martins-vds/ai-factory-dotnet-target#23
+    ruling: martins-vds/ai-factory-dotnet-adopt#17
     given:
       requests:
         - method: POST
@@ -21,24 +21,16 @@ cases:
     then:
       status: 200
       json:
+        - {id: 101, title: alpha, isActive: true}
+        - {id: 102, title: Alpha, isActive: true}
         - {title: Alpha, isActive: true}
+        - {id: 103, title: Beta, isActive: true}
+        - {id: 104, title: Eclair, isActive: true}
+        - {id: 105, title: Éclair, isActive: true}
         - {title: Zulu, isActive: true}
-  - title: No active books produce an empty list
-    rule: empty-list
-    ruling: martins-vds/ai-factory-dotnet-target#23
-    given:
-      requests:
-        - method: POST
-          path: /api/books
-          json: {title: Hidden, author: Writer, isActive: false}
-    when:
-      http: {method: GET, path: /api/books}
-    then:
-      status: 200
-      json: []
   - title: Collation orders case variants by id and accents as SQL Server defines
     rule: title-order
-    ruling: martins-vds/ai-factory-dotnet-target#24
+    ruling: martins-vds/ai-factory-dotnet-adopt#18
     given:
       requests:
         - method: POST
@@ -60,7 +52,12 @@ cases:
     then:
       status: 200
       json:
+        - {id: 101, title: alpha}
+        - {id: 102, title: Alpha}
         - {id: "${first_id}", title: alpha}
         - {id: "${second_id}", title: Alpha}
-        - {title: Eclair}
-        - {title: Éclair}
+        - {id: 103, title: Beta}
+        - {id: 104, title: Eclair}
+        - {title: Eclair, author: Third}
+        - {id: 105, title: Éclair}
+        - {title: Éclair, author: Fourth}

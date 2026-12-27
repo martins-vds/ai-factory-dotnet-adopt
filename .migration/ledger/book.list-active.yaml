@@ -14,19 +14,26 @@ target:
     - src/BookCatalog.Functions/BookQueries.cs:ListAsync
     - src/BookCatalog.Functions/Book.cs:Book
 status: adopted
-verification: pending
 characterization_tier: B
 evidence:
   - .migration/characterization/adopt-book-reads/observations.md
   - tests/BookCatalog.Characterization.Reads/BookReadCharacterizationTests.cs::Index_ExcludesInactiveBooksAndOrdersActiveBooksByTitle
   - tests/BookCatalog.Characterization.Reads/BookReadCharacterizationTests.cs::Index_WithNoActiveBooks_ReturnsAnEmptyList
+  - tests/BookCatalog.Functions.Tests/BookQueriesTests.cs::ListAsync_NoActiveBooks_ReturnsEmpty
+  - tests/BookCatalog.Functions.Tests/BooksFunctionsTests.cs::ListBooks_NoActiveBooks_ReturnsOkEmptyArray
+  - tests/BookCatalog.Functions.Tests/BooksHttpTests.cs::GetBooks_NoActiveBooks_Returns200AndEmptyJsonArray
   - .migration/evidence/runs/ABR-301.md
 verification: characterized
 quirks:
-  - "martins-vds/ai-factory-dotnet-target#23"
-  - "martins-vds/ai-factory-dotnet-target#24"
+  - "martins-vds/ai-factory-dotnet-adopt#17"
+  - "martins-vds/ai-factory-dotnet-adopt#18"
+  - "martins-vds/ai-factory-dotnet-adopt#19"
 rules:
   - { id: active-only, rule: "The list contains only active books.", source: "shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:15" }
   - { id: title-order, rule: "Active books are ordered by Title under the SQL Server default collation; an ascending Id tie-break is permitted for titles equal under that collation.", source: "shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:15" }
-  - { id: empty-list, rule: "When no active books exist, the list is empty.", source: "shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:15" }
-notes: "The legacy action also reads User-Agent and assigns ViewBag.UserAgent; its MVC view is not part of the JSON API. SQL collation is set by ruling #24, not observed at the in-memory seam. Real-host function-key enforcement remains unverified under target#51."
+  - id: empty-list
+    rule: "When no active books exist, the list is empty."
+    source: "shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:15"
+    no_spec: "The default reset always seeds active books; SQL-backed adopted tests cover an empty list, as the operator directs in issue #12."
+    no_spec_ruling: "martins-vds/ai-factory-dotnet-adopt#17"
+notes: "The legacy action also reads User-Agent and assigns ViewBag.UserAgent; its MVC view is not part of the JSON API. SQL collation is set by ruling #18, not observed at the in-memory seam. Real-host function-key enforcement is review-only and deferred to deployment by ruling #19."
