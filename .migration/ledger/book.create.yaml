@@ -7,12 +7,48 @@ source:
   location: shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:38-51
   risk: { crap: 6, complexity: 2, coverage: 0 }
 boundary: "Creating a valid book persists it with a creation timestamp; invalid model input is rejected without saving."
-tickets: [martins-vds/ai-factory-dotnet-adopt#5]
+tickets:
+  - martins-vds/ai-factory-dotnet-adopt#5
+  - martins-vds/ai-factory-dotnet-adopt#31
 target:
   components:
     - src/BookCatalog.Functions/BooksCreateFunctions.cs:CreateBook
     - src/BookCatalog.Functions/BookMutations.cs:CreateAsync
     - src/BookCatalog.Functions/Book.cs:Book
 status: adopted
-verification: pending
-notes: "The legacy POST requires an anti-forgery token, validates ModelState, stamps DateTime.Now, saves, and redirects to Index; invalid input re-renders the submitted model."
+verification: characterized
+characterization_tier: A
+evidence:
+  - .migration/characterization/adopt-book-writes/observations.md
+  - .migration/characterization/requests/adopt-book-writes.yaml
+  - .migration/characterization/adopt-book-writes.json
+  - .migration/evidence/runs/ABW-301.md
+notes: "Tier-A recording confirms valid POSTs redirect to /, invalid form input re-renders with field messages, and a tokenless POST returns the ASP.NET anti-forgery 500. Ruling #38 says this 500 is not carried into the JSON API and the target asserts no status for the tokenless-form scenario. Target JSON responses and validation use #20/#21; live function-key enforcement is deferred by #19. Capability remains adopted pending slice acceptance."
+quirks:
+  - martins-vds/ai-factory-dotnet-adopt#20
+  - martins-vds/ai-factory-dotnet-adopt#21
+  - martins-vds/ai-factory-dotnet-adopt#19
+  - martins-vds/ai-factory-dotnet-adopt#38
+  - martins-vds/ai-factory-dotnet-adopt#39
+divergences:
+  - case: book.create.yaml#9
+    title: "A nonnumeric year returns the recorded field validation message"
+    reason: "a wrongly typed field in well-formed JSON gets a problem body, not the legacy model-binding field error"
+    ruling: martins-vds/ai-factory-dotnet-adopt#39
+rules:
+  - {id: title-required, rule: "A title is required.", source: "shared-legacy-app/src/BookCatalog.Web/Models/Book.cs:10-12"}
+  - {id: title-length, rule: "A title is at most 200 characters.", source: "shared-legacy-app/src/BookCatalog.Web/Models/Book.cs:10-12"}
+  - {id: author-required, rule: "An author is required.", source: "shared-legacy-app/src/BookCatalog.Web/Models/Book.cs:14-16"}
+  - {id: author-length, rule: "An author is at most 100 characters.", source: "shared-legacy-app/src/BookCatalog.Web/Models/Book.cs:14-16"}
+  - {id: isbn-length, rule: "ISBN is optional and at most 13 characters.", source: "shared-legacy-app/src/BookCatalog.Web/Models/Book.cs:18-19"}
+  - {id: published-year-range, rule: "Published year is optional and, when present, is from 1800 through 2100.", source: "shared-legacy-app/src/BookCatalog.Web/Models/Book.cs:21-23"}
+  - {id: freeform-isbn, rule: "ISBN accepts arbitrary short text without format validation.", source: "martins-vds/ai-factory-dotnet-adopt#20"}
+  - {id: optional-fields, rule: "Omitted or empty ISBN and published year are represented as null in the JSON API.", source: "martins-vds/ai-factory-dotnet-adopt#21"}
+  - {id: missing-active-false, rule: "An omitted active flag defaults to false in the JSON API.", source: "martins-vds/ai-factory-dotnet-adopt#21"}
+  - {id: create-response, rule: "A valid JSON create returns 201, the created book, and its Location.", source: "martins-vds/ai-factory-dotnet-adopt#21"}
+  - {id: invalid-json, rule: "Malformed or missing JSON returns a 400 problem response.", source: "martins-vds/ai-factory-dotnet-adopt#21"}
+  - id: function-key-authorization
+    rule: "The function endpoint is configured for function-key authorization."
+    source: "martins-vds/ai-factory-dotnet-adopt#19"
+    no_spec: "The local spec host does not enforce function keys; live enforcement is verified in the deployment slice."
+    no_spec_ruling: "martins-vds/ai-factory-dotnet-adopt#19"

@@ -1,0 +1,276 @@
+[
+  {
+    "at": "2026-12-27T21:41:01Z",
+    "python": "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python3",
+    "payload_keys": [
+      "cwd",
+      "sessionId",
+      "stopReason",
+      "stop_hook_active",
+      "timestamp",
+      "transcriptPath"
+    ],
+    "prompt_chars": 5078,
+    "prompt_from": "transcript",
+    "scope_lines": [
+      ".migration/spec/adopt-book-writes/",
+      ".migration/ledger/book.create.yaml",
+      ".migration/ledger/book.update.yaml",
+      ".migration/ledger/book.delete.yaml",
+      ".migration/characterization/adopt-book-writes/",
+      "tests/BookCatalog.Characterization.Writes/",
+      ".migration/characterization/requests/adopt-book-writes.yaml",
+      ".migration/characterization/adopt-book-writes.json"
+    ],
+    "enabled": false,
+    "ticket": "ABW-301",
+    "role": "afs-characterizer",
+    "changed": [
+      ".migration/characterization/adopt-book-writes/observations.md",
+      ".migration/characterization/requests/adopt-book-writes.yaml",
+      ".migration/evidence/runs/ABW-301.md",
+      ".migration/handoffs/ABW-301.md",
+      ".migration/ledger/book.create.yaml",
+      ".migration/ledger/book.delete.yaml",
+      ".migration/ledger/book.update.yaml",
+      ".migration/quirks/abw-tokenless-post.md",
+      ".migration/returns/ABW-301.afs-characterizer.yaml"
+    ],
+    "snapshot_tests": "ok",
+    "test_health": {
+      "block": false,
+      "findings": []
+    },
+    "findings": [],
+    "blocks_before": 0,
+    "decision": "allow",
+    "why": "clean",
+    "owned": {
+      ".migration/characterization/requests/adopt-book-writes.yaml": "79363bacc2914b8ab79032f5bdf39f55f009d32d",
+      ".migration/handoffs/ABW-301.md": "2a92f3d50916e22e861bc4ff15e34d853ba1f629",
+      ".migration/returns/ABW-301.afs-characterizer.yaml": "49370ddb4a2a49bf895ce446dc2fd19fcf002de6"
+    }
+  },
+  {
+    "at": "2026-12-27T22:00:00Z",
+    "python": "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python3",
+    "payload_keys": [
+      "cwd",
+      "sessionId",
+      "stopReason",
+      "stop_hook_active",
+      "timestamp",
+      "transcriptPath"
+    ],
+    "prompt_chars": 13276,
+    "prompt_from": "transcript",
+    "scope_lines": [
+      ".migration/spec/adopt-book-writes/",
+      ".migration/ledger/book.create.yaml",
+      ".migration/ledger/book.update.yaml",
+      ".migration/ledger/book.delete.yaml",
+      ".migration/characterization/adopt-book-writes/",
+      "tests/BookCatalog.Characterization.Writes/",
+      ".migration/characterization/requests/adopt-book-writes.yaml",
+      ".migration/characterization/adopt-book-writes.json"
+    ],
+    "enabled": false,
+    "ticket": "ABW-301",
+    "role": "afs-characterizer",
+    "changed": [
+      ".migration/characterization/adopt-book-writes/observations.md",
+      ".migration/evidence/runs/ABW-301.md",
+      ".migration/ledger/book.create.yaml",
+      ".migration/ledger/book.delete.yaml",
+      ".migration/ledger/book.update.yaml",
+      ".migration/returns/ABW-301.afs-characterizer.yaml",
+      ".migration/spec/adopt-book-writes/book.create.yaml",
+      ".migration/spec/adopt-book-writes/book.delete.yaml",
+      ".migration/spec/adopt-book-writes/book.update.yaml"
+    ],
+    "snapshot_tests": "ok",
+    "test_health": {
+      "block": false,
+      "findings": []
+    },
+    "findings": [],
+    "blocks_before": 0,
+    "decision": "allow",
+    "why": "clean",
+    "owned": {
+      ".migration/returns/ABW-301.afs-characterizer.yaml": "89884fbf98beef60edf086dbe4a1e31114ebe542",
+      ".migration/spec/adopt-book-writes/book.create.yaml": "a7ab14e8832f843971baa3ed074ddfb9377faf81",
+      ".migration/spec/adopt-book-writes/book.delete.yaml": "db913ccdf3ec160725c4b99c11d9eb396368cde7",
+      ".migration/spec/adopt-book-writes/book.update.yaml": "f2f85af0212d6231dc543f08869c7a45e02bd7c8"
+    }
+  },
+  {
+    "at": "2026-12-27T22:02:46Z",
+    "python": "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python3",
+    "payload_keys": [
+      "cwd",
+      "sessionId",
+      "stopReason",
+      "stop_hook_active",
+      "timestamp",
+      "transcriptPath"
+    ],
+    "prompt_chars": 22519,
+    "prompt_from": "transcript",
+    "scope_lines": [
+      ".migration/spec/adopt-book-writes/",
+      ".migration/ledger/book.create.yaml",
+      ".migration/ledger/book.update.yaml",
+      ".migration/ledger/book.delete.yaml",
+      ".migration/characterization/adopt-book-writes/",
+      "tests/BookCatalog.Characterization.Writes/",
+      ".migration/characterization/requests/adopt-book-writes.yaml",
+      ".migration/characterization/adopt-book-writes.json"
+    ],
+    "enabled": false,
+    "ticket": "ABW-301",
+    "role": "afs-characterizer",
+    "changed": [
+      ".migration/characterization/adopt-book-writes/observations.md",
+      ".migration/costs/42d68f1a-8020-4a73-9624-da99b067c219.20261227T220002Z.json",
+      ".migration/evidence/runs/ABW-301.md",
+      ".migration/ledger/book.create.yaml",
+      ".migration/ledger/book.delete.yaml",
+      ".migration/ledger/book.update.yaml",
+      ".migration/returns/ABW-301.afs-characterizer.yaml",
+      ".migration/spec/adopt-book-writes/book.create.yaml",
+      ".migration/spec/adopt-book-writes/book.delete.yaml",
+      ".migration/spec/adopt-book-writes/book.update.yaml"
+    ],
+    "snapshot_tests": "ok",
+    "test_health": {
+      "block": false,
+      "findings": []
+    },
+    "findings": [],
+    "blocks_before": 0,
+    "decision": "allow",
+    "why": "clean",
+    "owned": {
+      ".migration/returns/ABW-301.afs-characterizer.yaml": "89884fbf98beef60edf086dbe4a1e31114ebe542",
+      ".migration/spec/adopt-book-writes/book.create.yaml": "a7ab14e8832f843971baa3ed074ddfb9377faf81",
+      ".migration/spec/adopt-book-writes/book.delete.yaml": "db913ccdf3ec160725c4b99c11d9eb396368cde7",
+      ".migration/spec/adopt-book-writes/book.update.yaml": "f2f85af0212d6231dc543f08869c7a45e02bd7c8"
+    }
+  },
+  {
+    "at": "2026-12-27T22:14:39Z",
+    "python": "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python3",
+    "payload_keys": [
+      "cwd",
+      "sessionId",
+      "stopReason",
+      "stop_hook_active",
+      "timestamp",
+      "transcriptPath"
+    ],
+    "prompt_chars": 32832,
+    "prompt_from": "transcript",
+    "scope_lines": [
+      ".migration/spec/adopt-book-writes/",
+      ".migration/ledger/book.create.yaml",
+      ".migration/ledger/book.update.yaml",
+      ".migration/ledger/book.delete.yaml",
+      ".migration/characterization/adopt-book-writes/",
+      "tests/BookCatalog.Characterization.Writes/",
+      ".migration/characterization/requests/adopt-book-writes.yaml",
+      ".migration/characterization/adopt-book-writes.json"
+    ],
+    "enabled": false,
+    "ticket": "ABW-301",
+    "role": "afs-characterizer",
+    "changed": [
+      ".migration/characterization/adopt-book-writes/observations.md",
+      ".migration/costs/42d68f1a-8020-4a73-9624-da99b067c219.20261227T220002Z.json",
+      ".migration/costs/42d68f1a-8020-4a73-9624-da99b067c219.20261227T220248Z.json",
+      ".migration/evidence/runs/ABW-301.md",
+      ".migration/handoffs/ABW-301.md",
+      ".migration/ledger/book.create.yaml",
+      ".migration/ledger/book.delete.yaml",
+      ".migration/ledger/book.update.yaml",
+      ".migration/returns/ABW-301.afs-characterizer.yaml",
+      ".migration/spec/adopt-book-writes/book.create.yaml",
+      ".migration/spec/adopt-book-writes/book.delete.yaml",
+      ".migration/spec/adopt-book-writes/book.update.yaml"
+    ],
+    "snapshot_tests": "ok",
+    "test_health": {
+      "block": false,
+      "findings": []
+    },
+    "findings": [],
+    "blocks_before": 0,
+    "decision": "allow",
+    "why": "clean",
+    "owned": {
+      ".migration/handoffs/ABW-301.md": "1b1fa49a76cf825e941f50d803a98df222999c4a",
+      ".migration/returns/ABW-301.afs-characterizer.yaml": "9a3478a3795848cf03bdd15201506c4e684fd54b",
+      ".migration/spec/adopt-book-writes/book.create.yaml": "3801f10f24837d4fc9e9cad7287dd3ee3d54ec85",
+      ".migration/spec/adopt-book-writes/book.delete.yaml": "db913ccdf3ec160725c4b99c11d9eb396368cde7",
+      ".migration/spec/adopt-book-writes/book.update.yaml": "f2f85af0212d6231dc543f08869c7a45e02bd7c8"
+    }
+  },
+  {
+    "at": "2026-12-27T23:06:08Z",
+    "python": "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python3",
+    "payload_keys": [
+      "cwd",
+      "sessionId",
+      "stopReason",
+      "stop_hook_active",
+      "timestamp",
+      "transcriptPath"
+    ],
+    "prompt_chars": 45231,
+    "prompt_from": "transcript",
+    "scope_lines": [
+      ".migration/spec/adopt-book-writes/",
+      ".migration/ledger/book.create.yaml",
+      ".migration/ledger/book.update.yaml",
+      ".migration/ledger/book.delete.yaml",
+      ".migration/characterization/adopt-book-writes/",
+      "tests/BookCatalog.Characterization.Writes/",
+      ".migration/characterization/requests/adopt-book-writes.yaml",
+      ".migration/characterization/adopt-book-writes.json"
+    ],
+    "enabled": false,
+    "ticket": "ABW-301",
+    "role": "afs-characterizer",
+    "changed": [
+      ".migration/characterization/adopt-book-writes/observations.md",
+      ".migration/costs/42d68f1a-8020-4a73-9624-da99b067c219.20261227T220002Z.json",
+      ".migration/costs/42d68f1a-8020-4a73-9624-da99b067c219.20261227T220248Z.json",
+      ".migration/costs/42d68f1a-8020-4a73-9624-da99b067c219.20261227T221441Z.json",
+      ".migration/evidence/runs/ABW-301.md",
+      ".migration/handoffs/ABW-301.md",
+      ".migration/ledger/book.create.yaml",
+      ".migration/ledger/book.delete.yaml",
+      ".migration/ledger/book.update.yaml",
+      ".migration/returns/ABW-301.afs-characterizer.yaml",
+      ".migration/spec/adopt-book-writes/book.create.yaml",
+      ".migration/spec/adopt-book-writes/book.delete.yaml",
+      ".migration/spec/adopt-book-writes/book.update.yaml"
+    ],
+    "snapshot_tests": "ok",
+    "test_health": {
+      "block": false,
+      "findings": []
+    },
+    "findings": [],
+    "blocks_before": 0,
+    "decision": "allow",
+    "why": "clean",
+    "owned": {
+      ".migration/handoffs/ABW-301.md": "159639099d5b754ef5d5e66ec0ff5bbe0820c1cd",
+      ".migration/returns/ABW-301.afs-characterizer.yaml": "3b40164f088f7fa8e0d09baf1effeed8f5788bee",
+      ".migration/spec/adopt-book-writes/book.create.yaml": "3801f10f24837d4fc9e9cad7287dd3ee3d54ec85",
+      ".migration/spec/adopt-book-writes/book.delete.yaml": "db913ccdf3ec160725c4b99c11d9eb396368cde7",
+      ".migration/spec/adopt-book-writes/book.update.yaml": "f2f85af0212d6231dc543f08869c7a45e02bd7c8"
+    }
+  }
+]

@@ -1,0 +1,56 @@
+capability: book.delete
+title: Delete a book
+cases:
+  - title: Deleting an existing book succeeds with no response body
+    rule: delete-existing
+    oracle: .migration/characterization/adopt-book-writes.json
+    ruling: martins-vds/ai-factory-dotnet-adopt#21
+    given:
+      requests:
+        - method: POST
+          path: /api/books
+          json: {title: Book to delete, author: Writer}
+          capture: {id: id}
+    when:
+      replay:
+        recording: .migration/characterization/adopt-book-writes.json
+        exchange: delete-existing
+        as: {method: DELETE, path: "/api/books/${id}"}
+    then:
+      status: 204
+      replay: {body: ignore}
+      empty: true
+  - title: A missing book returns not found with no response body
+    rule: missing-id
+    oracle: .migration/characterization/adopt-book-writes.json
+    ruling: martins-vds/ai-factory-dotnet-adopt#6
+    when:
+      replay:
+        recording: .migration/characterization/adopt-book-writes.json
+        exchange: delete-missing
+        as: {method: DELETE, path: /api/books/2147483647}
+    then:
+      status: 404
+      replay: {body: ignore}
+      empty: true
+  - title: Deleting a book makes it unavailable afterward
+    rule: delete-existing
+    oracle: .migration/characterization/adopt-book-writes.json
+    ruling: martins-vds/ai-factory-dotnet-adopt#21
+    given:
+      requests:
+        - method: POST
+          path: /api/books
+          json: {title: Book to delete, author: Writer}
+          capture: {id: id}
+        - method: DELETE
+          path: /api/books/${id}
+    when:
+      replay:
+        recording: .migration/characterization/adopt-book-writes.json
+        exchange: details-after-delete
+        as: {method: GET, path: "/api/books/${id}"}
+    then:
+      status: 404
+      replay: {body: ignore}
+      empty: true

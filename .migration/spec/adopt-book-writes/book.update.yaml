@@ -1,0 +1,138 @@
+capability: book.update
+title: Update a book
+cases:
+  - title: An update changes editable fields and preserves the generated identity and creation time
+    rule: [editable-fields, preserve-server-fields, update-response]
+    oracle: .migration/characterization/adopt-book-writes.json
+    ruling: martins-vds/ai-factory-dotnet-adopt#21
+    given:
+      requests:
+        - method: POST
+          path: /api/books
+          json: {title: Before edit, author: Writer, isActive: true}
+          capture: {id: id, created: createdDate}
+    when:
+      http:
+        method: PUT
+        path: /api/books/${id}
+        json:
+          id: -123
+          createdDate: "1900-01-01"
+          title: Edited recorded book
+          author: Edited author
+          isbn: X
+          publishedYear: 1800
+          isActive: false
+    then:
+      status: 200
+      json:
+        id: "${id}"
+        createdDate: "${created}"
+        title: Edited recorded book
+        author: Edited author
+        isbn: X
+        publishedYear: 1800
+        isActive: false
+  - title: A missing id returns not found for a valid update
+    rule: missing-id
+    oracle: .migration/characterization/adopt-book-writes.json
+    ruling: martins-vds/ai-factory-dotnet-adopt#21
+    when:
+      http:
+        method: PUT
+        path: /api/books/2147483647
+        json: {title: Missing book, author: Writer}
+    then:
+      status: 404
+      empty: true
+  - title: Invalid editable fields return the legacy validation messages as problem details
+    rule: [title-required, author-required, isbn-length, published-year-range]
+    oracle: .migration/characterization/adopt-book-writes.json
+    ruling: martins-vds/ai-factory-dotnet-adopt#21
+    given:
+      requests:
+        - method: POST
+          path: /api/books
+          json: {title: Existing book, author: Writer}
+          capture: {id: id}
+    when:
+      http:
+        method: PUT
+        path: /api/books/${id}
+        json: {title: "", author: "", isbn: "12345678901234", publishedYear: 1799}
+    then:
+      status: 400
+      json:
+        errors:
+          title: ["The Title field is required."]
+          author: ["The Author field is required."]
+          isbn: ["The field ISBN must be a string with a maximum length of 13."]
+          publishedYear: ["The field Published Year must be between 1800 and 2100."]
+  - title: Invalid fields are rejected before the missing id is looked up
+    rule: title-required
+    oracle: .migration/characterization/adopt-book-writes.json
+    ruling: martins-vds/ai-factory-dotnet-adopt#21
+    when:
+      http:
+        method: PUT
+        path: /api/books/2147483647
+        json: {title: "", author: Author}
+    then:
+      status: 400
+      json:
+        errors:
+          title: ["The Title field is required."]
+  - title: The recorded edited book can be read with its updated values and original creation time
+    rule: [editable-fields, preserve-server-fields]
+    oracle: .migration/characterization/adopt-book-writes.json
+    ruling: martins-vds/ai-factory-dotnet-adopt#21
+    given:
+      requests:
+        - method: POST
+          path: /api/books
+          json: {title: Before edit, author: Writer, isActive: true}
+          capture: {id: id, created: createdDate}
+        - method: PUT
+          path: /api/books/${id}
+          json:
+            id: -123
+            createdDate: "1900-01-01"
+            title: Edited recorded book
+            author: Edited author
+            isbn: X
+            publishedYear: 1800
+            isActive: false
+    when:
+      replay:
+        recording: .migration/characterization/adopt-book-writes.json
+        exchange: details-after-edit
+        as: {method: GET, path: "/api/books/${id}"}
+    then:
+      status: 200
+      replay: {body: ignore}
+      json:
+        id: "${id}"
+        createdDate: "${created}"
+        title: Edited recorded book
+        author: Edited author
+        isbn: X
+        publishedYear: 1800
+        isActive: false
+  - title: Malformed update JSON receives a bad-request problem
+    rule: invalid-json
+    ruling: martins-vds/ai-factory-dotnet-adopt#21
+    given:
+      requests:
+        - method: POST
+          path: /api/books
+          json: {title: Existing book, author: Writer}
+          capture: {id: id}
+    when:
+      http:
+        method: PUT
+        path: /api/books/${id}
+        body: '{"title":'
+        headers: {Content-Type: application/json}
+    then:
+      status: 400
+      json: {title: Invalid JSON request body.}
