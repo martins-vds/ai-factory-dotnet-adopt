@@ -1,0 +1,20 @@
+role: afs-planner
+ticket: "9"
+issue: martins-vds/ai-factory-dotnet-adopt#9
+pr: null
+plan: .migration/plan/
+slices:
+  - name: adopt-book-reads
+    anchor: "GET /Books and GET /Books/Details/{id}"
+    tickets: 4
+    blocked_by: []
+  - name: adopt-book-writes
+    anchor: "POST /Books/Create, POST /Books/Edit and POST /Books/Delete/{id}"
+    tickets: 4
+    blocked_by: [adopt-book-reads]
+design_tickets: []
+data_slices: []
+unmapped_capabilities: []
+open_questions:
+  - "Which approved snapshot, mapping, loader/export and reconciliation procedure applies to these adopted Book data paths, given that the profile does not specify one and the prior read ruling excludes data migration?"
+  - "Who will claim or rule out the 19 remaining inventoried, unmeasured files before adoption is complete?"

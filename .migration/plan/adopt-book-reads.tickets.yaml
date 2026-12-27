@@ -1,0 +1,62 @@
+slice: adopt-book-reads
+tickets:
+  - id: ABR-301
+    title: Characterize book reads
+    role: afs-characterizer
+    specialty: null
+    capabilities: [book.list-active, book.read]
+    files:
+      - .migration/spec/adopt-book-reads/
+      - .migration/ledger/book.list-active.yaml
+      - .migration/ledger/book.read.yaml
+      - .migration/characterization/adopt-book-reads/
+      - tests/BookCatalog.Characterization.Reads/
+    blocked_by: []
+  - id: ABR-302
+    title: Verify adopted book reads
+    role: afs-migrator
+    specialty: null
+    capabilities: [book.list-active, book.read]
+    files:
+      - .migration/ledger/book.list-active.yaml
+      - .migration/ledger/book.read.yaml
+      - src/BookCatalog.Functions/Book.cs
+      - src/BookCatalog.Functions/BookCatalogDbContext.cs
+      - src/BookCatalog.Functions/BookQueries.cs
+      - src/BookCatalog.Functions/BooksFunctions.cs
+      - tests/BookCatalog.Functions.Tests/BookQueriesTests.cs
+      - tests/BookCatalog.Functions.Tests/BooksFunctionsTests.cs
+      - tests/BookCatalog.Functions.Tests/BooksHttpTests.cs
+      - tests/BookCatalog.Functions.Tests/SqlTestDatabase.cs
+    blocked_by: [ABR-301]
+    builds:
+      - "endpoint=GET /api/books"
+      - "endpoint=GET /api/books/{id}"
+  - id: ABR-303
+    title: Independently verify adopted reads
+    role: afs-verifier
+    specialty: null
+    files:
+      - tests/BookCatalog.Functions.Tests/BookQueriesTests.cs
+      - tests/BookCatalog.Functions.Tests/BooksFunctionsTests.cs
+      - tests/BookCatalog.Functions.Tests/BooksHttpTests.cs
+      - tests/BookCatalog.Functions.Tests/SqlTestDatabase.cs
+    blocked_by: [ABR-302]
+  - id: ABR-304
+    title: Accept adopted reads
+    role: afs-program-orchestrator
+    specialty: null
+    capabilities: [book.list-active, book.read]
+    files:
+      - .migration/ledger/book.list-active.yaml
+      - .migration/ledger/book.read.yaml
+    blocked_by: [ABR-303]
+cross_slice:
+  - file: src/BookCatalog.Functions/Book.cs
+    slices: [adopt-book-reads, adopt-book-writes]
+  - file: src/BookCatalog.Functions/BookCatalogDbContext.cs
+    slices: [adopt-book-reads, adopt-book-writes]
+  - file: tests/BookCatalog.Functions.Tests/BooksHttpTests.cs
+    slices: [adopt-book-reads, adopt-book-writes]
+  - file: tests/BookCatalog.Functions.Tests/SqlTestDatabase.cs
+    slices: [adopt-book-reads, adopt-book-writes]

@@ -1,0 +1,69 @@
+slice: adopt-book-writes
+tickets:
+  - id: ABW-301
+    title: Characterize book writes
+    role: afs-characterizer
+    specialty: null
+    capabilities: [book.create, book.update, book.delete]
+    files:
+      - .migration/spec/adopt-book-writes/
+      - .migration/ledger/book.create.yaml
+      - .migration/ledger/book.update.yaml
+      - .migration/ledger/book.delete.yaml
+      - .migration/characterization/adopt-book-writes/
+      - tests/BookCatalog.Characterization.Writes/
+    blocked_by: []
+  - id: ABW-302
+    title: Verify adopted book writes
+    role: afs-migrator
+    specialty: null
+    capabilities: [book.create, book.update, book.delete]
+    files:
+      - .migration/ledger/book.create.yaml
+      - .migration/ledger/book.update.yaml
+      - .migration/ledger/book.delete.yaml
+      - src/BookCatalog.Functions/Book.cs
+      - src/BookCatalog.Functions/BookCatalogDbContext.cs
+      - src/BookCatalog.Functions/BookMutations.cs
+      - src/BookCatalog.Functions/BooksCreateFunctions.cs
+      - src/BookCatalog.Functions/BooksEditDeleteFunctions.cs
+      - tests/BookCatalog.Functions.Tests/BookMutationsTests.cs
+      - tests/BookCatalog.Functions.Tests/BooksCreateFunctionsTests.cs
+      - tests/BookCatalog.Functions.Tests/BooksEditDeleteFunctionsTests.cs
+      - tests/BookCatalog.Functions.Tests/BooksHttpTests.cs
+      - tests/BookCatalog.Functions.Tests/SqlTestDatabase.cs
+    blocked_by: [ABW-301, ABR-303]
+    builds:
+      - "endpoint=POST /api/books"
+      - "endpoint=PUT /api/books/{id}"
+      - "endpoint=DELETE /api/books/{id}"
+  - id: ABW-303
+    title: Independently verify adopted writes
+    role: afs-verifier
+    specialty: null
+    files:
+      - tests/BookCatalog.Functions.Tests/BookMutationsTests.cs
+      - tests/BookCatalog.Functions.Tests/BooksCreateFunctionsTests.cs
+      - tests/BookCatalog.Functions.Tests/BooksEditDeleteFunctionsTests.cs
+      - tests/BookCatalog.Functions.Tests/BooksHttpTests.cs
+      - tests/BookCatalog.Functions.Tests/SqlTestDatabase.cs
+    blocked_by: [ABW-302]
+  - id: ABW-304
+    title: Accept adopted writes
+    role: afs-program-orchestrator
+    specialty: null
+    capabilities: [book.create, book.update, book.delete]
+    files:
+      - .migration/ledger/book.create.yaml
+      - .migration/ledger/book.update.yaml
+      - .migration/ledger/book.delete.yaml
+    blocked_by: [ABW-303]
+cross_slice:
+  - file: src/BookCatalog.Functions/Book.cs
+    slices: [adopt-book-reads, adopt-book-writes]
+  - file: src/BookCatalog.Functions/BookCatalogDbContext.cs
+    slices: [adopt-book-reads, adopt-book-writes]
+  - file: tests/BookCatalog.Functions.Tests/BooksHttpTests.cs
+    slices: [adopt-book-reads, adopt-book-writes]
+  - file: tests/BookCatalog.Functions.Tests/SqlTestDatabase.cs
+    slices: [adopt-book-reads, adopt-book-writes]
