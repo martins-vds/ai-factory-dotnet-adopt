@@ -1,0 +1,34 @@
+capability: book.read
+title: Read a book by id
+cases:
+  - title: An inactive book can be read with the approved JSON fields
+    rule: lookup-by-id
+    oracle: .migration/characterization/adopt-book-reads/observations.md
+    ruling: martins-vds/ai-factory-dotnet-target#23
+    given:
+      requests:
+        - method: POST
+          path: /api/books
+          json: {title: Inactive, author: Writer, isbn: null, publishedYear: null, isActive: false}
+          capture: {book_id: id, created_date: createdDate}
+    when:
+      http: {method: GET, path: "/api/books/${book_id}"}
+    then:
+      status: 200
+      json:
+        id: "${book_id}"
+        title: Inactive
+        author: Writer
+        isbn: null
+        publishedYear: null
+        isActive: false
+        createdDate: "${created_date}"
+  - title: A missing id returns not found with no response body
+    rule: missing-id
+    oracle: .migration/characterization/adopt-book-reads/observations.md
+    ruling: martins-vds/ai-factory-dotnet-target#23
+    when:
+      http: {method: GET, path: /api/books/2147483647}
+    then:
+      status: 404
+      empty: true

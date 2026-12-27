@@ -15,4 +15,18 @@ target:
     - src/BookCatalog.Functions/Book.cs:Book
 status: adopted
 verification: pending
-notes: "The legacy action also reads the request User-Agent and assigns ViewBag.UserAgent before rendering the MVC list."
+characterization_tier: B
+evidence:
+  - .migration/characterization/adopt-book-reads/observations.md
+  - tests/BookCatalog.Characterization.Reads/BookReadCharacterizationTests.cs::Index_ExcludesInactiveBooksAndOrdersActiveBooksByTitle
+  - tests/BookCatalog.Characterization.Reads/BookReadCharacterizationTests.cs::Index_WithNoActiveBooks_ReturnsAnEmptyList
+  - .migration/evidence/runs/ABR-301.md
+verification: characterized
+quirks:
+  - "martins-vds/ai-factory-dotnet-target#23"
+  - "martins-vds/ai-factory-dotnet-target#24"
+rules:
+  - { id: active-only, rule: "The list contains only active books.", source: "shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:15" }
+  - { id: title-order, rule: "Active books are ordered by Title under the SQL Server default collation; an ascending Id tie-break is permitted for titles equal under that collation.", source: "shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:15" }
+  - { id: empty-list, rule: "When no active books exist, the list is empty.", source: "shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:15" }
+notes: "The legacy action also reads User-Agent and assigns ViewBag.UserAgent; its MVC view is not part of the JSON API. SQL collation is set by ruling #24, not observed at the in-memory seam. Real-host function-key enforcement remains unverified under target#51."

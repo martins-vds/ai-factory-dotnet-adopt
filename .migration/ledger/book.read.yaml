@@ -14,5 +14,16 @@ target:
     - src/BookCatalog.Functions/BookQueries.cs:FindAsync
     - src/BookCatalog.Functions/Book.cs:Book
 status: adopted
-verification: pending
-notes: "The legacy Details action finds by id without filtering IsActive."
+characterization_tier: B
+evidence:
+  - .migration/characterization/adopt-book-reads/observations.md
+  - tests/BookCatalog.Characterization.Reads/BookReadCharacterizationTests.cs::Details_ReturnsAnInactiveBookById
+  - tests/BookCatalog.Characterization.Reads/BookReadCharacterizationTests.cs::Details_MissingIdReturnsNotFound
+  - .migration/evidence/runs/ABR-301.md
+verification: characterized
+quirks:
+  - "martins-vds/ai-factory-dotnet-target#23"
+rules:
+  - { id: lookup-by-id, rule: "A book can be read by id whether it is active or inactive.", source: "shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:23-30" }
+  - { id: missing-id, rule: "A missing id returns not found.", source: "shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:25-29" }
+notes: "The legacy Details action finds by id without filtering IsActive. JSON fields and an empty-body 404 follow approved target#23; real-host function-key enforcement remains unverified under target#51."

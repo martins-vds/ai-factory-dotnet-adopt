@@ -1,0 +1,66 @@
+capability: book.list-active
+title: List active books
+cases:
+  - title: Active books appear in title order and inactive books are omitted
+    rule: [active-only, title-order]
+    oracle: .migration/characterization/adopt-book-reads/observations.md
+    ruling: martins-vds/ai-factory-dotnet-target#23
+    given:
+      requests:
+        - method: POST
+          path: /api/books
+          json: {title: Zulu, author: Writer, isActive: true}
+        - method: POST
+          path: /api/books
+          json: {title: Hidden, author: Writer, isActive: false}
+        - method: POST
+          path: /api/books
+          json: {title: Alpha, author: Writer, isActive: true}
+    when:
+      http: {method: GET, path: /api/books}
+    then:
+      status: 200
+      json:
+        - {title: Alpha, isActive: true}
+        - {title: Zulu, isActive: true}
+  - title: No active books produce an empty list
+    rule: empty-list
+    ruling: martins-vds/ai-factory-dotnet-target#23
+    given:
+      requests:
+        - method: POST
+          path: /api/books
+          json: {title: Hidden, author: Writer, isActive: false}
+    when:
+      http: {method: GET, path: /api/books}
+    then:
+      status: 200
+      json: []
+  - title: Collation orders case variants by id and accents as SQL Server defines
+    rule: title-order
+    ruling: martins-vds/ai-factory-dotnet-target#24
+    given:
+      requests:
+        - method: POST
+          path: /api/books
+          json: {title: alpha, author: First, isActive: true}
+          capture: {first_id: id}
+        - method: POST
+          path: /api/books
+          json: {title: Alpha, author: Second, isActive: true}
+          capture: {second_id: id}
+        - method: POST
+          path: /api/books
+          json: {title: Éclair, author: Fourth, isActive: true}
+        - method: POST
+          path: /api/books
+          json: {title: Eclair, author: Third, isActive: true}
+    when:
+      http: {method: GET, path: /api/books}
+    then:
+      status: 200
+      json:
+        - {id: "${first_id}", title: alpha}
+        - {id: "${second_id}", title: Alpha}
+        - {title: Eclair}
+        - {title: Éclair}
