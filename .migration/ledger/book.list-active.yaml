@@ -13,7 +13,7 @@ target:
     - src/BookCatalog.Functions/BooksFunctions.cs:ListBooks
     - src/BookCatalog.Functions/BookQueries.cs:ListAsync
     - src/BookCatalog.Functions/Book.cs:Book
-status: migrated
+status: adopted
 characterization_tier: A
 evidence:
   - .migration/characterization/adopt-book-reads/observations.md
