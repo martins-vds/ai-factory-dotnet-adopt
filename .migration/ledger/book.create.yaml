@@ -23,7 +23,7 @@ evidence:
   - .migration/characterization/requests/adopt-book-writes.yaml
   - .migration/characterization/adopt-book-writes.json
   - .migration/evidence/runs/ABW-301.md
-notes: "Tier-A recording confirms valid POSTs redirect to /, invalid form input re-renders with field messages, and a tokenless POST returns the ASP.NET anti-forgery 500. Target JSON responses and validation use rulings #20/#21; live function-key enforcement is deferred by #19. Capability remains adopted pending slice acceptance."
+notes: "Tier-A recording confirms valid POSTs redirect to /, invalid form input re-renders with field messages, and a tokenless POST returns the ASP.NET anti-forgery 500. Ruling #38 says this 500 is not carried into the JSON API and the target asserts no status for the tokenless-form scenario. Target JSON responses and validation use #20/#21; live function-key enforcement is deferred by #19. Capability remains adopted pending slice acceptance."
 quirks:
   - martins-vds/ai-factory-dotnet-adopt#20
   - martins-vds/ai-factory-dotnet-adopt#21

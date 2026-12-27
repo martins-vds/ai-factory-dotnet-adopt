@@ -21,8 +21,11 @@ pinned MVC app:
   (`tests/BookCatalog.Tests/BehaviorTests.cs:43-58`).
 - `Long_title_is_rejected_by_server_validation` covers a 201-character title
   (`BehaviorTests.cs:60-68`).
-- `Writes_require_an_antiforgery_token` expects 400 for tokenless create, edit and delete in the modernized app
-  (`BehaviorTests.cs:70-80`); the pinned MVC app's observed status is 500 instead.
+- `Writes_require_an_antiforgery_token` expects 400 in the source repository's separate modernized MVC example
+  (`BehaviorTests.cs:70-80`, project reference `BookCatalog.Tests.csproj:24-26`). It is not a test of this
+  repository's adopted target. The pinned legacy MVC app's tokenless POST is observed as 500; ruling
+  `martins-vds/ai-factory-dotnet-adopt#38` says that status is not carried into the JSON API and the target
+  asserts no status for the tokenless-form scenario.
 - `Crud_preserves_creation_time_and_persists_across_hosts` covers redirects, edits, unchanged creation time,
   persistence and deletion (`BehaviorTests.cs:82-121`).
 - `Missing_records_return_404` covers missing edit and delete **GET** forms, not missing POST delete
@@ -66,8 +69,11 @@ Every recorded outcome matched those predictions (36 matches, 0 differences).
   accepted `X` value; the source recording also shows it accepted.
 - Ruling `martins-vds/ai-factory-dotnet-adopt#21` defines the JSON routes and contract. The source's 302 success
   redirects become create 201 with `Location` and a book body, update 200 with a book body, and delete 204 with
-  an empty body. Invalid form redisplays (200) become 400 validation-problem JSON. The observed tokenless-create
-  500 is not carried into the JSON API, which has no anti-forgery token.
+  an empty body. Invalid form redisplays (200) become 400 validation-problem JSON.
+- Ruling `martins-vds/ai-factory-dotnet-adopt#38` determines the tokenless-write behavior: the recorded legacy
+  500 is not carried over, and the target asserts no status for this scenario. The recording is evidence only;
+  no spec case replays `create-without-antiforgery`. The separate source-repository `BehaviorTests` result of
+  400 does not describe this repository's adopted target.
 - Ruling `martins-vds/ai-factory-dotnet-adopt#6` changes missing DELETE from the recorded 302 no-op redirect
   to 404 with an empty body.
 - Ruling `martins-vds/ai-factory-dotnet-adopt#19` requires function authorization on the adopted triggers but

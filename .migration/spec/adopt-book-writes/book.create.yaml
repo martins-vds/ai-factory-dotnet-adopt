@@ -52,18 +52,6 @@ cases:
     then:
       status: 201
       json: {title: Empty optional fields, author: Author, isbn: null, publishedYear: null, isActive: false}
-  - title: A valid create does not require the legacy anti-forgery token
-    rule: create-response
-    oracle: .migration/characterization/adopt-book-writes.json
-    ruling: martins-vds/ai-factory-dotnet-adopt#21
-    when:
-      http:
-        method: POST
-        path: /api/books
-        json: {title: Tokenless, author: Author, isActive: true}
-    then:
-      status: 201
-      json: {title: Tokenless, author: Author, isbn: null, publishedYear: null, isActive: true}
   - title: Empty required fields return validation problem details
     rule: [title-required, author-required]
     oracle: .migration/characterization/adopt-book-writes.json

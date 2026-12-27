@@ -23,7 +23,7 @@ evidence:
   - .migration/characterization/requests/adopt-book-writes.yaml
   - .migration/characterization/adopt-book-writes.json
   - .migration/evidence/runs/ABW-301.md
-notes: "Tier-A recording confirms valid edits redirect and update editable fields without changing the creation date. Invalid fields re-render before the missing-id lookup; a valid edit for a missing id returns 404. Target JSON responses use ruling #21, ISBN follows #20, and live function-key enforcement is deferred by #19. Capability remains adopted pending slice acceptance."
+notes: "Tier-A recording confirms valid edits redirect and update editable fields without changing the creation date. Invalid fields re-render before the missing-id lookup; a valid edit for a missing id returns 404. Ruling #38 says the legacy tokenless-write 500 is not carried into the JSON API and the target asserts no status for that scenario. Target JSON responses use #21, ISBN follows #20, and live function-key enforcement is deferred by #19. Capability remains adopted pending slice acceptance."
 quirks:
   - martins-vds/ai-factory-dotnet-adopt#20
   - martins-vds/ai-factory-dotnet-adopt#21
