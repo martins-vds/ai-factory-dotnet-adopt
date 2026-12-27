@@ -15,4 +15,11 @@ target:
     - src/BookCatalog.Functions/Book.cs:Book
 status: adopted
 verification: pending
-notes: "The legacy POST validates ModelState, looks up the submitted id, returns not-found for a missing row, and copies Title, Author, ISBN, PublishedYear, and IsActive before saving; invalid input re-renders the model."
+evidence:
+  - .migration/characterization/adopt-book-writes/observations.md
+  - .migration/characterization/requests/adopt-book-writes.yaml
+notes: "The legacy POST validates ModelState, looks up the submitted id, returns not-found for a missing row, and copies Title, Author, ISBN, PublishedYear, and IsActive before saving; invalid input re-renders the model. Tier-A recording is requested but not yet observed. Rulings #20 and #21 govern ISBN and the JSON API; #19 defers live function-key enforcement."
+quirks:
+  - martins-vds/ai-factory-dotnet-adopt#20
+  - martins-vds/ai-factory-dotnet-adopt#21
+  - martins-vds/ai-factory-dotnet-adopt#19

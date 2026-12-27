@@ -1,0 +1,216 @@
+exchanges:
+  create-without-antiforgery:
+    request:
+      method: POST
+      path: /Books/Create
+      form: {Title: Tokenless, Author: Author, IsActive: "true"}
+  create-short-isbn:
+    request:
+      method: POST
+      path: /Books/Create
+      form: &valid
+        Title: Recorded write book
+        Author: Recorded author
+        ISBN: X
+        PublishedYear: "2000"
+        IsActive: "true"
+    form_from: /Books/Create
+  list-after-create:
+    request: {method: GET, path: /Books}
+  details-after-create:
+    request: {method: GET, path: /Books/Details/8}
+  create-missing-title:
+    request:
+      method: POST
+      path: /Books/Create
+      form: {Author: Author, IsActive: "true"}
+    form_from: /Books/Create
+  create-empty-title:
+    request:
+      method: POST
+      path: /Books/Create
+      form: {Title: "", Author: Author, IsActive: "true"}
+    form_from: /Books/Create
+  create-missing-author:
+    request:
+      method: POST
+      path: /Books/Create
+      form: {Title: Title, IsActive: "true"}
+    form_from: /Books/Create
+  create-empty-author:
+    request:
+      method: POST
+      path: /Books/Create
+      form: {Title: Title, Author: "", IsActive: "true"}
+    form_from: /Books/Create
+  create-title-199:
+    request:
+      method: POST
+      path: /Books/Create
+      form:
+        <<: *valid
+        Title: "0123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678"
+    form_from: /Books/Create
+  create-title-200:
+    request:
+      method: POST
+      path: /Books/Create
+      form:
+        <<: *valid
+        Title: "01234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789"
+    form_from: /Books/Create
+  create-title-201:
+    request:
+      method: POST
+      path: /Books/Create
+      form:
+        <<: *valid
+        Title: "012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890"
+    form_from: /Books/Create
+  create-author-99:
+    request:
+      method: POST
+      path: /Books/Create
+      form:
+        <<: *valid
+        Author: "012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678"
+    form_from: /Books/Create
+  create-author-100:
+    request:
+      method: POST
+      path: /Books/Create
+      form:
+        <<: *valid
+        Author: "0123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789"
+    form_from: /Books/Create
+  create-author-101:
+    request:
+      method: POST
+      path: /Books/Create
+      form:
+        <<: *valid
+        Author: "01234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890"
+    form_from: /Books/Create
+  create-isbn-12:
+    request:
+      method: POST
+      path: /Books/Create
+      form: {<<: *valid, ISBN: "123456789012"}
+    form_from: /Books/Create
+  create-isbn-13:
+    request:
+      method: POST
+      path: /Books/Create
+      form: {<<: *valid, ISBN: "1234567890123"}
+    form_from: /Books/Create
+  create-isbn-14:
+    request:
+      method: POST
+      path: /Books/Create
+      form: {<<: *valid, ISBN: "12345678901234"}
+    form_from: /Books/Create
+  create-optional-fields-empty:
+    request:
+      method: POST
+      path: /Books/Create
+      form: {Title: Empty optional fields, Author: Author, ISBN: "", PublishedYear: "", IsActive: "false"}
+    form_from: /Books/Create
+  create-optional-fields-missing:
+    request:
+      method: POST
+      path: /Books/Create
+      form: {Title: Missing optional fields, Author: Author}
+    form_from: /Books/Create
+  list-after-optional-fields:
+    request: {method: GET, path: /Books}
+  create-year-1799:
+    request:
+      method: POST
+      path: /Books/Create
+      form: {<<: *valid, PublishedYear: "1799"}
+    form_from: /Books/Create
+  create-year-1800:
+    request:
+      method: POST
+      path: /Books/Create
+      form: {<<: *valid, PublishedYear: "1800"}
+    form_from: /Books/Create
+  create-year-1801:
+    request:
+      method: POST
+      path: /Books/Create
+      form: {<<: *valid, PublishedYear: "1801"}
+    form_from: /Books/Create
+  create-year-2099:
+    request:
+      method: POST
+      path: /Books/Create
+      form: {<<: *valid, PublishedYear: "2099"}
+    form_from: /Books/Create
+  create-year-2100:
+    request:
+      method: POST
+      path: /Books/Create
+      form: {<<: *valid, PublishedYear: "2100"}
+    form_from: /Books/Create
+  create-year-2101:
+    request:
+      method: POST
+      path: /Books/Create
+      form: {<<: *valid, PublishedYear: "2101"}
+    form_from: /Books/Create
+  create-year-nonnumeric:
+    request:
+      method: POST
+      path: /Books/Create
+      form: {<<: *valid, PublishedYear: not-a-year}
+    form_from: /Books/Create
+  edit-existing:
+    request:
+      method: POST
+      path: /Books/Edit/1
+      form:
+        Id: "1"
+        Title: Edited recorded book
+        Author: Edited author
+        ISBN: X
+        PublishedYear: "1800"
+        IsActive: "false"
+        CreatedDate: "1900-01-01"
+    form_from: /Books/Edit/1
+  details-after-edit:
+    request: {method: GET, path: /Books/Details/1}
+  edit-invalid:
+    request:
+      method: POST
+      path: /Books/Edit/1
+      form: {Id: "1", Title: "", Author: Author, IsActive: "true"}
+    form_from: /Books/Edit/1
+  details-after-invalid-edit:
+    request: {method: GET, path: /Books/Details/1}
+  edit-missing:
+    request:
+      method: POST
+      path: /Books/Edit/2147483647
+      form: {<<: *valid, Id: "2147483647"}
+    form_from: /Books/Create
+  edit-missing-invalid:
+    request:
+      method: POST
+      path: /Books/Edit/2147483647
+      form: {Id: "2147483647", Title: "", Author: Author, IsActive: "true"}
+    form_from: /Books/Create
+  delete-existing:
+    request:
+      method: POST
+      path: /Books/Delete/2
+      form: {Id: "2"}
+    form_from: /Books/Delete/2
+  details-after-delete:
+    request: {method: GET, path: /Books/Details/2}
+  delete-missing:
+    request:
+      method: POST
+      path: /Books/Delete/2147483647
+      form: {Id: "2147483647"}
+    form_from: /Books/Create
