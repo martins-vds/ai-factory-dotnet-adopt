@@ -1,0 +1,9 @@
+exchanges:
+  active-list:
+    request: {method: GET, path: /Books}
+  active-details:
+    request: {method: GET, path: /Books/Details/1}
+  inactive-details:
+    request: {method: GET, path: /Books/Details/7}
+  missing-details:
+    request: {method: GET, path: /Books/Details/2147483647}
