@@ -1,0 +1,75 @@
+[
+  {
+    "at": "2026-12-27T19:49:04Z",
+    "python": "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python3",
+    "payload_keys": [
+      "cwd",
+      "sessionId",
+      "stopReason",
+      "stop_hook_active",
+      "timestamp",
+      "transcriptPath"
+    ],
+    "prompt_chars": 5014,
+    "prompt_from": "transcript",
+    "scope_lines": [],
+    "enabled": false,
+    "ticket": "ABR-302",
+    "role": "afs-migrator",
+    "changed": [
+      ".migration/evidence/runs/ABR-302.md",
+      ".migration/ledger/book.list-active.yaml",
+      ".migration/ledger/book.read.yaml",
+      ".migration/returns/ABR-302.afs-migrator.yaml"
+    ],
+    "snapshot_tests": "ok",
+    "test_health": {
+      "block": false,
+      "findings": []
+    },
+    "findings": [],
+    "blocks_before": 0,
+    "decision": "allow",
+    "why": "clean",
+    "owned": {
+      ".migration/returns/ABR-302.afs-migrator.yaml": "e3cdf6a37dc5d4845ad2a993767289395a1be7d0"
+    }
+  },
+  {
+    "at": "2026-12-27T19:56:18Z",
+    "python": "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python3",
+    "payload_keys": [
+      "cwd",
+      "sessionId",
+      "stopReason",
+      "stop_hook_active",
+      "timestamp",
+      "transcriptPath"
+    ],
+    "prompt_chars": 13044,
+    "prompt_from": "transcript",
+    "scope_lines": [],
+    "enabled": false,
+    "ticket": "ABR-302",
+    "role": "afs-migrator",
+    "changed": [
+      ".migration/costs/4ea7d9a6-85fa-4b7c-88fb-b6538d436a47.json",
+      ".migration/evidence/runs/ABR-302.md",
+      ".migration/ledger/book.list-active.yaml",
+      ".migration/ledger/book.read.yaml",
+      ".migration/returns/ABR-302.afs-migrator.yaml"
+    ],
+    "snapshot_tests": "ok",
+    "test_health": {
+      "block": false,
+      "findings": []
+    },
+    "findings": [],
+    "blocks_before": 0,
+    "decision": "allow",
+    "why": "clean",
+    "owned": {
+      ".migration/returns/ABR-302.afs-migrator.yaml": "e3cdf6a37dc5d4845ad2a993767289395a1be7d0"
+    }
+  }
+]

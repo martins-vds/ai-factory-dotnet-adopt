@@ -1,0 +1,60 @@
+role: afs-migrator
+ticket: ABR-302
+issue: martins-vds/ai-factory-dotnet-adopt#13
+pr: martins-vds/ai-factory-dotnet-adopt#25
+mode: adopt
+gates:
+  build: 0
+  behavior: 0
+  idiom: 0
+  spec: 0
+  crap: 0
+  mutation_changed: "n/a: no-mutable-code-changed"
+  regression: 0
+evidence_logs: [.migration/evidence/runs/ABR-302.md]
+ledger_updated: [book.list-active, book.read]
+quirk_tickets: []
+new_tickets: []
+handoff: null
+findings:
+  - "Schema evidence limitation: .migration/adoption.yaml inventories only the Book table name, not columns or DDL. The source and target Book models have the same seven properties, types, nullability intent, required attributes and string lengths; neither context explicitly maps a table or columns. This is not a comparison of actual database schemas and cannot rule out provider-convention differences (including datetime versus datetime2), unsupported deployed schema changes, indexes or constraints. No snapshot or reconciliation was authorized."
+  - "The target graph snapshot has no recorded commit; the source graph is pinned to b5a660551c75405a0a1e5ac7e7cdc06379b429c8. Source and target code were reviewed directly."
+  - "The renderer does not assert the missing-response empty body in the spec; BooksHttpTests.GetBook_MissingId_Returns404WithEmptyBody independently checks it over a local Functions host, per martins-vds/ai-factory-dotnet-adopt#17."
+  - "Both read triggers declare function authorization, verified by BooksFunctionsTests.ReadFunctions_RequireFunctionAuthorization; deployed key enforcement is deferred by martins-vds/ai-factory-dotnet-adopt#19 and was not proven locally."
+  - "martins-vds/ai-factory-dotnet-adopt#6 concerns missing DELETE, not the read endpoints; its approved divergence does not alter this ticket."
+differential_review:
+  - "List: recorded GET /Books returned six active HTML rows in title order; target GET /api/books returned the seeded active JSON rows in ruled order, with inactive rows omitted. HTML-to-JSON and empty array follow #17; SQL_Latin1_General_CP1_CI_AS and Id tie-break follow #18. Empty-list behavior is additionally checked by SQL and HTTP tests."
+  - "Active and inactive details: source recordings returned 200 HTML for each; target replay returned 200 and the separately asserted JSON fields and nulls under #17. Source and target IDs differ by the approved reset mapping."
+  - "Missing details: source returned 404 HTML; target returned 404 with an empty body as required by #17, independently checked by the HTTP test."
+rules:
+  - capability: book.list-active
+    ledger_rule: active-only
+    rule: Only active books appear in the list.
+    use_case: BookQueries.ListAsync
+    test: tests/BookCatalog.Functions.Tests/BookQueriesTests.cs::ListAsync_ExcludesInactiveBooks
+    enforced: true
+  - capability: book.list-active
+    ledger_rule: title-order
+    rule: Order active titles using the ruled collation and Id tie-break.
+    use_case: BookQueries.ListAsync
+    test: tests/BookCatalog.Functions.Tests/BookQueriesTests.cs::ListAsync_OrdersBySqlCollationThenId
+    enforced: true
+  - capability: book.list-active
+    ledger_rule: empty-list
+    rule: Return an empty list when there are no active books.
+    use_case: BookQueries.ListAsync
+    test: tests/BookCatalog.Functions.Tests/BookQueriesTests.cs::ListAsync_NoActiveBooks_ReturnsEmpty
+    enforced: true
+  - capability: book.read
+    ledger_rule: lookup-by-id
+    rule: Find books by id including inactive books.
+    use_case: BookQueries.FindAsync
+    test: tests/BookCatalog.Functions.Tests/BookQueriesTests.cs::FindAsync_IncludesInactiveAndReturnsNullForMissing
+    enforced: true
+  - capability: book.read
+    ledger_rule: missing-id
+    rule: Return no book for a missing id.
+    use_case: BookQueries.FindAsync
+    test: tests/BookCatalog.Functions.Tests/BookQueriesTests.cs::FindAsync_IncludesInactiveAndReturnsNullForMissing
+    enforced: true
+no_rules: {}

@@ -7,7 +7,7 @@ source:
   location: shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:23-31
   risk: { crap: 6, complexity: 2, coverage: 0 }
 boundary: "Reading a book by id returns the record when found and not-found when absent; details can include inactive records."
-tickets: [martins-vds/ai-factory-dotnet-adopt#5]
+tickets: [martins-vds/ai-factory-dotnet-adopt#5, martins-vds/ai-factory-dotnet-adopt#13]
 target:
   components:
     - src/BookCatalog.Functions/BooksFunctions.cs:GetBook
@@ -21,6 +21,10 @@ evidence:
   - tests/BookCatalog.Characterization.Reads/BookReadCharacterizationTests.cs::Details_ReturnsAnInactiveBookById
   - tests/BookCatalog.Characterization.Reads/BookReadCharacterizationTests.cs::Details_MissingIdReturnsNotFound
   - .migration/evidence/runs/ABR-301.md
+  - tests/BookCatalog.Functions.Tests/BookQueriesTests.cs::FindAsync_IncludesInactiveAndReturnsNullForMissing
+  - tests/BookCatalog.Functions.Tests/BooksFunctionsTests.cs::ReadFunctions_RequireFunctionAuthorization
+  - tests/BookCatalog.Functions.Tests/BooksHttpTests.cs::GetBook_MissingId_Returns404WithEmptyBody
+  - .migration/evidence/runs/ABR-302.md
 verification: characterized
 quirks:
   - "martins-vds/ai-factory-dotnet-adopt#17"
