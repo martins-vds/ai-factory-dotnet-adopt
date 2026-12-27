@@ -136,5 +136,48 @@
     "blocks_before": 0,
     "decision": "allow",
     "why": "self_heal.enabled is off; would have blocked"
+  },
+  {
+    "at": "2026-12-27T19:33:31Z",
+    "python": "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python3",
+    "payload_keys": [
+      "cwd",
+      "sessionId",
+      "stopReason",
+      "stop_hook_active",
+      "timestamp",
+      "transcriptPath"
+    ],
+    "prompt_chars": 36308,
+    "prompt_from": "transcript",
+    "scope_lines": [],
+    "enabled": false,
+    "ticket": "ABR-301",
+    "role": "afs-characterizer",
+    "changed": [
+      ".migration/characterization/adopt-book-reads/observations.md",
+      ".migration/evidence/runs/ABR-301.md",
+      ".migration/handoffs/ABR-301.md",
+      ".migration/ledger/book.list-active.yaml",
+      ".migration/ledger/book.read.yaml",
+      ".migration/returns/ABR-301.afs-characterizer.yaml",
+      ".migration/spec/adopt-book-reads/book.list-active.yaml",
+      ".migration/spec/adopt-book-reads/book.read.yaml"
+    ],
+    "snapshot_tests": "ok",
+    "test_health": {
+      "block": false,
+      "findings": []
+    },
+    "findings": [],
+    "blocks_before": 0,
+    "decision": "allow",
+    "why": "clean",
+    "owned": {
+      ".migration/handoffs/ABR-301.md": "fb0e5ded47ba7669148f42c0f88b9c520d93d74b",
+      ".migration/returns/ABR-301.afs-characterizer.yaml": "f184672413fc52703edacb011c37c345246b862a",
+      ".migration/spec/adopt-book-reads/book.list-active.yaml": "d0a2552b6a111383f57d451011e2301337b17109",
+      ".migration/spec/adopt-book-reads/book.read.yaml": "0ddf44d3d0cd84145da8ff66590ca4902153f0e2"
+    }
   }
 ]
