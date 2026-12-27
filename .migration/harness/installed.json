@@ -1,7 +1,7 @@
 {
   "harness_version": "0.2.0",
-  "harness_commit": "8aec24d9fa1013a613f8647a284d41a9ff3b27dc",
-  "installed_at": "2026-12-27T04:48:47Z",
+  "harness_commit": "6bf8b86a52c551ab2d02088f30b0b95519da3d2a",
+  "installed_at": "2026-12-27T18:46:43Z",
   "entries": [
     {
       "path": ".github/agents/afs-analyst.agent.md",
@@ -59,7 +59,7 @@
       "install": "harness",
       "files": {
         ".github/skills/afs-migration-contract/SKILL.md": "9cdf41d11bd257bc945abca804c2df3a642e6138de848bcba60a340a673dabf7",
-        ".github/skills/afs-migration-contract/references/adoption.md": "1aaaae2c6c54ddce0816dd3b1bbcd25262766540610a36f1093fce636c7f983a",
+        ".github/skills/afs-migration-contract/references/adoption.md": "fdeaebb9ea9cea33f1b6419a2ccdaba87e543379094e93449932a30262a0a345",
         ".github/skills/afs-migration-contract/references/capability-coverage.md": "a0b43baddc3a0e2be7396e68361704d9db49761698c10c3753545038c8782ffd",
         ".github/skills/afs-migration-contract/references/characterization.md": "238698007d354348905231cbfbb0d2b8ea08a1cea273a2451520e5861cf6d41d",
         ".github/skills/afs-migration-contract/references/final-verification.md": "847e361034d3f5a7f0ddcf26a0602183588b752cb91206c298c55c4c3cfcb12b",
@@ -979,9 +979,9 @@
       "path": ".migration/harness/tools",
       "kind": "tools",
       "files": {
-        ".migration/harness/tools/adoption.py": "db2194e232cf7a6510899457f65aa104975dda5a1e728d168f77212d2a63764c",
+        ".migration/harness/tools/adoption.py": "dfe3d7624e639466e6f3f3101320db13aeabf903855cab20406f7ab9a6af10cc",
         ".migration/harness/tools/afs-acceptance": "474f6c47be37bec80118f3cbe4e17465a043d5f3c64bd7980df7f80fdd218190",
-        ".migration/harness/tools/afs-adopt": "4ae6de1adb45f2e821a4cdfad20c01956811e2700d4d91c276adcdb2d8dc90b7",
+        ".migration/harness/tools/afs-adopt": "0f511dfc10b45e584baffe11dfe7488cb2a329e4fb08e4d6d719e74341da5987",
         ".migration/harness/tools/afs-cost-hook": "d40c817c788afeb043789f0c114c1953543828bfe6b973f3472bb782a6d70d3a",
         ".migration/harness/tools/afs-costs": "2da8961ff7e23695b82b797d5ff3ef65a3a6f804592a8dfe9994ca98360543b0",
         ".migration/harness/tools/afs-dispatch-cloud": "172c3b432501bf061670a69fef23bd534e5e3f137101bc487c98fff569b847d1",
@@ -991,9 +991,9 @@
         ".migration/harness/tools/afs-gates": "9cbbe985ea4dfaeeeabea6c261f58cc2c178d5dc9daa763ae337d5f94cbfc9fb",
         ".migration/harness/tools/afs-gh": "9a97f9e1bf99de8160cab2a63503a676e4b564c5a14c1c0a9609c65e26c8ce62",
         ".migration/harness/tools/afs-graph-query": "a736754967062081c3878f54e72cc4dd43e9a9d0d931bfe1570d63240db56305",
-        ".migration/harness/tools/afs-merge": "261287ccb381b238ac1fe4acd090c9dafab41df316c657fabd3934e22dc40045",
+        ".migration/harness/tools/afs-merge": "19e8dca28b0e7986cf233b02e68c7e55f0ed0f10dd4345a74d28cb55353c232d",
         ".migration/harness/tools/afs-mutation": "b6bc6189846972514b74c38656ef2d491b44574e48a25078255d54e55bd89f2a",
-        ".migration/harness/tools/afs-orchestrate": "6a72720a9004e05691dd420900b2647295fe5a18d4a5ed8025d79f9a7ffaf037",
+        ".migration/harness/tools/afs-orchestrate": "49c4d367aa9f1d3f9ee7761a57cd9af0c607abcc32af2cb661e917d78ab34931",
         ".migration/harness/tools/afs-preflight": "2eb0166a752893702b0710f537752b573dc4ab7240aca327a80a3d51b30f9bdd",
         ".migration/harness/tools/afs-quirk-open": "6b2912b7cd707bc8951713af4868eed1a158c49224ce1d9b84b65154056153fb",
         ".migration/harness/tools/afs-read": "da6d9d2ebe35e7cfe2ad56a297ba543564359174f6870ddd1d71d8f1f7f8f051",
@@ -1003,7 +1003,7 @@
         ".migration/harness/tools/afs-services": "4c1bc278620554a6642168caa2ed969bde268fb01425991b8069045e9431fba0",
         ".migration/harness/tools/afs-session-setup": "cf126c8068ca4bb785bccf57fb94a5c29ab9069501503f832d80d7cdd952ed69",
         ".migration/harness/tools/afs-source-copy": "957e9acb198e788f0bd29131011cfc33f0711c02856057ecc71603b2f7f99938",
-        ".migration/harness/tools/afs-spec": "aa9f9bec4cc9671414ce1fe09c6cf2d2be94deb07cbfae4e615f4bc85740f8b5",
+        ".migration/harness/tools/afs-spec": "d6fca3921df9a0c83374697155b325dd549f7bb44f9f968ec53680026883cb98",
         ".migration/harness/tools/afs-test-health": "5e5972ab6174d3b4a07f2328e54e4ba9133d98c8a2fbb70efd804f09abdcaf34",
         ".migration/harness/tools/afs-understand": "9b8428bffd6c99a719aeb5387404e4945ac30992bf5d61a9eb639d4f43c767ef",
         ".migration/harness/tools/afs-where": "ad4d2dbc9bf887e7d9330ed9f23eb003808305d01781908bcfb27bd8d505872a",
