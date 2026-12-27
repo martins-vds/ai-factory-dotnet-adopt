@@ -1,0 +1,14 @@
+[
+  {
+    "at": "2026-12-27T05:16:58Z",
+    "ticket": "5",
+    "role": "afs-analyst",
+    "decision": "pass",
+    "why": "clean (by hand)",
+    "owned": {
+      ".migration/handoffs/5.md": "cc7c4bb1f8e8a6cd9fa099d8d42f7149ecfa9a3d",
+      ".migration/returns/5.afs-analyst.yaml": "be65f7846600c247167696fafd73e4abd742df26",
+      ".migration/risk-map/5.md": "d920abfb7c6a04bcfc9cd0bb57530f1a225e8bc3"
+    }
+  }
+]

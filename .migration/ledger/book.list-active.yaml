@@ -1,0 +1,18 @@
+id: book.list-active
+kind: behavioral
+title: List active books
+source:
+  graph_node: endpoint:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:GET /Books
+  flow: Browse Books
+  location: shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:13-21
+  risk: { crap: 2, complexity: 1, coverage: 0 }
+boundary: "Listing books includes only active records and orders them by title."
+tickets: [martins-vds/ai-factory-dotnet-adopt#5]
+target:
+  components:
+    - src/BookCatalog.Functions/BooksFunctions.cs:ListBooks
+    - src/BookCatalog.Functions/BookQueries.cs:ListAsync
+    - src/BookCatalog.Functions/Book.cs:Book
+status: adopted
+verification: pending
+notes: "The legacy action also reads the request User-Agent and assigns ViewBag.UserAgent before rendering the MVC list."

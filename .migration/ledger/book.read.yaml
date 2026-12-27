@@ -1,0 +1,18 @@
+id: book.read
+kind: behavioral
+title: Read a book by id
+source:
+  graph_node: endpoint:shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:GET /Books/Details/{id}
+  flow: View Book Details
+  location: shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:23-31
+  risk: { crap: 6, complexity: 2, coverage: 0 }
+boundary: "Reading a book by id returns the record when found and not-found when absent; details can include inactive records."
+tickets: [martins-vds/ai-factory-dotnet-adopt#5]
+target:
+  components:
+    - src/BookCatalog.Functions/BooksFunctions.cs:GetBook
+    - src/BookCatalog.Functions/BookQueries.cs:FindAsync
+    - src/BookCatalog.Functions/Book.cs:Book
+status: adopted
+verification: pending
+notes: "The legacy Details action finds by id without filtering IsActive."

@@ -1,0 +1,32 @@
+role: afs-analyst
+ticket: "5"
+issue: martins-vds/ai-factory-dotnet-adopt#5
+handoff: .migration/handoffs/5.md
+graphs:
+  knowledge: .migration/graphs/source/full/knowledge-graph.json
+  domain: .migration/graphs/source/full/domain-graph.json
+  nodes: 107
+  edges: 135
+  flows: 6
+ledger:
+  entries: 5
+  by_kind:
+    structural: 0
+    behavioral: 5
+    ui: 0
+    integration: 0
+    data: 0
+risk_map:
+  path: .migration/risk-map/5.md
+  methods: 17
+  above_threshold: 0
+  hot_spots:
+    - "BooksController.Edit(Book book): CRAP 12, CCN 3"
+    - "BooksController.Details(int id): CRAP 6, CCN 2"
+    - "BooksController.Create(Book book): CRAP 6, CCN 2"
+    - "BooksController.Edit(int id): CRAP 6, CCN 2"
+    - "BooksController.Delete(int id): CRAP 6, CCN 2"
+quirk_tickets:
+  - .migration/quirks/delete-missing-noop.md
+graph_discrepancies:
+  - "afs-graph-query info reports target/full built at '?'; target/full/SNAPSHOT.txt names target_commit 36ba6e27dcf6f4e7d9a725dce8390c3ebc2202bd, while current HEAD is e3c04bb7eb329c31f844e5e3926c95a70307504f. The intervening commits change graph artifacts only; no src/ or tests/ diff was reported."
