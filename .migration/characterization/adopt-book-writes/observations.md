@@ -78,9 +78,10 @@ Every recorded outcome matched those predictions (36 matches, 0 differences).
   to 404 with an empty body.
 - Ruling `martins-vds/ai-factory-dotnet-adopt#19` requires function authorization on the adopted triggers but
   defers live key enforcement to deployment. The local spec host does not prove key enforcement.
-- The recording proves the source's nonnumeric-year message. The customer spec holds the JSON API to the ruled
-  legacy validation message; this path must be checked when the adopted endpoint is run because JSON
-  deserialization may otherwise treat a string year as an invalid request body.
+- The recording proves the source's nonnumeric-year message. Ruling `martins-vds/ai-factory-dotnet-adopt#39`
+  requires a wrongly typed field in well-formed JSON to return a validation problem with the legacy
+  model-binding field message. CI run 52179884618 observed a generic invalid-JSON problem instead; the
+  `book.create` ledger records this divergence for ABW-302 to fix.
 
 ## Customer spec
 

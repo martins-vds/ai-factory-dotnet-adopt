@@ -13,6 +13,7 @@ ledger_updated: [book.create, book.update, book.delete]
 quirk_tickets:
   - martins-vds/ai-factory-dotnet-adopt#21
   - martins-vds/ai-factory-dotnet-adopt#38
+  - martins-vds/ai-factory-dotnet-adopt#39
 review_only_requests:
   - "book.create, book.update, book.delete: live function-key enforcement is deferred to deployment by martins-vds/ai-factory-dotnet-adopt#19."
 spec:
