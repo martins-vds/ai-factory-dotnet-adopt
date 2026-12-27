@@ -7,19 +7,39 @@ source:
   location: shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:63-85
   risk: { crap: 12, complexity: 3, coverage: 0 }
 boundary: "Updating a book validates input, changes editable fields only when the record exists, and reports a missing record."
-tickets: [martins-vds/ai-factory-dotnet-adopt#5]
+tickets:
+  - martins-vds/ai-factory-dotnet-adopt#5
+  - martins-vds/ai-factory-dotnet-adopt#31
 target:
   components:
     - src/BookCatalog.Functions/BooksEditDeleteFunctions.cs:EditBook
     - src/BookCatalog.Functions/BookMutations.cs:UpdateAsync
     - src/BookCatalog.Functions/Book.cs:Book
 status: adopted
-verification: pending
+verification: characterized
+characterization_tier: A
 evidence:
   - .migration/characterization/adopt-book-writes/observations.md
   - .migration/characterization/requests/adopt-book-writes.yaml
-notes: "The legacy POST validates ModelState, looks up the submitted id, returns not-found for a missing row, and copies Title, Author, ISBN, PublishedYear, and IsActive before saving; invalid input re-renders the model. Tier-A recording is requested but not yet observed. Rulings #20 and #21 govern ISBN and the JSON API; #19 defers live function-key enforcement."
+  - .migration/characterization/adopt-book-writes.json
+  - .migration/evidence/runs/ABW-301.md
+notes: "Tier-A recording confirms valid edits redirect and update editable fields without changing the creation date. Invalid fields re-render before the missing-id lookup; a valid edit for a missing id returns 404. Target JSON responses use ruling #21, ISBN follows #20, and live function-key enforcement is deferred by #19. Capability remains adopted pending slice acceptance."
 quirks:
   - martins-vds/ai-factory-dotnet-adopt#20
   - martins-vds/ai-factory-dotnet-adopt#21
   - martins-vds/ai-factory-dotnet-adopt#19
+rules:
+  - {id: editable-fields, rule: "An update changes title, author, ISBN, published year and active status for an existing book.", source: "shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:75-81"}
+  - {id: preserve-server-fields, rule: "An update preserves the existing id and creation date.", source: "shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:69-81"}
+  - {id: update-response, rule: "A valid JSON update returns 200 with the updated book.", source: "martins-vds/ai-factory-dotnet-adopt#21"}
+  - {id: missing-id, rule: "A valid update for a missing id returns 404 with an empty body.", source: "martins-vds/ai-factory-dotnet-adopt#21"}
+  - {id: title-required, rule: "A title is required.", source: "shared-legacy-app/src/BookCatalog.Web/Models/Book.cs:10-12"}
+  - {id: author-required, rule: "An author is required.", source: "shared-legacy-app/src/BookCatalog.Web/Models/Book.cs:14-16"}
+  - {id: isbn-length, rule: "ISBN is optional and at most 13 characters.", source: "shared-legacy-app/src/BookCatalog.Web/Models/Book.cs:18-19"}
+  - {id: published-year-range, rule: "Published year is optional and, when present, is from 1800 through 2100.", source: "shared-legacy-app/src/BookCatalog.Web/Models/Book.cs:21-23"}
+  - {id: invalid-json, rule: "Malformed or missing JSON returns a 400 problem response.", source: "martins-vds/ai-factory-dotnet-adopt#21"}
+  - id: function-key-authorization
+    rule: "The function endpoint is configured for function-key authorization."
+    source: "martins-vds/ai-factory-dotnet-adopt#19"
+    no_spec: "The local spec host does not enforce function keys; live enforcement is verified in the deployment slice."
+    no_spec_ruling: "martins-vds/ai-factory-dotnet-adopt#19"

@@ -7,19 +7,32 @@ source:
   location: shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:99-108
   risk: { crap: 6, complexity: 2, coverage: 0 }
 boundary: "Deleting a book by id, including the result for a missing id and the persisted deletion."
-tickets: [martins-vds/ai-factory-dotnet-adopt#5]
+tickets:
+  - martins-vds/ai-factory-dotnet-adopt#5
+  - martins-vds/ai-factory-dotnet-adopt#31
 target:
   components:
     - src/BookCatalog.Functions/BooksEditDeleteFunctions.cs:DeleteBook
     - src/BookCatalog.Functions/BookMutations.cs:DeleteAsync
     - src/BookCatalog.Functions/Book.cs:Book
 status: adopted
-verification: pending
+verification: characterized
+characterization_tier: A
 evidence:
   - .migration/characterization/adopt-book-writes/observations.md
   - .migration/characterization/requests/adopt-book-writes.yaml
-notes: "Legacy POST /Books/Delete/{id} removes a found row and redirects to Index; an absent id is a no-op followed by the same redirect. Tier-A recording is requested but not yet observed. Ruling #6 fixes missing DELETE to an empty-body 404; #21 defines the JSON API and #19 defers live function-key enforcement."
+  - .migration/characterization/adopt-book-writes.json
+  - .migration/evidence/runs/ABW-301.md
+notes: "Tier-A recording confirms deletion of an existing id redirects and removes it; a missing id is a no-op followed by a redirect. Target deletes return 204 for existing books and #6 rules a missing delete as an empty-body 404. Live function-key enforcement is deferred by #19. Capability remains adopted pending slice acceptance."
 quirks:
   - martins-vds/ai-factory-dotnet-adopt#6
   - martins-vds/ai-factory-dotnet-adopt#21
   - martins-vds/ai-factory-dotnet-adopt#19
+rules:
+  - {id: delete-existing, rule: "Deleting an existing book removes it and the API returns 204 with no body.", source: "shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:101-107"}
+  - {id: missing-id, rule: "Deleting a missing book returns 404 with an empty body.", source: "martins-vds/ai-factory-dotnet-adopt#6"}
+  - id: function-key-authorization
+    rule: "The function endpoint is configured for function-key authorization."
+    source: "martins-vds/ai-factory-dotnet-adopt#19"
+    no_spec: "The local spec host does not enforce function keys; live enforcement is verified in the deployment slice."
+    no_spec_ruling: "martins-vds/ai-factory-dotnet-adopt#19"
