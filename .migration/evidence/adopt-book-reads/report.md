@@ -42,4 +42,4 @@ The acceptance-run target graph shows each read endpoint reaching the `Book` tab
 
 ## Human check
 
-`human_check: requested`. The operator should compare the target exchanges from the verified acceptance branch, `afs/acceptance/52165606704-1/exchanges/spec-0.json`, against the pinned legacy recordings and approve the current head of PR #28. This report does not claim human sign-off or approval to merge.
+`human_check: requested`. The operator should compare the target exchanges from the verified acceptance branch, `afs/acceptance/52165606704-1/exchanges/spec-0.json`, against the pinned legacy recordings and approve the current head of PR #29. This report does not claim human sign-off or approval to merge.

@@ -1,7 +1,7 @@
 role: afs-program-orchestrator
 ticket: ABR-304
 issue: martins-vds/ai-factory-dotnet-adopt#15
-pr: martins-vds/ai-factory-dotnet-adopt#28
+pr: martins-vds/ai-factory-dotnet-adopt#29
 phase: 6
 decisions:
   - "martins-vds/ai-factory-dotnet-adopt#11: no snapshot, mapping, loader, or data reconciliation; compare the ported schema to the inventoried Book table and report unsupported changes as findings."
@@ -10,7 +10,7 @@ dispatched:
     ticket: ABR-304
     status: returned
 awaiting_human:
-  - "martins-vds/ai-factory-dotnet-adopt#28: perform the side-by-side read-flow check and approve the current acceptance PR head."
+  - "martins-vds/ai-factory-dotnet-adopt#29: perform the side-by-side read-flow check and approve the current acceptance PR head."
 next_step: "Await the operator's side-by-side check and approver review; do not start adopt-book-writes until the read slice is accepted."
 acceptance:
   slice: adopt-book-reads
