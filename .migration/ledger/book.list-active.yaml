@@ -7,13 +7,13 @@ source:
   location: shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:13-21
   risk: { crap: 2, complexity: 1, coverage: 0 }
 boundary: "Listing books includes only active records and orders them by title."
-tickets: [martins-vds/ai-factory-dotnet-adopt#5]
+tickets: [martins-vds/ai-factory-dotnet-adopt#5, martins-vds/ai-factory-dotnet-adopt#13]
 target:
   components:
     - src/BookCatalog.Functions/BooksFunctions.cs:ListBooks
     - src/BookCatalog.Functions/BookQueries.cs:ListAsync
     - src/BookCatalog.Functions/Book.cs:Book
-status: adopted
+status: migrated
 characterization_tier: A
 evidence:
   - .migration/characterization/adopt-book-reads/observations.md
@@ -24,6 +24,10 @@ evidence:
   - tests/BookCatalog.Functions.Tests/BooksFunctionsTests.cs::ListBooks_NoActiveBooks_ReturnsOkEmptyArray
   - tests/BookCatalog.Functions.Tests/BooksHttpTests.cs::GetBooks_NoActiveBooks_Returns200AndEmptyJsonArray
   - .migration/evidence/runs/ABR-301.md
+  - tests/BookCatalog.Functions.Tests/BookQueriesTests.cs::ListAsync_ExcludesInactiveBooks
+  - tests/BookCatalog.Functions.Tests/BookQueriesTests.cs::ListAsync_OrdersBySqlCollationThenId
+  - tests/BookCatalog.Functions.Tests/BooksFunctionsTests.cs::ReadFunctions_RequireFunctionAuthorization
+  - .migration/evidence/runs/ABR-302.md
 verification: characterized
 quirks:
   - "martins-vds/ai-factory-dotnet-adopt#17"
