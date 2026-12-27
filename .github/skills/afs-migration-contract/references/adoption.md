@@ -19,7 +19,10 @@ from it: `afs-adopt status` lists the unowned adopted entry points, the unmeasur
 - **Analyst:** maps the inventoried entry points to capabilities, as for any source. Each capability already ported
   gets a ledger entry with `status: adopted` (see afs-ledger), with `target.components` naming the code that's there.
 - **Planner:** plans `adopted` capabilities as **adoption slices**, which verify and never build. Each slice has:
-  - a Characterizer ticket: record the legacy behaviour and write the customer spec;
+  - a Characterizer ticket: record the legacy behaviour and write the customer spec. The target already exists, so
+    run the spec against it (`afs-spec run`) before finishing, as the PR check will. Each case starts from the
+    profile's `spec.serve.reset` state, which may seed rows (adopt#16: list cases that assumed an empty database
+    failed on CI). A case that fails against the adopted code is a finding, not a spec to bend;
   - one Migrator ticket per capability group, in `mode: adopt`: run the spec, the tests and the gates against the
     existing code, and fix only what fails;
   - the Verifier, then acceptance.
@@ -29,9 +32,10 @@ from it: `afs-adopt status` lists the unowned adopted entry points, the unmeasur
   - Keep changes inside the ticket's files.
   - Existing tests count as they are. A test that only passes against the old behaviour is a finding: fix the test or
     the code, and say which in the return.
-  - A capability that reads or writes data runs data reconciliation (`data_reconcile.py`) as a migration slice does.
-    The inventoried schema is the starting point, and a ported schema change the legacy data doesn't support is a
-    finding.
+  - Data: check the ported schema against the inventoried tables. A change the legacy data doesn't support is a
+    finding. Data reconciliation (`data_reconcile.py`, `afs-data-pipeline`) runs only when the slice migrates data, as
+    in a migration slice: the profile names a snapshot and the plan has a data-migration ticket. Reading or writing
+    data through the app doesn't trigger it, and a missing snapshot alone never blocks a slice.
 - **Acceptance:** the slice's capabilities go from `adopted` to `migrated`, its slice file owns their entry points,
   and its tickets' files are measured by full mutation.
 
@@ -45,7 +49,8 @@ from it: `afs-adopt status` lists the unowned adopted entry points, the unmeasur
 - **Mutation on changed code, CRAP and idiom:** unchanged. They cover what a PR touches.
 
 Adoption is done when `afs-adopt status` prints `done=yes`. That needs three things:
-- no unowned inventoried entry point;
+- no unowned inventoried entry point (one an adoption slice removed on purpose, because the legacy app never had it,
+  is ruled out in the same file under `entry_points: [{verb, route, file, ruling, reason}]`);
 - no `adopted` capability (one the operator rules out is `deferred` or `dropped`, as usual);
 - every inventoried file claimed by a ticket (a file, folder or glob in its `files`) or ruled out by the operator in
   `.migration/adoption-rulings.yaml` (`files: [{path, ruling: owner/repo#N, reason}]`: generated code, or startup
