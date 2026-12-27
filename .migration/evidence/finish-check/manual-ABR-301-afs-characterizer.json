@@ -1,0 +1,15 @@
+[
+  {
+    "at": "2026-12-27T18:58:34Z",
+    "ticket": "ABR-301",
+    "role": "afs-characterizer",
+    "decision": "pass",
+    "why": "clean (by hand)",
+    "owned": {
+      ".migration/handoffs/ABR-301.md": "3bec9812ecdefb8181d3501bc2feb60e1c9a5f89",
+      ".migration/returns/ABR-301.afs-characterizer.yaml": "5702c1025e4d5dc58a8ff525993504824fc75e07",
+      ".migration/spec/adopt-book-reads/book.list-active.yaml": "5bd843108e66b7302c5ce4c27c068dd69ac979d9",
+      ".migration/spec/adopt-book-reads/book.read.yaml": "860992a2e537fd70917bad541b0b1f80917325f6"
+    }
+  }
+]
