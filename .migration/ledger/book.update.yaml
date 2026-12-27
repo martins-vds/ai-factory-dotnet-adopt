@@ -28,6 +28,7 @@ quirks:
   - martins-vds/ai-factory-dotnet-adopt#20
   - martins-vds/ai-factory-dotnet-adopt#21
   - martins-vds/ai-factory-dotnet-adopt#19
+  - martins-vds/ai-factory-dotnet-adopt#38
 rules:
   - {id: editable-fields, rule: "An update changes title, author, ISBN, published year and active status for an existing book.", source: "shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:75-81"}
   - {id: preserve-server-fields, rule: "An update preserves the existing id and creation date.", source: "shared-legacy-app/src/BookCatalog.Web/Controllers/BooksController.cs:69-81"}

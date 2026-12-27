@@ -28,6 +28,7 @@ quirks:
   - martins-vds/ai-factory-dotnet-adopt#20
   - martins-vds/ai-factory-dotnet-adopt#21
   - martins-vds/ai-factory-dotnet-adopt#19
+  - martins-vds/ai-factory-dotnet-adopt#38
 rules:
   - {id: title-required, rule: "A title is required.", source: "shared-legacy-app/src/BookCatalog.Web/Models/Book.cs:10-12"}
   - {id: title-length, rule: "A title is at most 200 characters.", source: "shared-legacy-app/src/BookCatalog.Web/Models/Book.cs:10-12"}
