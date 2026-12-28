@@ -550,5 +550,22 @@
     "scope_lines": [],
     "decision": "allow",
     "why": "the local orchestrator session: no ticket of its own to check"
+  },
+  {
+    "at": "2026-12-28T06:59:18Z",
+    "python": "/home/vinima/repos/ai-factory-dotnet-adopt/.afs-local/venv/bin/python3",
+    "payload_keys": [
+      "cwd",
+      "sessionId",
+      "stopReason",
+      "stop_hook_active",
+      "timestamp",
+      "transcriptPath"
+    ],
+    "prompt_chars": 29251,
+    "prompt_from": "transcript",
+    "scope_lines": [],
+    "decision": "allow",
+    "why": "the local orchestrator session: no ticket of its own to check"
   }
 ]
