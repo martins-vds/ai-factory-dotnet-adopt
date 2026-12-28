@@ -1,0 +1,44 @@
+[
+  {
+    "at": "2026-12-28T00:48:06Z",
+    "python": "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python3",
+    "payload_keys": [
+      "cwd",
+      "sessionId",
+      "stopReason",
+      "stop_hook_active",
+      "timestamp",
+      "transcriptPath"
+    ],
+    "prompt_chars": 5956,
+    "prompt_from": "transcript",
+    "scope_lines": [
+      "tests/BookCatalog.Functions.Tests/BookMutationsTests.cs",
+      "tests/BookCatalog.Functions.Tests/BooksCreateFunctionsTests.cs",
+      "tests/BookCatalog.Functions.Tests/BooksEditDeleteFunctionsTests.cs",
+      "tests/BookCatalog.Functions.Tests/BooksHttpTests.cs",
+      "tests/BookCatalog.Functions.Tests/SqlTestDatabase.cs"
+    ],
+    "enabled": false,
+    "ticket": "ABW-303",
+    "role": "afs-verifier",
+    "changed": [
+      ".migration/costs/63e2b1b1-495d-4651-8784-c6c3e3ff4e2c.json",
+      ".migration/evidence/mutants/ABW-303.md",
+      ".migration/evidence/runs/ABW-303.md",
+      ".migration/returns/ABW-303.afs-verifier.yaml"
+    ],
+    "snapshot_tests": "ok",
+    "test_health": {
+      "block": false,
+      "findings": []
+    },
+    "findings": [],
+    "blocks_before": 0,
+    "decision": "allow",
+    "why": "clean",
+    "owned": {
+      ".migration/returns/ABW-303.afs-verifier.yaml": "00c54bb6e68ffe5862ab71a937d357c502fd7a65"
+    }
+  }
+]
