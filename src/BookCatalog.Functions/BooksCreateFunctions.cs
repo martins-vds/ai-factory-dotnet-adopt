@@ -13,10 +13,12 @@ public sealed class BooksCreateFunctions(BookMutations mutations)
         CancellationToken cancellationToken)
     {
         CreateBookRequest? input;
+        Dictionary<string, string[]> bindingErrors;
         try
         {
-            input = await JsonSerializer.DeserializeAsync<CreateBookRequest>(
-                request.Body, JsonSerializerOptions.Web, cancellationToken);
+            var parsed = await BookRequestJson.ReadAsync<CreateBookRequest>(request.Body, cancellationToken);
+            input = parsed.Input;
+            bindingErrors = parsed.Errors;
         }
         catch (JsonException)
         {
@@ -30,15 +32,20 @@ public sealed class BooksCreateFunctions(BookMutations mutations)
 
         try
         {
-            var book = await mutations.CreateAsync(new Book
+            var book = new Book
             {
                 Title = input.Title!,
                 Author = input.Author!,
                 ISBN = input.ISBN,
                 PublishedYear = input.PublishedYear,
                 IsActive = input.IsActive
-            }, cancellationToken);
-            return new CreatedResult($"/api/books/{book.Id}", book);
+            };
+            if (bindingErrors.Count > 0)
+            {
+                BookMutations.Validate(book, bindingErrors);
+            }
+            var created = await mutations.CreateAsync(book, cancellationToken);
+            return new CreatedResult($"/api/books/{created.Id}", created);
         }
         catch (BookValidationException exception)
         {

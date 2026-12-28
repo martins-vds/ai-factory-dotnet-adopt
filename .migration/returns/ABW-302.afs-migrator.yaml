@@ -1,0 +1,50 @@
+role: afs-migrator
+ticket: ABW-302
+issue: martins-vds/ai-factory-dotnet-adopt#32
+pr: martins-vds/ai-factory-dotnet-adopt#41
+mode: adopt
+gates:
+  build: 0
+  behavior: 0
+  idiom: 0
+  spec: 0
+  crap: 0
+  mutation_changed: 0.964
+  regression: 0
+evidence_logs: [.migration/evidence/runs/ABW-302.md]
+ledger_updated: [book.create, book.update, book.delete]
+quirk_tickets: []
+new_tickets: []
+handoff: null
+findings:
+  - "Schema limitation: .migration/adoption.yaml inventories only the Book table name, not deployed columns, DDL, indexes or constraints. The source and target models have the same seven properties, types, nullability intent, required attributes and string lengths; neither context explicitly maps columns. Provider-convention differences, including datetime versus datetime2, and unsupported deployed schema changes cannot be ruled out without evidence outside the authorized scope. No snapshot, mapping, loader or reconciliation was performed."
+  - "The target graph snapshot has no recorded commit. The pinned source graph and source code and the target code were reviewed directly; the working-tree target graph gate passed."
+  - "The profile CRAP command reported no changed C# files. An additional explicit-file run measured the changed write handlers and mutation service below 30, but reported N/A coverage and CRAP for the generic BookRequestJson.ReadAsync method; its CRAP score is not established."
+  - "The prior BookValidationException message mutant changes an internal diagnostic, not the ruled JSON errors. The prior edit problem-status mutant is covered by the explicit validation-problem status and serialized-body assertions."
+  - "The two remaining handler equality mutants call the same validation an extra time for valid inputs and do not change the result. The property-copy mutant was killed after asserting that valid fields do not acquire spurious required errors."
+  - "The customer spec does not independently exercise every wrong-typed JSON field or mixed type and required errors; the update spec also omits overlength title and author. Scoped handler and direct use-case tests cover these cases; spec changes are outside this ticket."
+  - "The deployed function-key enforcement remains deferred under martins-vds/ai-factory-dotnet-adopt#19; trigger declarations and a local host with authorization enabled were tested."
+  - "CodeQL reported no alerts after the first implementation commit; the subsequent scan timed out, so the final changes were not independently scanned by CodeQL."
+differential_review:
+  - "Create: the tier-A source accepts short ISBN X and redirects after persisting; the ruled API returns 201, Location and JSON. Missing optional form fields replay to null values and false active. Required, length and range errors are returned as JSON validation problems. A nonnumeric year now returns the recorded field error under #39; malformed JSON remains a generic problem."
+  - "Update: the tier-A source edits five fields, preserves creation time, validates before lookup and returns 404 for a valid missing id. The API tests and replay verify the ruled JSON responses and unchanged state after invalid input; the nonnumeric-year and mixed-validation paths are additionally tested over the handler and HTTP."
+  - "Delete: the source deletes an existing id and redirects; a missing id is a redirecting no-op. The ruled API returns empty-body 204 for an existing id and empty-body 404 for a missing id; replay and an independent HTTP test cover the latter."
+  - "The tokenless HTML form exchange remains source evidence only: ruling #38 excludes any target replay or target status assertion for that form-only exchange."
+rules:
+  - {capability: book.create, ledger_rule: title-required, rule: "A title is required.", use_case: BookMutations.CreateAsync, test: "tests/BookCatalog.Functions.Tests/BookMutationsTests.cs::CreateAsync_InvalidFieldsRefusedWithoutPersisting", enforced: true}
+  - {capability: book.create, ledger_rule: title-length, rule: "A title is at most 200 characters.", use_case: BookMutations.CreateAsync, test: "tests/BookCatalog.Functions.Tests/BookMutationsTests.cs::CreateAsync_InvalidFieldsRefusedWithoutPersisting", enforced: true}
+  - {capability: book.create, ledger_rule: author-required, rule: "An author is required.", use_case: BookMutations.CreateAsync, test: "tests/BookCatalog.Functions.Tests/BookMutationsTests.cs::CreateAsync_InvalidFieldsRefusedWithoutPersisting", enforced: true}
+  - {capability: book.create, ledger_rule: author-length, rule: "An author is at most 100 characters.", use_case: BookMutations.CreateAsync, test: "tests/BookCatalog.Functions.Tests/BookMutationsTests.cs::CreateAsync_InvalidFieldsRefusedWithoutPersisting", enforced: true}
+  - {capability: book.create, ledger_rule: isbn-length, rule: "ISBN is optional and at most 13 characters.", use_case: BookMutations.CreateAsync, test: "tests/BookCatalog.Functions.Tests/BookMutationsTests.cs::CreateAsync_InvalidFieldsRefusedWithoutPersisting", enforced: true}
+  - {capability: book.create, ledger_rule: published-year-range, rule: "Published year is optional and ranges from 1800 through 2100.", use_case: BookMutations.CreateAsync, test: "tests/BookCatalog.Functions.Tests/BookMutationsTests.cs::CreateAsync_InvalidFieldsRefusedWithoutPersisting", enforced: true}
+  - {capability: book.create, ledger_rule: freeform-isbn, rule: "Short arbitrary ISBN text is accepted.", use_case: BookMutations.CreateAsync, test: "tests/BookCatalog.Functions.Tests/BookMutationsTests.cs::CreateAndUpdateAsync_ValidBoundariesPersistUnchanged", enforced: true}
+  - {capability: book.update, ledger_rule: editable-fields, rule: "An update changes the editable fields.", use_case: BookMutations.UpdateAsync, test: "tests/BookCatalog.Functions.Tests/BookMutationsTests.cs::UpdateAsync_ChangesEditableFieldsButPreservesIdentityAndCreationDate", enforced: true}
+  - {capability: book.update, ledger_rule: preserve-server-fields, rule: "An update preserves identity and creation time.", use_case: BookMutations.UpdateAsync, test: "tests/BookCatalog.Functions.Tests/BookMutationsTests.cs::UpdateAsync_ChangesEditableFieldsButPreservesIdentityAndCreationDate", enforced: true}
+  - {capability: book.update, ledger_rule: title-required, rule: "A title is required.", use_case: BookMutations.UpdateAsync, test: "tests/BookCatalog.Functions.Tests/BookMutationsTests.cs::UpdateAsync_InvalidFieldsRefusedWithoutPersisting", enforced: true}
+  - {capability: book.update, ledger_rule: title-length, rule: "A title is at most 200 characters.", use_case: BookMutations.UpdateAsync, test: "tests/BookCatalog.Functions.Tests/BookMutationsTests.cs::UpdateAsync_InvalidFieldsRefusedWithoutPersisting", enforced: true}
+  - {capability: book.update, ledger_rule: author-required, rule: "An author is required.", use_case: BookMutations.UpdateAsync, test: "tests/BookCatalog.Functions.Tests/BookMutationsTests.cs::UpdateAsync_InvalidFieldsRefusedWithoutPersisting", enforced: true}
+  - {capability: book.update, ledger_rule: author-length, rule: "An author is at most 100 characters.", use_case: BookMutations.UpdateAsync, test: "tests/BookCatalog.Functions.Tests/BookMutationsTests.cs::UpdateAsync_InvalidFieldsRefusedWithoutPersisting", enforced: true}
+  - {capability: book.update, ledger_rule: isbn-length, rule: "ISBN is optional and at most 13 characters.", use_case: BookMutations.UpdateAsync, test: "tests/BookCatalog.Functions.Tests/BookMutationsTests.cs::UpdateAsync_InvalidFieldsRefusedWithoutPersisting", enforced: true}
+  - {capability: book.update, ledger_rule: published-year-range, rule: "Published year is optional and ranges from 1800 through 2100.", use_case: BookMutations.UpdateAsync, test: "tests/BookCatalog.Functions.Tests/BookMutationsTests.cs::UpdateAsync_InvalidFieldsRefusedWithoutPersisting", enforced: true}
+  - {capability: book.delete, ledger_rule: delete-existing, rule: "Deleting an existing book removes it.", use_case: BookMutations.DeleteAsync, test: "tests/BookCatalog.Functions.Tests/BookMutationsTests.cs::DeleteAsync_DeletesOnlyTheRequestedRowAndReturnsFalseWhenMissing", enforced: true}
+no_rules: {}

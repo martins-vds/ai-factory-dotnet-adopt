@@ -14,10 +14,12 @@ public sealed class BooksEditDeleteFunctions(BookMutations mutations)
         CancellationToken cancellationToken)
     {
         EditBookRequest? input;
+        Dictionary<string, string[]> bindingErrors;
         try
         {
-            input = await JsonSerializer.DeserializeAsync<EditBookRequest>(
-                request.Body, JsonSerializerOptions.Web, cancellationToken);
+            var parsed = await BookRequestJson.ReadAsync<EditBookRequest>(request.Body, cancellationToken);
+            input = parsed.Input;
+            bindingErrors = parsed.Errors;
         }
         catch (JsonException)
         {
@@ -31,14 +33,19 @@ public sealed class BooksEditDeleteFunctions(BookMutations mutations)
 
         try
         {
-            var book = await mutations.UpdateAsync(id, new Book
+            var changes = new Book
             {
                 Title = input.Title!,
                 Author = input.Author!,
                 ISBN = input.ISBN,
                 PublishedYear = input.PublishedYear,
                 IsActive = input.IsActive
-            }, cancellationToken);
+            };
+            if (bindingErrors.Count > 0)
+            {
+                BookMutations.Validate(changes, bindingErrors);
+            }
+            var book = await mutations.UpdateAsync(id, changes, cancellationToken);
             return book is null ? new NotFoundResult() : new OkObjectResult(book);
         }
         catch (BookValidationException exception)
