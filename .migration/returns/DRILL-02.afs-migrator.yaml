@@ -1,0 +1,18 @@
+role: afs-migrator
+ticket: DRILL-02
+issue: martins-vds/ai-factory-dotnet-adopt#63
+pr: martins-vds/ai-factory-dotnet-adopt#64
+specialty: ui
+specialty_evidence: []
+gates:
+  build: null
+  behavior: null
+  idiom: null
+  crap: null
+  mutation_changed: null
+  regression: null
+evidence_logs: [.migration/evidence/runs/DRILL-02.md]
+ledger_updated: []
+quirk_tickets: []
+new_tickets: []
+handoff: .migration/handoffs/DRILL-02.md
