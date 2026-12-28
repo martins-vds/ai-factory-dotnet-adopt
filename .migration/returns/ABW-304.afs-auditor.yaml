@@ -1,7 +1,7 @@
 role: afs-auditor
 ticket: ABW-304
 issue: martins-vds/ai-factory-dotnet-adopt#34
-pr: null
+pr: martins-vds/ai-factory-dotnet-adopt#59
 handoff: .migration/handoffs/ABW-304.md
 scope: adopt-book-writes
 report: .migration/evidence/adopt-book-writes/auditor-report-52238397917.md
