@@ -32,5 +32,45 @@
     "blocks_before": 0,
     "decision": "allow",
     "why": "self_heal.enabled is off; would have blocked"
+  },
+  {
+    "at": "2026-12-28T03:35:28Z",
+    "python": "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python3",
+    "payload_keys": [
+      "cwd",
+      "sessionId",
+      "stopReason",
+      "stop_hook_active",
+      "timestamp",
+      "transcriptPath"
+    ],
+    "prompt_chars": 16700,
+    "prompt_from": "transcript",
+    "scope_lines": [],
+    "enabled": false,
+    "ticket": "48",
+    "role": "afs-migrator",
+    "changed": [
+      ".migration/costs/c2844c43-381b-49df-89e4-9756e10a8f38.20261228T031508Z.json",
+      ".migration/costs/c2844c43-381b-49df-89e4-9756e10a8f38.json",
+      ".migration/evidence/mutants/48.md",
+      ".migration/evidence/runs/48.md",
+      ".migration/returns/48.afs-migrator.yaml",
+      "src/BookCatalog.Functions/BookMutations.cs",
+      "src/BookCatalog.Functions/BooksCreateFunctions.cs",
+      "src/BookCatalog.Functions/BooksEditDeleteFunctions.cs",
+      "tests/BookCatalog.Functions.Tests/BookMutationsTests.cs"
+    ],
+    "snapshot_tests": "ok",
+    "test_health": {
+      "block": false,
+      "findings": []
+    },
+    "findings": [
+      "[mechanical] You changed `src/BookCatalog.Functions/BookMutations.cs` after your last run of `build`, `idiom`, `crap`, `mutation_changed`, so those results don't describe the code CI will check. Re-run each through afs-run, with the gate's name as a word of the run's name (`--name build`, `--name final-build`), and copy the new results into your return."
+    ],
+    "blocks_before": 0,
+    "decision": "allow",
+    "why": "self_heal.enabled is off; would have blocked"
   }
 ]
