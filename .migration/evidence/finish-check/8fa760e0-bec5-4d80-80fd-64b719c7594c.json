@@ -1,0 +1,46 @@
+[
+  {
+    "at": "2026-12-28T02:23:26Z",
+    "python": "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python3",
+    "payload_keys": [
+      "cwd",
+      "sessionId",
+      "stopReason",
+      "stop_hook_active",
+      "timestamp",
+      "transcriptPath"
+    ],
+    "prompt_chars": 5143,
+    "prompt_from": "transcript",
+    "scope_lines": [
+      ".migration/ledger/book.create.yaml",
+      ".migration/ledger/book.update.yaml",
+      ".migration/spec/adopt-book-writes/"
+    ],
+    "enabled": false,
+    "ticket": "ABW-305",
+    "role": "afs-characterizer",
+    "changed": [
+      ".migration/evidence/runs/ABW-305.md",
+      ".migration/ledger/book.create.yaml",
+      ".migration/ledger/book.update.yaml",
+      ".migration/returns/ABW-305.afs-characterizer.yaml",
+      ".migration/spec/adopt-book-writes/book.create.yaml",
+      ".migration/spec/adopt-book-writes/book.update.yaml"
+    ],
+    "snapshot_tests": "ok",
+    "test_health": {
+      "block": false,
+      "findings": []
+    },
+    "findings": [],
+    "blocks_before": 0,
+    "decision": "allow",
+    "why": "clean",
+    "owned": {
+      ".migration/returns/ABW-305.afs-characterizer.yaml": "7c3fde9e7f896a0a7f88ffaffebaf16b433b5425",
+      ".migration/spec/adopt-book-writes/book.create.yaml": "15d2c34dd5e7b6a5f7fd292554e12d0f2d4f8172",
+      ".migration/spec/adopt-book-writes/book.update.yaml": "6829eebfbfc774030e10b74987cf426bbb6bb97c"
+    }
+  }
+]
