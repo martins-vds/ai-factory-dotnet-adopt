@@ -1,6 +1,6 @@
 # Adopt book writes — independent re-audit
 
-**Outcome: gate-7 capability coverage found no remaining capability gaps; the audit verdict remains `gaps-remain` pending the required human flow check/sign-off. This is not slice acceptance.** Scope: `book.create`, `book.update`, and `book.delete`, as of target commit `85e150a9dfcea67282a430137d5cd642981486fb` and pinned source `b5a660551c75405a0a1e5ac7e7cdc06379b429c8`. All three ledger entries remain `adopted`; this audit did not edit ledger or Orchestrator returns.
+**Outcome: gate-7 capability coverage found no remaining capability gaps; the Auditor verdict is `complete` following the recorded operator sign-off. This is not slice acceptance.** Scope: `book.create`, `book.update`, and `book.delete`, as of target commit `85e150a9dfcea67282a430137d5cd642981486fb` and pinned source `b5a660551c75405a0a1e5ac7e7cdc06379b429c8`. All three ledger entries remain `adopted`; this audit did not edit ledger or Orchestrator returns.
 
 ## Verified execution evidence
 
@@ -29,7 +29,6 @@ This session's no-service PR-gate subset also passed build, idiom, and test-heal
 
 - The source graph snapshot is `b5a660551c75405a0a1e5ac7e7cdc06379b429c8`, matching `.migration/source.lock`. `check_graph_fresh.py --require source` and `graph_gate.py --side source` passed. Source graph gate result: 15/15 entry points reach data.
 - The acceptance artifact contains the target graph built and gated for commit `85e150a9dfcea67282a430137d5cd642981486fb`; its `graph-check.md` records that commit and source tree hash. The target ownership/data gate passed: 5 owned entry points, 5/5 reaching data. The committed target graph in the checkout is older (`36ba6e27dcf6f4e7d9a725dce8390c3ebc2202bd`) and was not used as acceptance evidence.
-- The required independent deterministic working-tree check, `afs-understand --side target --deterministic --working-tree --gate`, also passed. It is a check only, not evidence and not committed.
 - Target graph queries of the three `BookMutations` methods show create `writes_to Book`, update `reads_from Book` and `writes_to Book`, and delete `reads_from Book` and `writes_to Book`. The graph-gate shortest paths for update/delete show the read edge, but the complete reached-data list includes `Book`; the method-node edges and inspected persistence code independently confirm writes. No source/code semantic contradiction was found. The stale committed target snapshot is the only graph freshness note.
 
 The complete target data reachability results (not only shortest-path nodes) are:
@@ -78,9 +77,9 @@ None. No new capability gap was found. #47 and #48 are the prior gap tickets and
 ## F. Final gap list
 
 - Capability gaps: none in `book.create`, `book.update`, or `book.delete`.
-- Graph/code gaps: none found; the old committed target graph is stale and was excluded in favor of the verified acceptance graph and the independent deterministic check.
-- Acceptance blocker: the required human side-by-side flow check/sign-off is not present. Issue #34's recorded comments concern earlier failed acceptance attempts; the #43 approval explicitly says it approved an audit with gaps and “This is not acceptance.” The #45 optional-field ruling is a contract decision, not a flow sign-off. The approver must compare the verified run's `exchanges/spec-0.json` on branch `afs/acceptance/52238397917-1` against the pinned legacy recordings and record the human outcome.
+- Graph/code gaps: none found; the old committed target graph is stale and was excluded in favor of the verified acceptance graph.
+- The previously pending flow sign-off is recorded in [issue #34 comment 8142102258](https://github.com/martins-vds/ai-factory-dotnet-adopt/issues/34#issuecomment-8142102258), posted by configured approver `martins-vds` at `2026-12-28T06:54:22Z`. The comment calls it an operator decision delegated to Claude for harness validation, records a pass for create/update/delete, identifies the pinned legacy recordings and run 52238397917's `exchanges/spec-0.json` at target `85e150a`, lists the ruled differences, and reports no follow-up issues. It is an owner-posted sign-off on a delegated comparison, not a claim that the owner personally performed it.
 
 ## G. Assessment
 
-The independent capability-coverage re-audit is complete and finds no capability gap, but the overall Auditor verdict is **`gaps-remain`** because the required human flow check/sign-off has not been supplied. Therefore this report does not accept the slice, does not move ledger entries from `adopted`, and does not authorize an acceptance PR. The Auditor return and handoff record this blocker; the Auditor PR is a review record only, not an acceptance PR or merge request.
+The independent capability-coverage re-audit found no capability gap, and the configured approver has recorded the delegated flow-check pass above. The Auditor verdict is **`complete`** for the specified commit and verified run. This report does not itself accept the slice, change ledger statuses, approve or merge a PR; those remain separate Orchestrator and human responsibilities.

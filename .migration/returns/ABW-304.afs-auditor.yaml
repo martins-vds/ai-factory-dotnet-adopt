@@ -8,6 +8,6 @@ report: .migration/evidence/adopt-book-writes/auditor-report-52238397917.md
 capabilities_checked: 3
 gaps: []
 graph_inconsistencies:
-  - "The committed target graph snapshot is stale at 36ba6e27dcf6f4e7d9a725dce8390c3ebc2202bd; the verified acceptance graph at 85e150a9dfcea67282a430137d5cd642981486fb and the independent deterministic target graph both passed. No semantic graph/code inconsistency was found."
-verdict: gaps-remain
+  - "The committed target graph snapshot is stale at 36ba6e27dcf6f4e7d9a725dce8390c3ebc2202bd; the verified acceptance graph at 85e150a9dfcea67282a430137d5cd642981486fb passed. No semantic graph/code inconsistency was found."
+verdict: complete
 acceptance_run: .migration/evidence/acceptance-runs/52238397917-1.json
