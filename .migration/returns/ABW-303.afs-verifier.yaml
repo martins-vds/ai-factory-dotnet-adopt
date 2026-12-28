@@ -1,0 +1,92 @@
+role: afs-verifier
+ticket: ABW-303
+issue: martins-vds/ai-factory-dotnet-adopt#33
+pr: martins-vds/ai-factory-dotnet-adopt#42
+verdict: pass
+gates:
+  build: 0
+  behavior: 0
+  idiom: 0
+  spec: 0
+  crap: "n/a: no C# files to analyze"
+  mutation_changed: 0.964
+  regression: 0
+evidence_logs: [.migration/evidence/runs/ABW-303.md]
+findings:
+  - severity: minor
+    where: src/BookCatalog.Functions/BookMutations.cs:117
+    what: "The changed use-case validator now merges HTTP binding errors with domain validation, coupling request translation to the write service; JSON field-name formatting was already present."
+tests_added: []
+ledger_issues:
+  - "The pre-existing book.create optional-fields interface rule says empty JSON ISBN and published year become null, but ruling #21 specifies web serializer defaults and does not decide that conversion. The spec case sends null rather than empty strings; clarify the intended JSON contract."
+quirk_tickets: []
+rules:
+  - {capability: book.create, ledger_rule: title-required, rule: "A title is required.", use_case: BookMutations.CreateAsync, test: "tests/BookCatalog.Functions.Tests/BookMutationsTests.cs::CreateAsync_InvalidFieldsRefusedWithoutPersisting", enforced: true}
+  - {capability: book.create, ledger_rule: title-length, rule: "A title is at most 200 characters.", use_case: BookMutations.CreateAsync, test: "tests/BookCatalog.Functions.Tests/BookMutationsTests.cs::CreateAsync_InvalidFieldsRefusedWithoutPersisting", enforced: true}
+  - {capability: book.create, ledger_rule: author-required, rule: "An author is required.", use_case: BookMutations.CreateAsync, test: "tests/BookCatalog.Functions.Tests/BookMutationsTests.cs::CreateAsync_InvalidFieldsRefusedWithoutPersisting", enforced: true}
+  - {capability: book.create, ledger_rule: author-length, rule: "An author is at most 100 characters.", use_case: BookMutations.CreateAsync, test: "tests/BookCatalog.Functions.Tests/BookMutationsTests.cs::CreateAsync_InvalidFieldsRefusedWithoutPersisting", enforced: true}
+  - {capability: book.create, ledger_rule: isbn-length, rule: "ISBN is optional and at most 13 characters.", use_case: BookMutations.CreateAsync, test: "tests/BookCatalog.Functions.Tests/BookMutationsTests.cs::CreateAsync_InvalidFieldsRefusedWithoutPersisting", enforced: true}
+  - {capability: book.create, ledger_rule: published-year-range, rule: "Published year is optional and ranges from 1800 through 2100.", use_case: BookMutations.CreateAsync, test: "tests/BookCatalog.Functions.Tests/BookMutationsTests.cs::CreateAsync_InvalidFieldsRefusedWithoutPersisting", enforced: true}
+  - {capability: book.create, ledger_rule: freeform-isbn, rule: "Short arbitrary ISBN text is accepted.", use_case: BookMutations.CreateAsync, test: "tests/BookCatalog.Functions.Tests/BookMutationsTests.cs::CreateAndUpdateAsync_ValidBoundariesPersistUnchanged", enforced: true}
+  - {capability: book.update, ledger_rule: editable-fields, rule: "An update changes the editable fields.", use_case: BookMutations.UpdateAsync, test: "tests/BookCatalog.Functions.Tests/BookMutationsTests.cs::UpdateAsync_ChangesEditableFieldsButPreservesIdentityAndCreationDate", enforced: true}
+  - {capability: book.update, ledger_rule: preserve-server-fields, rule: "An update preserves identity and creation time.", use_case: BookMutations.UpdateAsync, test: "tests/BookCatalog.Functions.Tests/BookMutationsTests.cs::UpdateAsync_ChangesEditableFieldsButPreservesIdentityAndCreationDate", enforced: true}
+  - {capability: book.update, ledger_rule: title-required, rule: "A title is required.", use_case: BookMutations.UpdateAsync, test: "tests/BookCatalog.Functions.Tests/BookMutationsTests.cs::UpdateAsync_InvalidFieldsRefusedWithoutPersisting", enforced: true}
+  - {capability: book.update, ledger_rule: title-length, rule: "A title is at most 200 characters.", use_case: BookMutations.UpdateAsync, test: "tests/BookCatalog.Functions.Tests/BookMutationsTests.cs::UpdateAsync_InvalidFieldsRefusedWithoutPersisting", enforced: true}
+  - {capability: book.update, ledger_rule: author-required, rule: "An author is required.", use_case: BookMutations.UpdateAsync, test: "tests/BookCatalog.Functions.Tests/BookMutationsTests.cs::UpdateAsync_InvalidFieldsRefusedWithoutPersisting", enforced: true}
+  - {capability: book.update, ledger_rule: author-length, rule: "An author is at most 100 characters.", use_case: BookMutations.UpdateAsync, test: "tests/BookCatalog.Functions.Tests/BookMutationsTests.cs::UpdateAsync_InvalidFieldsRefusedWithoutPersisting", enforced: true}
+  - {capability: book.update, ledger_rule: isbn-length, rule: "ISBN is optional and at most 13 characters.", use_case: BookMutations.UpdateAsync, test: "tests/BookCatalog.Functions.Tests/BookMutationsTests.cs::UpdateAsync_InvalidFieldsRefusedWithoutPersisting", enforced: true}
+  - {capability: book.update, ledger_rule: published-year-range, rule: "Published year is optional and ranges from 1800 through 2100.", use_case: BookMutations.UpdateAsync, test: "tests/BookCatalog.Functions.Tests/BookMutationsTests.cs::UpdateAsync_InvalidFieldsRefusedWithoutPersisting", enforced: true}
+  - {capability: book.delete, ledger_rule: delete-existing, rule: "Deleting an existing book removes it.", use_case: BookMutations.DeleteAsync, test: "tests/BookCatalog.Functions.Tests/BookMutationsTests.cs::DeleteAsync_DeletesOnlyTheRequestedRowAndReturnsFalseWhenMissing", enforced: true}
+no_rules: {}
+differential_review:
+  source_revision: b5a660551c75405a0a1e5ac7e7cdc06379b429c8
+  target_revision: 14473373636f94ec949fd8a98a8e6bd51f828a90
+  evidence: .migration/evidence/runs/ABW-303.md
+  cases:
+    - input: "Create a book with ISBN X, then read the result."
+      source: "302 redirect, followed by a persisted book with ISBN X."
+      target: "201, Location and JSON; the created fields persist."
+      expected: "Accept arbitrary short ISBN and return the created JSON record."
+      classification: approved divergence
+      decision: "martins-vds/ai-factory-dotnet-adopt#20, #21 and #17; spec-0 and tests-0."
+    - input: "Create with missing required fields, an out-of-range year, or a nonnumeric year."
+      source: "200 form with the corresponding field validation messages; nothing saved."
+      target: "400 validation problem with camelCase field errors; nothing saved."
+      expected: "Retain the legacy messages in the ruled JSON response."
+      classification: approved divergence
+      decision: "martins-vds/ai-factory-dotnet-adopt#21 and #39; spec-0 and tests-0."
+    - input: "Update editable fields and supply a different id and creation date."
+      source: "302 redirect; subsequent details show edited fields and original creation date."
+      target: "200 JSON; subsequent details show edited fields and preserve generated identity and creation date."
+      expected: "Update only the five editable fields and preserve server fields."
+      classification: approved divergence
+      decision: "martins-vds/ai-factory-dotnet-adopt#21 and #17; spec-0 and tests-0."
+    - input: "Update a missing id with valid and invalid input."
+      source: "Valid input returns 404; invalid input re-renders the form before lookup."
+      target: "Valid input returns empty 404; invalid input returns 400 validation errors before lookup."
+      expected: "Validate first, then return the ruled JSON or empty 404."
+      classification: approved divergence
+      decision: "martins-vds/ai-factory-dotnet-adopt#21; spec-0 and tests-0."
+    - input: "Delete an existing or missing book, then read the deleted id."
+      source: "Both deletes redirect; the existing book is no longer readable."
+      target: "Existing delete returns empty 204, missing delete returns empty 404, and a subsequent read returns empty 404."
+      expected: "Delete the existing book and distinguish a missing id."
+      classification: approved divergence
+      decision: "martins-vds/ai-factory-dotnet-adopt#6, #21 and #17; spec-0 and tests-0."
+    - input: "Tokenless legacy form submission."
+      source: "500 anti-forgery error."
+      target: "No equivalent form-token request is asserted."
+      expected: "Do not replay the legacy tokenless form status; function-key deployment enforcement is separately deferred."
+      classification: approved divergence
+      decision: "martins-vds/ai-factory-dotnet-adopt#38 and #19."
+notes:
+  - "The three capabilities remain adopted; slice acceptance owns any transition to migrated. The reviewed production files are within ABW-302's approved scope."
+  - "The two Count >= 0 survivors validate early when binding errors are empty. On valid input the same validation runs again in CreateAsync or UpdateAsync; on invalid input it throws the same field errors before persistence or lookup. With nonempty binding errors both guards already execute. No externally meaningful distinction warrants a call-count test."
+  - "The BookValidationException string survivor changes the public exception's diagnostic Message, so it is not identical for all possible callers. The approved HTTP boundary returns exception.Errors rather than Message; no ruled response depends on that diagnostic."
+  - "The normal verifier changed-code mutation gate found no changed production code against origin/main. The separate mutation-reviewed-pr run used the same profile command with AFS_BASE set to PR #41's pre-change base and independently reproduced score 0.964 and all three survivors."
+  - "The source graph matches the source pin; the target graph has no recorded snapshot commit, so the reviewed target code was checked directly."
+  - "PR #41's independent Actions gate job 161396600008 reported 103 passing tests, 24 passing spec cases and mutation score 0.964 with the same three survivors. Its CRAP command reported no C# files to analyze; that success does not establish a maximum for the reviewed files."
+  - "The separate crap-reviewed-pr run measured the listed non-generic methods at CRAP 6.0 or less, but reported N/A coverage and CRAP for BookRequestJson.ReadAsync. Its CRAP score is therefore not established; the verifier's normal changed-file gate likewise had no C# files to analyze."
+  - "The deployed Book table DDL and provider-specific schema compatibility remain unverified: the adoption inventory contains no deployed columns, indexes or constraints. A data snapshot and reconciliation are outside this ticket."
+  - "The customer spec's nonnumeric-year case cites #21 rather than the more specific #39, and update length and wrong-type cases rely on direct handler and use-case tests. The write and earlier read rulings #6, #17, #18, #19, #20, #21, #38 and #39 were reviewed."
+  - "No tests were added: existing SQL-backed use-case tests, handler tests and HTTP/spec cases exercise the reviewed behavior. Interface-only ledger rules are covered at the HTTP boundary rather than listed as use-case rules."
