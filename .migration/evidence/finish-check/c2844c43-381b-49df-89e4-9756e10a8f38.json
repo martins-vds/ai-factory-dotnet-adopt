@@ -72,5 +72,47 @@
     "blocks_before": 0,
     "decision": "allow",
     "why": "self_heal.enabled is off; would have blocked"
+  },
+  {
+    "at": "2026-12-28T04:08:51Z",
+    "python": "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python3",
+    "payload_keys": [
+      "cwd",
+      "sessionId",
+      "stopReason",
+      "stop_hook_active",
+      "timestamp",
+      "transcriptPath"
+    ],
+    "prompt_chars": 25613,
+    "prompt_from": "transcript",
+    "scope_lines": [],
+    "enabled": false,
+    "ticket": "48",
+    "role": "afs-migrator",
+    "changed": [
+      ".migration/costs/c2844c43-381b-49df-89e4-9756e10a8f38.20261228T031508Z.json",
+      ".migration/costs/c2844c43-381b-49df-89e4-9756e10a8f38.20261228T033533Z.json",
+      ".migration/costs/c2844c43-381b-49df-89e4-9756e10a8f38.json",
+      ".migration/evidence/mutants/48.md",
+      ".migration/evidence/runs/48.md",
+      ".migration/returns/48.afs-migrator.yaml",
+      "src/BookCatalog.Functions/BookMutations.cs",
+      "src/BookCatalog.Functions/BooksCreateFunctions.cs",
+      "src/BookCatalog.Functions/BooksEditDeleteFunctions.cs",
+      "tests/BookCatalog.Functions.Tests/BookMutationsTests.cs"
+    ],
+    "snapshot_tests": "ok",
+    "test_health": {
+      "block": false,
+      "findings": []
+    },
+    "findings": [],
+    "blocks_before": 0,
+    "decision": "allow",
+    "why": "clean",
+    "owned": {
+      ".migration/returns/48.afs-migrator.yaml": "8b6f9df24ac0a2dd47af067a00054138358b9ee0"
+    }
   }
 ]
