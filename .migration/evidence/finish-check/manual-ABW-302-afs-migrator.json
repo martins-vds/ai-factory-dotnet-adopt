@@ -1,0 +1,12 @@
+[
+  {
+    "at": "2026-12-28T00:07:39Z",
+    "ticket": "ABW-302",
+    "role": "afs-migrator",
+    "decision": "pass",
+    "why": "clean (by hand)",
+    "owned": {
+      ".migration/returns/ABW-302.afs-migrator.yaml": "3a0fcc7d2afae229f1c33fff1cbb373ab15bf17e"
+    }
+  }
+]
