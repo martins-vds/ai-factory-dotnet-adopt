@@ -1,0 +1,14 @@
+role: afs-program-orchestrator
+ticket: ABW-304
+issue: martins-vds/ai-factory-dotnet-adopt#34
+pr: null
+phase: 6
+decisions: []
+dispatched:
+  - agent: afs-auditor
+    ticket: ABW-304
+    status: returned
+awaiting_human:
+  - "Run the required spec-mutation report on a worker with the configured SQL Server service."
+next_step: "Resume acceptance after the spec-mutation report is available."
+handoff: .migration/handoffs/34.md
