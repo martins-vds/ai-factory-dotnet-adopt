@@ -1,0 +1,53 @@
+::error::graph gate (target): endpoint=CreateBook (POST /books) (src/BookCatalog.Functions/BooksCreateFunctions.cs) is owned by no slice: reach it from a slice's data_paths.target or list it in its entry_points.target, or remove it
+::error::graph gate (target): endpoint=DeleteBook (DELETE /books/{id}) (src/BookCatalog.Functions/BooksEditDeleteFunctions.cs) is owned by no slice: reach it from a slice's data_paths.target or list it in its entry_points.target, or remove it
+::error::graph gate (target): endpoint=EditBook (PUT /books/{id}) (src/BookCatalog.Functions/BooksEditDeleteFunctions.cs) is owned by no slice: reach it from a slice's data_paths.target or list it in its entry_points.target, or remove it
+::error::graph gate (target): endpoint=GetBook (GET /books/{id}) (src/BookCatalog.Functions/BooksFunctions.cs) is owned by no slice: reach it from a slice's data_paths.target or list it in its entry_points.target, or remove it
+::error::graph gate (target): endpoint=ListBooks (GET /books) (src/BookCatalog.Functions/BooksFunctions.cs) is owned by no slice: reach it from a slice's data_paths.target or list it in its entry_points.target, or remove it
+AFS-TOOL graph_gate.py exit=1
+# Graph gate: target
+
+- 87 nodes, 123 edges
+- Edges added by harness enrichers: 59
+
+## Required types (profile graph.require)
+
+- node `endpoint`: 10
+- node `table`: 1
+- edge `routes`: 5
+- edge `reads_from`: 5
+
+## Data paths (slice specs data_paths)
+
+- `adopt-book-reads` **endpoint=GET /api/books**: `GET /api/books` →routes `BooksFunctions.ListBooks` →calls `BookQueries.ListAsync` →reads_from `Book` — reaches 1 data node(s): Book
+- `adopt-book-reads` **endpoint=GET /api/books/{id}**: `GET /api/books/{id}` →routes `BooksFunctions.GetBook` →calls `BookQueries.FindAsync` →reads_from `Book` — reaches 1 data node(s): Book
+- `adopt-book-writes` **endpoint=POST /api/books**: `POST /api/books` →routes `BooksCreateFunctions.CreateBook` →calls `BookMutations.CreateAsync` →writes_to `Book` — reaches 1 data node(s): Book
+- `adopt-book-writes` **endpoint=PUT /api/books/{id}**: `PUT /api/books/{id}` →routes `BooksEditDeleteFunctions.EditBook` →calls `BookMutations.UpdateAsync` →reads_from `Book` — reaches 1 data node(s): Book
+- `adopt-book-writes` **endpoint=DELETE /api/books/{id}**: `DELETE /api/books/{id}` →routes `BooksEditDeleteFunctions.DeleteBook` →calls `BookMutations.DeleteAsync` →reads_from `Book` — reaches 1 data node(s): Book
+
+## Entry points owned by a slice (ADR-0026)
+
+- 5 owned, 5 not owned
+  - endpoint=CreateBook (POST /books) (src/BookCatalog.Functions/BooksCreateFunctions.cs) is owned by no slice: reach it from a slice's data_paths.target or list it in its entry_points.target, or remove it
+  - endpoint=DeleteBook (DELETE /books/{id}) (src/BookCatalog.Functions/BooksEditDeleteFunctions.cs) is owned by no slice: reach it from a slice's data_paths.target or list it in its entry_points.target, or remove it
+  - endpoint=EditBook (PUT /books/{id}) (src/BookCatalog.Functions/BooksEditDeleteFunctions.cs) is owned by no slice: reach it from a slice's data_paths.target or list it in its entry_points.target, or remove it
+  - endpoint=GetBook (GET /books/{id}) (src/BookCatalog.Functions/BooksFunctions.cs) is owned by no slice: reach it from a slice's data_paths.target or list it in its entry_points.target, or remove it
+  - endpoint=ListBooks (GET /books) (src/BookCatalog.Functions/BooksFunctions.cs) is owned by no slice: reach it from a slice's data_paths.target or list it in its entry_points.target, or remove it
+
+## Entry points reaching data (for review)
+
+- 5 of 10 pages/endpoints
+  - no path: endpoint `ListBooks (GET /books)`
+  - no path: endpoint `GetBook (GET /books/{id})`
+  - no path: endpoint `CreateBook (POST /books)`
+  - no path: endpoint `EditBook (PUT /books/{id})`
+  - no path: endpoint `DeleteBook (DELETE /books/{id})`
+
+## Gate
+
+- FAIL: endpoint=CreateBook (POST /books) (src/BookCatalog.Functions/BooksCreateFunctions.cs) is owned by no slice: reach it from a slice's data_paths.target or list it in its entry_points.target, or remove it
+- FAIL: endpoint=DeleteBook (DELETE /books/{id}) (src/BookCatalog.Functions/BooksEditDeleteFunctions.cs) is owned by no slice: reach it from a slice's data_paths.target or list it in its entry_points.target, or remove it
+- FAIL: endpoint=EditBook (PUT /books/{id}) (src/BookCatalog.Functions/BooksEditDeleteFunctions.cs) is owned by no slice: reach it from a slice's data_paths.target or list it in its entry_points.target, or remove it
+- FAIL: endpoint=GetBook (GET /books/{id}) (src/BookCatalog.Functions/BooksFunctions.cs) is owned by no slice: reach it from a slice's data_paths.target or list it in its entry_points.target, or remove it
+- FAIL: endpoint=ListBooks (GET /books) (src/BookCatalog.Functions/BooksFunctions.cs) is owned by no slice: reach it from a slice's data_paths.target or list it in its entry_points.target, or remove it
+
+AFS-RESULT gate=graph side=target verdict=fail failures=5 entry_points=10 reaching_data=5 enriched_edges=59
