@@ -1,7 +1,7 @@
 {
   "harness_version": "0.2.0",
-  "harness_commit": "dca027390bf214258e234783d473533f95b58170",
-  "installed_at": "2026-12-28T01:32:11Z",
+  "harness_commit": "b836ecb5be64597d42448466933f9644c11610a0",
+  "installed_at": "2026-12-28T01:54:07Z",
   "entries": [
     {
       "path": ".github/agents/afs-analyst.agent.md",
@@ -990,7 +990,7 @@
         ".migration/harness/tools/afs-flaky": "0f5a1956a927c4c92539c8e344c305253e21c2d600fda1da9a8b88124c846251",
         ".migration/harness/tools/afs-gates": "9cbbe985ea4dfaeeeabea6c261f58cc2c178d5dc9daa763ae337d5f94cbfc9fb",
         ".migration/harness/tools/afs-gh": "9a97f9e1bf99de8160cab2a63503a676e4b564c5a14c1c0a9609c65e26c8ce62",
-        ".migration/harness/tools/afs-graph-query": "a736754967062081c3878f54e72cc4dd43e9a9d0d931bfe1570d63240db56305",
+        ".migration/harness/tools/afs-graph-query": "87b3a75bd5954711eb023c1fa16ce210187ba2eb9817a282bd3471d516cc9c88",
         ".migration/harness/tools/afs-merge": "a6c35087ad00faac073e5f66e604609f0d6c8ae14b010239a66c2a831104fd06",
         ".migration/harness/tools/afs-mutation": "b6bc6189846972514b74c38656ef2d491b44574e48a25078255d54e55bd89f2a",
         ".migration/harness/tools/afs-orchestrate": "a015e6327ebcf3791d6a5403d5b18d14ec9ea0c79f5db6a0434eec0d00697aaf",
