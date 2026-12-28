@@ -15,7 +15,7 @@ target:
     - src/BookCatalog.Functions/BooksCreateFunctions.cs:CreateBook
     - src/BookCatalog.Functions/BookMutations.cs:CreateAsync
     - src/BookCatalog.Functions/Book.cs:Book
-status: adopted
+status: migrated
 verification: characterized
 characterization_tier: A
 evidence:
@@ -25,8 +25,9 @@ evidence:
   - .migration/evidence/runs/ABW-301.md
   - .migration/evidence/runs/ABW-302.md
   - .migration/evidence/runs/ABW-305.md
+  - .migration/evidence/adopt-book-writes/report.md
   - tests/BookCatalog.Functions.Tests/BooksCreateFunctionsTests.cs::CreateBook_NonnumericYear_ReturnsFieldErrorWithoutPersisting
-notes: "Tier-A recording confirms valid POSTs redirect to /, invalid form input re-renders with field messages, and a tokenless POST returns the ASP.NET anti-forgery 500. The empty-form exchange is evidence of the HTML form convention, not a JSON replay oracle (#45). Ruling #38 says the 500 is not carried into the JSON API and the target asserts no status for the tokenless-form scenario. Target JSON responses and validation use #20/#21; live function-key enforcement is deferred by #19. Capability remains adopted pending slice acceptance."
+notes: "Tier-A recording confirms valid POSTs redirect to /, invalid form input re-renders with field messages, and a tokenless POST returns the ASP.NET anti-forgery 500. The empty-form exchange is evidence of the HTML form convention, not a JSON replay oracle (#45). Ruling #38 says the 500 is not carried into the JSON API and the target asserts no status for the tokenless-form scenario. Target JSON responses and validation use #20/#21; live function-key enforcement is deferred by #19."
 quirks:
   - martins-vds/ai-factory-dotnet-adopt#20
   - martins-vds/ai-factory-dotnet-adopt#21

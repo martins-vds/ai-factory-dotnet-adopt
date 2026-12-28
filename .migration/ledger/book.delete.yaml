@@ -15,7 +15,7 @@ target:
     - src/BookCatalog.Functions/BooksEditDeleteFunctions.cs:DeleteBook
     - src/BookCatalog.Functions/BookMutations.cs:DeleteAsync
     - src/BookCatalog.Functions/Book.cs:Book
-status: adopted
+status: migrated
 verification: characterized
 characterization_tier: A
 evidence:
@@ -24,8 +24,9 @@ evidence:
   - .migration/characterization/adopt-book-writes.json
   - .migration/evidence/runs/ABW-301.md
   - .migration/evidence/runs/ABW-302.md
+  - .migration/evidence/adopt-book-writes/report.md
   - tests/BookCatalog.Functions.Tests/BooksEditDeleteFunctionsTests.cs::DeleteBook_MissingBook_ReturnsNotFound
-notes: "Tier-A recording confirms deletion of an existing id redirects and removes it; a missing id is a no-op followed by a redirect. Target deletes return 204 for existing books and #6 rules a missing delete as an empty-body 404. Ruling #38 says the legacy tokenless-write 500 is not carried into the JSON API and the target asserts no status for that scenario. Live function-key enforcement is deferred by #19. Capability remains adopted pending slice acceptance."
+notes: "Tier-A recording confirms deletion of an existing id redirects and removes it; a missing id is a no-op followed by a redirect. Target deletes return 204 for existing books and #6 rules a missing delete as an empty-body 404. Ruling #38 says the legacy tokenless-write 500 is not carried into the JSON API and the target asserts no status for that scenario. Live function-key enforcement is deferred by #19."
 quirks:
   - martins-vds/ai-factory-dotnet-adopt#6
   - martins-vds/ai-factory-dotnet-adopt#21
