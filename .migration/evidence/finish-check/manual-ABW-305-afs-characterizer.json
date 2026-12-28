@@ -1,0 +1,14 @@
+[
+  {
+    "at": "2026-12-28T02:23:05Z",
+    "ticket": "ABW-305",
+    "role": "afs-characterizer",
+    "decision": "pass",
+    "why": "clean (by hand)",
+    "owned": {
+      ".migration/returns/ABW-305.afs-characterizer.yaml": "7c3fde9e7f896a0a7f88ffaffebaf16b433b5425",
+      ".migration/spec/adopt-book-writes/book.create.yaml": "15d2c34dd5e7b6a5f7fd292554e12d0f2d4f8172",
+      ".migration/spec/adopt-book-writes/book.update.yaml": "6829eebfbfc774030e10b74987cf426bbb6bb97c"
+    }
+  }
+]
