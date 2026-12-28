@@ -1,0 +1,12 @@
+[
+  {
+    "at": "2026-12-28T07:17:20Z",
+    "ticket": "ABW-304",
+    "role": "afs-program-orchestrator",
+    "decision": "pass",
+    "why": "clean (by hand)",
+    "owned": {
+      ".migration/returns/ABW-304.afs-program-orchestrator.yaml": "a46bf6a1bae89a6c2a91a36c2118d0a8b57d7b48"
+    }
+  }
+]
