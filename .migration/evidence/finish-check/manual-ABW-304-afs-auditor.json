@@ -53,5 +53,16 @@
       ".migration/handoffs/ABW-304.md": "8ae3619e7c475737ba2d654443689646f883b121",
       ".migration/returns/ABW-304.afs-auditor.yaml": "2d2445e902e1142d28cda6fcd81c43974ca6fe37"
     }
+  },
+  {
+    "at": "2026-12-28T06:58:40Z",
+    "ticket": "ABW-304",
+    "role": "afs-auditor",
+    "decision": "pass",
+    "why": "clean (by hand)",
+    "owned": {
+      ".migration/handoffs/ABW-304.md": "4c23480fb5c0105cb93431190ce79947dedc4a72",
+      ".migration/returns/ABW-304.afs-auditor.yaml": "38b3aa3c4f346339e08937f4059f247e35bcfe26"
+    }
   }
 ]
