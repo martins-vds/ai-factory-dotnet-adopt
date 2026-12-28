@@ -1,0 +1,5 @@
+AFS-RESULT gate=spec-mutation score=0.500 killed=10 survived=10 files=7 base=all
+ticket: ABW-304
+commit: 6ae126cc09d643e2c3a0b4af3c57a4fc43821978
+run: 52301409458-1
+exit: 0
