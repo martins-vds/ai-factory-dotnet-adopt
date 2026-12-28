@@ -451,5 +451,121 @@
     "blocks_before": 0,
     "decision": "allow",
     "why": "self_heal.enabled is off; would have blocked"
+  },
+  {
+    "at": "2026-12-28T05:26:41Z",
+    "python": "/home/vinima/repos/ai-factory-dotnet-adopt/.afs-local/venv/bin/python3",
+    "payload_keys": [
+      "cwd",
+      "sessionId",
+      "stopReason",
+      "stop_hook_active",
+      "timestamp",
+      "transcriptPath"
+    ],
+    "prompt_chars": 23617,
+    "prompt_from": "transcript",
+    "scope_lines": [],
+    "enabled": true,
+    "ticket": "ABR-302",
+    "role": "afs-planner",
+    "changed": [
+      ".migration/profile.yaml"
+    ],
+    "snapshot_tests": "ok",
+    "test_health": {
+      "block": false,
+      "findings": []
+    },
+    "findings": [
+      "[mechanical] No return file. Write and commit `.migration/returns/ABR-302.afs-planner.yaml` with `role: afs-planner`, `ticket: ABR-302`, `issue:` this ticket's issue, `pr:` this PR, and every gate copied from your `afs-run` journal (`.migration/evidence/runs/ABR-302.md`). See afs-migration-contract \u2192 Return files."
+    ],
+    "blocks_before": 0,
+    "decision": "block",
+    "why": "block 1 of 2"
+  },
+  {
+    "at": "2026-12-28T05:26:57Z",
+    "python": "/home/vinima/repos/ai-factory-dotnet-adopt/.afs-local/venv/bin/python3",
+    "payload_keys": [
+      "cwd",
+      "sessionId",
+      "stopReason",
+      "stop_hook_active",
+      "timestamp",
+      "transcriptPath"
+    ],
+    "prompt_chars": 24082,
+    "prompt_from": "transcript",
+    "scope_lines": [],
+    "enabled": true,
+    "ticket": "ABR-304",
+    "role": "afs-planner",
+    "changed": [
+      ".migration/costs/a18773ea-d032-402f-8322-32ce9261b4e6.20261228T052644Z.json",
+      ".migration/profile.yaml"
+    ],
+    "snapshot_tests": "ok",
+    "test_health": {
+      "block": false,
+      "findings": []
+    },
+    "findings": [
+      "[mechanical] No return file. Write and commit `.migration/returns/ABR-304.afs-planner.yaml` with `role: afs-planner`, `ticket: ABR-304`, `issue:` this ticket's issue, `pr:` this PR, and every gate copied from your `afs-run` journal (`.migration/evidence/runs/ABR-304.md`). See afs-migration-contract \u2192 Return files."
+    ],
+    "blocks_before": 1,
+    "decision": "allow",
+    "why": "same failure twice; wrote .migration/handoffs/ABR-304.md"
+  },
+  {
+    "at": "2026-12-28T05:58:16Z",
+    "python": "/home/vinima/repos/ai-factory-dotnet-adopt/.afs-local/venv/bin/python3",
+    "payload_keys": [
+      "cwd",
+      "sessionId",
+      "stopReason",
+      "stop_hook_active",
+      "timestamp",
+      "transcriptPath"
+    ],
+    "prompt_chars": 24818,
+    "prompt_from": "transcript",
+    "scope_lines": [],
+    "decision": "allow",
+    "why": "the local orchestrator session: no ticket of its own to check"
+  },
+  {
+    "at": "2026-12-28T06:51:45Z",
+    "python": "/home/vinima/repos/ai-factory-dotnet-adopt/.afs-local/venv/bin/python3",
+    "payload_keys": [
+      "cwd",
+      "sessionId",
+      "stopReason",
+      "stop_hook_active",
+      "timestamp",
+      "transcriptPath"
+    ],
+    "prompt_chars": 27185,
+    "prompt_from": "transcript",
+    "scope_lines": [],
+    "decision": "allow",
+    "why": "the local orchestrator session: no ticket of its own to check"
+  },
+  {
+    "at": "2026-12-28T06:59:18Z",
+    "python": "/home/vinima/repos/ai-factory-dotnet-adopt/.afs-local/venv/bin/python3",
+    "payload_keys": [
+      "cwd",
+      "sessionId",
+      "stopReason",
+      "stop_hook_active",
+      "timestamp",
+      "transcriptPath"
+    ],
+    "prompt_chars": 29251,
+    "prompt_from": "transcript",
+    "scope_lines": [],
+    "decision": "allow",
+    "why": "the local orchestrator session: no ticket of its own to check"
   }
 ]

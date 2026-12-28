@@ -1,24 +1,13 @@
 role: afs-auditor
 ticket: ABW-304
 issue: martins-vds/ai-factory-dotnet-adopt#34
-pr: martins-vds/ai-factory-dotnet-adopt#43
+pr: martins-vds/ai-factory-dotnet-adopt#59
+handoff: .migration/handoffs/ABW-304.md
 scope: adopt-book-writes
-report: .migration/evidence/adopt-book-writes/auditor-report.md
+report: .migration/evidence/adopt-book-writes/auditor-report-52238397917.md
 capabilities_checked: 3
-gaps:
-  - class: untested
-    ledger_id: book.create
-    ticket: martins-vds/ai-factory-dotnet-adopt#47
-  - class: untested
-    ledger_id: book.update
-    ticket: martins-vds/ai-factory-dotnet-adopt#47
-  - class: misplaced
-    ledger_id: book.create
-    ticket: martins-vds/ai-factory-dotnet-adopt#48
-  - class: misplaced
-    ledger_id: book.update
-    ticket: martins-vds/ai-factory-dotnet-adopt#48
+gaps: []
 graph_inconsistencies:
-  - "Committed target graph is stale; verified acceptance graph at 1bbaf19949125f62333727de7f2669d49862e1a1 was queried instead."
-verdict: gaps-remain
-acceptance_run: .migration/evidence/acceptance-runs/52198479735-1.json
+  - "The committed target graph snapshot is stale at 36ba6e27dcf6f4e7d9a725dce8390c3ebc2202bd; the verified acceptance graph at 85e150a9dfcea67282a430137d5cd642981486fb passed. No semantic graph/code inconsistency was found."
+verdict: complete
+acceptance_run: .migration/evidence/acceptance-runs/52238397917-1.json
