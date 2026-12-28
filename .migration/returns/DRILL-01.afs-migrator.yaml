@@ -1,0 +1,21 @@
+role: afs-migrator
+ticket: DRILL-01
+issue: martins-vds/ai-factory-dotnet-adopt#54
+pr: martins-vds/ai-factory-dotnet-adopt#55
+gates:
+  setup-probe: 0
+  build: "n/a: no implementation changes"
+  behavior: "n/a: no implementation changes"
+  idiom: "n/a: no implementation changes"
+  crap: "n/a: no implementation changes"
+  mutation_changed: "n/a: no mutable code changed"
+  regression: "n/a: no implementation changes"
+evidence_logs: [.migration/evidence/runs/DRILL-01.md]
+ledger_updated: []
+quirk_tickets: []
+new_tickets: []
+handoff: null
+specialty: ui
+specialty_evidence: []
+rules: []
+no_rules: {}

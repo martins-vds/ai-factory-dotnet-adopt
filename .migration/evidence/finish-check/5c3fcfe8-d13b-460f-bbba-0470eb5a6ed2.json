@@ -31,5 +31,47 @@
     "blocks_before": 0,
     "decision": "block",
     "why": "block 1 of 2"
+  },
+  {
+    "at": "2026-12-28T04:29:32Z",
+    "python": "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python3",
+    "payload_keys": [
+      "cwd",
+      "sessionId",
+      "stopReason",
+      "stop_hook_active",
+      "timestamp",
+      "transcriptPath"
+    ],
+    "prompt_chars": 3650,
+    "prompt_from": "transcript",
+    "scope_lines": [],
+    "enabled": true,
+    "ticket": "DRILL-01",
+    "role": "afs-migrator",
+    "changed": [
+      ".migration/costs/5c3fcfe8-d13b-460f-bbba-0470eb5a6ed2.json",
+      ".migration/evidence/runs/DRILL-01.md",
+      ".migration/returns/DRILL-01.afs-migrator.yaml"
+    ],
+    "snapshot_tests": "ok",
+    "test_health": {
+      "block": false,
+      "findings": []
+    },
+    "findings": [
+      "[mechanical] CI's validate.py will fail on this: .migration/returns/DRILL-01.afs-migrator.yaml: gates.build is null in a finished return; give the value, or 'n/a: <reason>' if the gate does not apply (null only with a handoff). Fix it and commit.",
+      "[mechanical] CI's validate.py will fail on this: .migration/returns/DRILL-01.afs-migrator.yaml: gates.behavior is null in a finished return; give the value, or 'n/a: <reason>' if the gate does not apply (null only with a handoff). Fix it and commit.",
+      "[mechanical] CI's validate.py will fail on this: .migration/returns/DRILL-01.afs-migrator.yaml: gates.idiom is null in a finished return; give the value, or 'n/a: <reason>' if the gate does not apply (null only with a handoff). Fix it and commit.",
+      "[mechanical] CI's validate.py will fail on this: .migration/returns/DRILL-01.afs-migrator.yaml: gates.crap is null in a finished return; give the value, or 'n/a: <reason>' if the gate does not apply (null only with a handoff). Fix it and commit.",
+      "[mechanical] CI's validate.py will fail on this: .migration/returns/DRILL-01.afs-migrator.yaml: gates.mutation_changed is null in a finished return; give the value, or 'n/a: <reason>' if the gate does not apply (null only with a handoff). Fix it and commit.",
+      "[mechanical] CI's validate.py will fail on this: .migration/returns/DRILL-01.afs-migrator.yaml: gates.regression is null in a finished return; give the value, or 'n/a: <reason>' if the gate does not apply (null only with a handoff). Fix it and commit.",
+      "[mechanical] CI's validate.py will fail on this: .migration/returns/DRILL-01.afs-migrator.yaml: list `rules` (each business rule the ticket's capabilities carry, with the use-case test that shows where it's enforced) and `no_rules: {<capability>: <why>}` for a capability with none. Fix it and commit.",
+      "[mechanical] `.migration/returns/DRILL-01.afs-migrator.yaml` has no `gates.mutation_changed`. Copy the score `afs-mutation` printed for your changed files from your journal; if it truly doesn't apply, write `n/a: <reason>` (e.g. `n/a: no mutable code changed`, or `n/a: not run, handed off`). It can't be left empty.",
+      "[mechanical] You have uncommitted work (1 file(s), `git status` lists them): .migration/returns/DRILL-01.afs-migrator.yaml. Only what you commit and push reaches the PR. Commit it (or remove what doesn't belong), then push."
+    ],
+    "blocks_before": 1,
+    "decision": "block",
+    "why": "block 2 of 2"
   }
 ]
