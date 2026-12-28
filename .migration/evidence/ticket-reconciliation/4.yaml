@@ -35,7 +35,47 @@ issues:
 - number: 15
   disposition: completed
   pull_requests:
+  - 28
   - 29
   returns:
-  - .migration/returns/ABR-304.afs-program-orchestrator.yaml
   - .migration/returns/ABR-304.afs-auditor.yaml
+  - .migration/returns/ABR-304.afs-program-orchestrator.yaml
+- number: 31
+  disposition: completed
+  pull_requests:
+  - 35
+  returns:
+  - .migration/returns/ABW-301.afs-characterizer.yaml
+- number: 32
+  disposition: completed
+  pull_requests:
+  - 41
+  returns:
+  - .migration/returns/ABW-302.afs-migrator.yaml
+- number: 33
+  disposition: completed
+  pull_requests:
+  - 42
+  returns:
+  - .migration/returns/ABW-303.afs-verifier.yaml
+- number: 34
+  disposition: completed
+  pull_requests:
+  - 60
+  returns:
+  - .migration/returns/ABW-304.afs-program-orchestrator.yaml
+- number: 47
+  disposition: completed
+  pull_requests:
+  - 49
+  returns:
+  - .migration/returns/ABW-305.afs-characterizer.yaml
+- number: 48
+  disposition: completed
+  pull_requests:
+  - 50
+  returns:
+  - .migration/returns/48.afs-migrator.yaml
+- number: 56
+  disposition: withdrawn
+  ruling: https://github.com/martins-vds/ai-factory-dotnet-adopt/issues/56#issuecomment-8140597362

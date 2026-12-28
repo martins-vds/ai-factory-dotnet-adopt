@@ -1,0 +1,28 @@
+role: afs-program-orchestrator
+ticket: ABW-304
+issue: martins-vds/ai-factory-dotnet-adopt#34
+pr: martins-vds/ai-factory-dotnet-adopt#60
+phase: 6
+decisions:
+  - "martins-vds/ai-factory-dotnet-adopt#11: no data migration or reconciliation."
+  - "martins-vds/ai-factory-dotnet-adopt#34: the delegated side-by-side flow check passed with no follow-up issues (comment 8142102258)."
+dispatched:
+  - agent: afs-auditor
+    ticket: ABW-304
+    status: returned
+awaiting_human:
+  - "martins-vds/ai-factory-dotnet-adopt#60: approve the acceptance PR's current head."
+next_step: "Await human approval and merge of the acceptance PR."
+acceptance:
+  slice: adopt-book-writes
+  tickets:
+    total: 4
+    merged: 3
+    open: 1
+    blocked: []
+  report: .migration/evidence/adopt-book-writes/report.md
+  gates: all-green
+  mutation_score: 0.989
+  coverage_gaps: 0
+  human_check: passed
+  quirk_tickets: []
