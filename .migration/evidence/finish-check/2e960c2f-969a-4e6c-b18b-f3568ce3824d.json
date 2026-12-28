@@ -1,0 +1,61 @@
+[
+  {
+    "at": "2026-12-28T00:08:00Z",
+    "python": "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python3",
+    "payload_keys": [
+      "cwd",
+      "sessionId",
+      "stopReason",
+      "stop_hook_active",
+      "timestamp",
+      "transcriptPath"
+    ],
+    "prompt_chars": 8907,
+    "prompt_from": "transcript",
+    "scope_lines": [
+      ".migration/ledger/book.create.yaml",
+      ".migration/ledger/book.update.yaml",
+      ".migration/ledger/book.delete.yaml",
+      "src/BookCatalog.Functions/Book.cs",
+      "src/BookCatalog.Functions/BookCatalogDbContext.cs",
+      "src/BookCatalog.Functions/BookMutations.cs",
+      "src/BookCatalog.Functions/BooksCreateFunctions.cs",
+      "src/BookCatalog.Functions/BooksEditDeleteFunctions.cs",
+      "tests/BookCatalog.Functions.Tests/BookMutationsTests.cs",
+      "tests/BookCatalog.Functions.Tests/BooksCreateFunctionsTests.cs",
+      "tests/BookCatalog.Functions.Tests/BooksEditDeleteFunctionsTests.cs",
+      "tests/BookCatalog.Functions.Tests/BooksHttpTests.cs",
+      "tests/BookCatalog.Functions.Tests/SqlTestDatabase.cs"
+    ],
+    "enabled": false,
+    "ticket": "ABW-302",
+    "role": "afs-migrator",
+    "changed": [
+      ".migration/costs/2e960c2f-969a-4e6c-b18b-f3568ce3824d.20261227T235404Z.json",
+      ".migration/costs/2e960c2f-969a-4e6c-b18b-f3568ce3824d.json",
+      ".migration/evidence/mutants/ABW-302.md",
+      ".migration/evidence/runs/ABW-302.md",
+      ".migration/ledger/book.create.yaml",
+      ".migration/ledger/book.delete.yaml",
+      ".migration/ledger/book.update.yaml",
+      ".migration/returns/ABW-302.afs-migrator.yaml",
+      "src/BookCatalog.Functions/BookMutations.cs",
+      "src/BookCatalog.Functions/BooksCreateFunctions.cs",
+      "src/BookCatalog.Functions/BooksEditDeleteFunctions.cs",
+      "tests/BookCatalog.Functions.Tests/BooksCreateFunctionsTests.cs",
+      "tests/BookCatalog.Functions.Tests/BooksEditDeleteFunctionsTests.cs"
+    ],
+    "snapshot_tests": "ok",
+    "test_health": {
+      "block": false,
+      "findings": []
+    },
+    "findings": [],
+    "blocks_before": 0,
+    "decision": "allow",
+    "why": "clean",
+    "owned": {
+      ".migration/returns/ABW-302.afs-migrator.yaml": "3a0fcc7d2afae229f1c33fff1cbb373ab15bf17e"
+    }
+  }
+]
