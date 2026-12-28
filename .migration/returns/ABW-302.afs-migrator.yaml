@@ -9,7 +9,7 @@ gates:
   idiom: 0
   spec: 0
   crap: 0
-  mutation_changed: 0.952
+  mutation_changed: 0.964
   regression: 0
 evidence_logs: [.migration/evidence/runs/ABW-302.md]
 ledger_updated: [book.create, book.update, book.delete]
@@ -21,7 +21,8 @@ findings:
   - "The target graph snapshot has no recorded commit. The pinned source graph and source code and the target code were reviewed directly; the working-tree target graph gate passed."
   - "The profile CRAP command reported no changed C# files. An additional explicit-file run measured the changed write handlers and mutation service below 30, but reported N/A coverage and CRAP for the generic BookRequestJson.ReadAsync method; its CRAP score is not established."
   - "The prior BookValidationException message mutant changes an internal diagnostic, not the ruled JSON errors. The prior edit problem-status mutant is covered by the explicit validation-problem status and serialized-body assertions."
-  - "The update spec does not independently exercise overlength title or author; both are covered by the direct use-case tests."
+  - "The two remaining handler equality mutants call the same validation an extra time for valid inputs and do not change the result. The property-copy mutant was killed after asserting that valid fields do not acquire spurious required errors."
+  - "The customer spec does not independently exercise every wrong-typed JSON field or mixed type and required errors; the update spec also omits overlength title and author. Scoped handler and direct use-case tests cover these cases; spec changes are outside this ticket."
   - "The deployed function-key enforcement remains deferred under martins-vds/ai-factory-dotnet-adopt#19; trigger declarations and a local host with authorization enabled were tested."
   - "CodeQL reported no alerts after the first implementation commit; the subsequent scan timed out, so the final changes were not independently scanned by CodeQL."
 differential_review:
