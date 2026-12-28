@@ -1,0 +1,13 @@
+[
+  {
+    "at": "2026-12-28T01:15:33Z",
+    "ticket": "ABW-304",
+    "role": "afs-auditor",
+    "decision": "pass",
+    "why": "clean (by hand)",
+    "owned": {
+      ".migration/handoffs/ABW-304.md": "867276460fe855e9f322103a302ea7d30e759331",
+      ".migration/returns/ABW-304.afs-auditor.yaml": "ea1c622e61609ffc48e2366e7b82ff59a17eb332"
+    }
+  }
+]
