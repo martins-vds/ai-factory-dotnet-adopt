@@ -1,0 +1,22 @@
+role: afs-characterizer
+ticket: ABW-305
+issue: martins-vds/ai-factory-dotnet-adopt#47
+pr: martins-vds/ai-factory-dotnet-adopt#49
+tier_used: {A: 2, B: 0, C: 0}
+suite:
+  path: .migration/spec/adopt-book-writes/
+  cases: 25
+  passing: 25
+  run_log: .migration/evidence/runs/ABW-305.md
+predicted_vs_observed: {match: 0, differs: 0}
+ledger_updated: [book.create, book.update]
+quirk_tickets: [martins-vds/ai-factory-dotnet-adopt#45, martins-vds/ai-factory-dotnet-adopt#39]
+review_only_requests: []
+spec:
+  files:
+    - .migration/spec/adopt-book-writes/book.create.yaml
+    - .migration/spec/adopt-book-writes/book.update.yaml
+    - .migration/spec/adopt-book-writes/book.delete.yaml
+  cases: 25
+  rules_proved: 23
+notes: "No new legacy observations were made: the existing tier-A form recording is evidence of the HTML convention, not a JSON empty-string oracle. The 25-case write spec passed against the adopted target; no ruling mismatch was observed. All three capabilities remain adopted pending fresh slice acceptance."
