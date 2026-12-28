@@ -1,12 +1,15 @@
 role: afs-auditor
 ticket: ABW-304
 issue: martins-vds/ai-factory-dotnet-adopt#34
-pr: null
+pr: martins-vds/ai-factory-dotnet-adopt#43
 scope: adopt-book-writes
 report: null
 capabilities_checked: 0
-gaps: null
-graph_inconsistencies: null
+gaps:
+  - class: untested
+    ledger_id: book.create
+    ticket: martins-vds/ai-factory-dotnet-adopt#45
+graph_inconsistencies: []
 verdict: null
 acceptance_run: .migration/evidence/acceptance-runs/52198479735-1.json
 handoff: .migration/handoffs/ABW-304.md
