@@ -40,16 +40,13 @@ public sealed class BooksCreateFunctions(BookMutations mutations)
                 PublishedYear = input.PublishedYear,
                 IsActive = input.IsActive
             };
-            if (bindingErrors.Count > 0)
-            {
-                BookMutations.Validate(book, bindingErrors);
-            }
+            BookRequestJson.ThrowIfBindingErrors(book, bindingErrors);
             var created = await mutations.CreateAsync(book, cancellationToken);
             return new CreatedResult($"/api/books/{created.Id}", created);
         }
         catch (BookValidationException exception)
         {
-            var problem = new ValidationProblemDetails(exception.Errors.ToDictionary())
+            var problem = new ValidationProblemDetails(BookRequestJson.ToJsonErrors(exception.Errors))
             {
                 Status = StatusCodes.Status400BadRequest
             };

@@ -11,6 +11,31 @@ public sealed class BookValidationException(IReadOnlyDictionary<string, string[]
 
 internal static class BookRequestJson
 {
+    public static void ThrowIfBindingErrors(Book book, Dictionary<string, string[]> bindingErrors)
+    {
+        if (bindingErrors.Count == 0)
+        {
+            return;
+        }
+
+        try
+        {
+            BookMutations.Validate(book);
+        }
+        catch (BookValidationException exception)
+        {
+            foreach (var (name, errors) in exception.Errors)
+            {
+                bindingErrors.TryAdd(JsonNamingPolicy.CamelCase.ConvertName(name), errors);
+            }
+        }
+        throw new BookValidationException(bindingErrors);
+    }
+
+    public static Dictionary<string, string[]> ToJsonErrors(
+        IReadOnlyDictionary<string, string[]> errors) =>
+        errors.ToDictionary(error => JsonNamingPolicy.CamelCase.ConvertName(error.Key), error => error.Value);
+
     public static async Task<(T? Input, Dictionary<string, string[]> Errors)> ReadAsync<T>(
         Stream body, CancellationToken cancellationToken)
     {
@@ -114,14 +139,14 @@ public sealed class BookMutations(BookCatalogDbContext db)
         return true;
     }
 
-    internal static void Validate(Book book, Dictionary<string, string[]>? bindingErrors = null)
+    internal static void Validate(Book book)
     {
         var results = new List<ValidationResult>();
         Validator.TryValidateObject(book, new ValidationContext(book), results, validateAllProperties: true);
-        var errors = bindingErrors ?? [];
+        var errors = new Dictionary<string, string[]>();
         foreach (var group in results
             .SelectMany(result => result.MemberNames.Select(name => (name, result.ErrorMessage)))
-            .GroupBy(result => JsonNamingPolicy.CamelCase.ConvertName(result.name)))
+            .GroupBy(result => result.name))
         {
             errors.TryAdd(group.Key, group.Select(result => result.ErrorMessage!).ToArray());
         }

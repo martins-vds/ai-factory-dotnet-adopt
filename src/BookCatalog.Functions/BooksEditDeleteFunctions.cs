@@ -41,16 +41,13 @@ public sealed class BooksEditDeleteFunctions(BookMutations mutations)
                 PublishedYear = input.PublishedYear,
                 IsActive = input.IsActive
             };
-            if (bindingErrors.Count > 0)
-            {
-                BookMutations.Validate(changes, bindingErrors);
-            }
+            BookRequestJson.ThrowIfBindingErrors(changes, bindingErrors);
             var book = await mutations.UpdateAsync(id, changes, cancellationToken);
             return book is null ? new NotFoundResult() : new OkObjectResult(book);
         }
         catch (BookValidationException exception)
         {
-            return new ProblemResult(new ValidationProblemDetails(exception.Errors.ToDictionary())
+            return new ProblemResult(new ValidationProblemDetails(BookRequestJson.ToJsonErrors(exception.Errors))
             {
                 Status = StatusCodes.Status400BadRequest
             });
