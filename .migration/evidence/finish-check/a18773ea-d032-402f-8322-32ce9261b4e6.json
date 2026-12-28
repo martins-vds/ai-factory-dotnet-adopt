@@ -213,5 +213,243 @@
     "blocks_before": 0,
     "decision": "allow",
     "why": "self_heal.enabled is off; would have blocked"
+  },
+  {
+    "at": "2026-12-27T21:34:57Z",
+    "python": "/home/vinima/repos/ai-factory-dotnet-adopt/.afs-local/venv/bin/python3",
+    "payload_keys": [
+      "cwd",
+      "sessionId",
+      "stopReason",
+      "stop_hook_active",
+      "timestamp",
+      "transcriptPath"
+    ],
+    "prompt_chars": 12005,
+    "prompt_from": "transcript",
+    "scope_lines": [],
+    "enabled": false,
+    "ticket": "ABW-301",
+    "role": "afs-planner",
+    "changed": [
+      ".migration/evidence/runs/ABW-301.md"
+    ],
+    "snapshot_tests": "ok",
+    "test_health": {
+      "block": false,
+      "findings": []
+    },
+    "findings": [
+      "[mechanical] No return file. Write and commit `.migration/returns/ABW-301.afs-planner.yaml` with `role: afs-planner`, `ticket: ABW-301`, `issue:` this ticket's issue, `pr:` this PR, and every gate copied from your `afs-run` journal (`.migration/evidence/runs/ABW-301.md`). See afs-migration-contract \u2192 Return files.",
+      "[mechanical] You have uncommitted work (1 file(s), `git status` lists them): .migration/evidence/runs/ABW-301.md. Only what you commit and push reaches the PR. Commit it (or remove what doesn't belong), then push."
+    ],
+    "blocks_before": 0,
+    "decision": "allow",
+    "why": "self_heal.enabled is off; would have blocked"
+  },
+  {
+    "at": "2026-12-27T22:09:07Z",
+    "python": "/home/vinima/repos/ai-factory-dotnet-adopt/.afs-local/venv/bin/python3",
+    "payload_keys": [
+      "cwd",
+      "sessionId",
+      "stopReason",
+      "stop_hook_active",
+      "timestamp",
+      "transcriptPath"
+    ],
+    "prompt_chars": 12897,
+    "prompt_from": "transcript",
+    "scope_lines": [],
+    "enabled": false,
+    "ticket": "ABW-301",
+    "role": "afs-planner",
+    "changed": [
+      ".migration/characterization/adopt-book-writes/observations.md",
+      ".migration/costs/42d68f1a-8020-4a73-9624-da99b067c219.20261227T220002Z.json",
+      ".migration/costs/42d68f1a-8020-4a73-9624-da99b067c219.20261227T220248Z.json",
+      ".migration/costs/a18773ea-d032-402f-8322-32ce9261b4e6.20261227T213500Z.json",
+      ".migration/evidence/runs/ABW-301.md",
+      ".migration/ledger/book.create.yaml",
+      ".migration/ledger/book.delete.yaml",
+      ".migration/ledger/book.update.yaml",
+      ".migration/returns/ABW-301.afs-characterizer.yaml",
+      ".migration/spec/adopt-book-writes/book.create.yaml",
+      ".migration/spec/adopt-book-writes/book.delete.yaml",
+      ".migration/spec/adopt-book-writes/book.update.yaml"
+    ],
+    "snapshot_tests": "ok",
+    "test_health": {
+      "block": false,
+      "findings": []
+    },
+    "findings": [
+      "[mechanical] No return file. Write and commit `.migration/returns/ABW-301.afs-planner.yaml` with `role: afs-planner`, `ticket: ABW-301`, `issue:` this ticket's issue, `pr:` this PR, and every gate copied from your `afs-run` journal (`.migration/evidence/runs/ABW-301.md`). See afs-migration-contract \u2192 Return files.",
+      "[mechanical] You changed another role's or ticket's return file: `.migration/returns/ABW-301.afs-characterizer.yaml`. A session writes only its own return (`.migration/returns/ABW-301.afs-planner.yaml`). Restore each one exactly as it was on your base branch (`git checkout <base> -- <file>`) and commit.",
+      "[scope] You changed the customer spec: `.migration/spec/adopt-book-writes/book.create.yaml`, `.migration/spec/adopt-book-writes/book.delete.yaml`, `.migration/spec/adopt-book-writes/book.update.yaml`. Only the Characterizer writes it (ADR-0062); it is the contract your code is held to. Restore each file exactly as it was on your base branch (`git checkout <base> -- <file>`) and commit. If a case is wrong, write a handoff (afs-handoff) titled `spec dispute` that names the case, what the legacy app or a quirk ruling says instead, and the evidence; set `handoff:` in your return, and stop."
+    ],
+    "blocks_before": 0,
+    "decision": "allow",
+    "why": "self_heal.enabled is off; would have blocked"
+  },
+  {
+    "at": "2026-12-27T23:16:36Z",
+    "python": "/home/vinima/repos/ai-factory-dotnet-adopt/.afs-local/venv/bin/python3",
+    "payload_keys": [
+      "cwd",
+      "sessionId",
+      "stopReason",
+      "stop_hook_active",
+      "timestamp",
+      "transcriptPath"
+    ],
+    "prompt_chars": 13530,
+    "prompt_from": "transcript",
+    "scope_lines": [],
+    "enabled": false,
+    "ticket": "ABW-301",
+    "role": "afs-planner",
+    "changed": [
+      ".migration/costs/a18773ea-d032-402f-8322-32ce9261b4e6.20261227T213500Z.json"
+    ],
+    "snapshot_tests": "ok",
+    "test_health": {
+      "block": false,
+      "findings": []
+    },
+    "findings": [
+      "[mechanical] No return file. Write and commit `.migration/returns/ABW-301.afs-planner.yaml` with `role: afs-planner`, `ticket: ABW-301`, `issue:` this ticket's issue, `pr:` this PR, and every gate copied from your `afs-run` journal (`.migration/evidence/runs/ABW-301.md`). See afs-migration-contract \u2192 Return files."
+    ],
+    "blocks_before": 0,
+    "decision": "allow",
+    "why": "self_heal.enabled is off; would have blocked"
+  },
+  {
+    "at": "2026-12-28T00:26:58Z",
+    "python": "/home/vinima/repos/ai-factory-dotnet-adopt/.afs-local/venv/bin/python3",
+    "payload_keys": [
+      "cwd",
+      "sessionId",
+      "stopReason",
+      "stop_hook_active",
+      "timestamp",
+      "transcriptPath"
+    ],
+    "prompt_chars": 14043,
+    "prompt_from": "transcript",
+    "scope_lines": [],
+    "enabled": false,
+    "ticket": "ABR-303",
+    "role": "afs-planner",
+    "changed": [
+      ".migration/costs/a18773ea-d032-402f-8322-32ce9261b4e6.20261227T213500Z.json"
+    ],
+    "snapshot_tests": "ok",
+    "test_health": {
+      "block": false,
+      "findings": []
+    },
+    "findings": [
+      "[mechanical] No return file. Write and commit `.migration/returns/ABR-303.afs-planner.yaml` with `role: afs-planner`, `ticket: ABR-303`, `issue:` this ticket's issue, `pr:` this PR, and every gate copied from your `afs-run` journal (`.migration/evidence/runs/ABR-303.md`). See afs-migration-contract \u2192 Return files."
+    ],
+    "blocks_before": 0,
+    "decision": "allow",
+    "why": "self_heal.enabled is off; would have blocked"
+  },
+  {
+    "at": "2026-12-28T01:16:29Z",
+    "python": "/home/vinima/repos/ai-factory-dotnet-adopt/.afs-local/venv/bin/python3",
+    "payload_keys": [
+      "cwd",
+      "sessionId",
+      "stopReason",
+      "stop_hook_active",
+      "timestamp",
+      "transcriptPath"
+    ],
+    "prompt_chars": 16578,
+    "prompt_from": "transcript",
+    "scope_lines": [],
+    "enabled": false,
+    "ticket": "ABW-304",
+    "role": "afs-planner",
+    "changed": [
+      ".migration/costs/a18773ea-d032-402f-8322-32ce9261b4e6.20261227T213500Z.json"
+    ],
+    "snapshot_tests": "ok",
+    "test_health": {
+      "block": false,
+      "findings": []
+    },
+    "findings": [
+      "[mechanical] No return file. Write and commit `.migration/returns/ABW-304.afs-planner.yaml` with `role: afs-planner`, `ticket: ABW-304`, `issue:` this ticket's issue, `pr:` this PR, and every gate copied from your `afs-run` journal (`.migration/evidence/runs/ABW-304.md`). See afs-migration-contract \u2192 Return files."
+    ],
+    "blocks_before": 0,
+    "decision": "allow",
+    "why": "self_heal.enabled is off; would have blocked"
+  },
+  {
+    "at": "2026-12-28T01:43:13Z",
+    "python": "/home/vinima/repos/ai-factory-dotnet-adopt/.afs-local/venv/bin/python3",
+    "payload_keys": [
+      "cwd",
+      "sessionId",
+      "stopReason",
+      "stop_hook_active",
+      "timestamp",
+      "transcriptPath"
+    ],
+    "prompt_chars": 19670,
+    "prompt_from": "transcript",
+    "scope_lines": [],
+    "enabled": false,
+    "ticket": "ABW-301",
+    "role": "afs-planner",
+    "changed": [
+      ".migration/costs/a18773ea-d032-402f-8322-32ce9261b4e6.20261227T213500Z.json"
+    ],
+    "snapshot_tests": "ok",
+    "test_health": {
+      "block": false,
+      "findings": []
+    },
+    "findings": [
+      "[mechanical] No return file. Write and commit `.migration/returns/ABW-301.afs-planner.yaml` with `role: afs-planner`, `ticket: ABW-301`, `issue:` this ticket's issue, `pr:` this PR, and every gate copied from your `afs-run` journal (`.migration/evidence/runs/ABW-301.md`). See afs-migration-contract \u2192 Return files."
+    ],
+    "blocks_before": 0,
+    "decision": "allow",
+    "why": "self_heal.enabled is off; would have blocked"
+  },
+  {
+    "at": "2026-12-28T02:07:12Z",
+    "python": "/home/vinima/repos/ai-factory-dotnet-adopt/.afs-local/venv/bin/python3",
+    "payload_keys": [
+      "cwd",
+      "sessionId",
+      "stopReason",
+      "stop_hook_active",
+      "timestamp",
+      "transcriptPath"
+    ],
+    "prompt_chars": 22796,
+    "prompt_from": "transcript",
+    "scope_lines": [],
+    "enabled": false,
+    "ticket": "ABW-304",
+    "role": "afs-planner",
+    "changed": [
+      ".migration/costs/a18773ea-d032-402f-8322-32ce9261b4e6.20261227T213500Z.json"
+    ],
+    "snapshot_tests": "ok",
+    "test_health": {
+      "block": false,
+      "findings": []
+    },
+    "findings": [
+      "[mechanical] No return file. Write and commit `.migration/returns/ABW-304.afs-planner.yaml` with `role: afs-planner`, `ticket: ABW-304`, `issue:` this ticket's issue, `pr:` this PR, and every gate copied from your `afs-run` journal (`.migration/evidence/runs/ABW-304.md`). See afs-migration-contract \u2192 Return files."
+    ],
+    "blocks_before": 0,
+    "decision": "allow",
+    "why": "self_heal.enabled is off; would have blocked"
   }
 ]
