@@ -1,0 +1,5 @@
+AFS-TOOL afs-mutation exit=0
+afs-mutation: ok score=0.989 threshold=0.8 killed=87 survived=1 skipped=39 files=7 jobs=1 base=all
+AFS-RESULT gate=mutation score=0.989 threshold=0.8 killed=87 survived=1 files=7 base=all
+  tests: Stryker.NET (the target's stryker-config.json); runner for src/BookCatalog.Functions/Book.cs: dotnet stryker
+  survived: src/BookCatalog.Functions/BookMutations.cs:7 String mutation 83
