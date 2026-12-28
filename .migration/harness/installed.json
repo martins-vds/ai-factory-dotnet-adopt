@@ -1,7 +1,7 @@
 {
   "harness_version": "0.2.0",
-  "harness_commit": "27a21a1cc16032ab66a4e4a63846a655e2c4ccbc",
-  "installed_at": "2026-12-27T22:53:48Z",
+  "harness_commit": "dca027390bf214258e234783d473533f95b58170",
+  "installed_at": "2026-12-28T01:32:11Z",
   "entries": [
     {
       "path": ".github/agents/afs-analyst.agent.md",
@@ -14,7 +14,7 @@
       "path": ".github/agents/afs-auditor.agent.md",
       "kind": "agent",
       "files": {
-        ".github/agents/afs-auditor.agent.md": "b30f4934b9e3d38b94da5f81bed28e0e30ff284f33dca2e911f0bf9b079b4610"
+        ".github/agents/afs-auditor.agent.md": "47b2d9e06d0a63c2f5c31884a939f9e4c02c079904c5e9c5aa528f170ddea1a5"
       }
     },
     {
@@ -1022,7 +1022,7 @@
         ".migration/harness/tools/check_dispatch_paths.py": "6f4a5dd6dc5727fc5dc9c4844932f709a1892b2ea2b01ae6aaf475a0fbd15199",
         ".migration/harness/tools/check_domain_coverage.py": "728fc0b3cf3c74ee3a05a1deb6b8261416ddd4496ca4eecb8ca882ac66f11188",
         ".migration/harness/tools/check_entry_points.py": "e607311542064b9b6a4c2c8755836d4177ec30a82bdeaa6757cc28c5a0a98aa2",
-        ".migration/harness/tools/check_graph.py": "7f50c51db2306797b2d11739938b37373fa8b41815175e8dabd14cd6bc048343",
+        ".migration/harness/tools/check_graph.py": "8364e34ff6c2446d4ca4f6bd2b28d7951d6ad6440429912de8bcaf695e9a4ee7",
         ".migration/harness/tools/check_graph_fresh.py": "7114d2b97beddf08a58587e74f64b9b3856ed06400a3cd57b0672e0557fb939e",
         ".migration/harness/tools/check_inputs.py": "3c4fff58965163feb6e8aaae62e9e8e40b3ff4fd367fd809cfad9f189677bc5e",
         ".migration/harness/tools/check_installed.py": "6f95e854ed5513ab5e7c0596898a9ae27f77a7413ba525faf8152e372bfe6c42",
