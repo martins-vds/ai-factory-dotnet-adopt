@@ -42,14 +42,26 @@ public sealed class BooksCreateFunctions(BookMutations mutations)
             };
             if (bindingErrors.Count > 0)
             {
-                BookMutations.Validate(book, bindingErrors);
+                try
+                {
+                    BookMutations.Validate(book);
+                }
+                catch (BookValidationException validationException)
+                {
+                    foreach (var (name, errors) in validationException.Errors)
+                    {
+                        bindingErrors.TryAdd(JsonNamingPolicy.CamelCase.ConvertName(name), errors);
+                    }
+                }
+                throw new BookValidationException(bindingErrors);
             }
             var created = await mutations.CreateAsync(book, cancellationToken);
             return new CreatedResult($"/api/books/{created.Id}", created);
         }
         catch (BookValidationException exception)
         {
-            var problem = new ValidationProblemDetails(exception.Errors.ToDictionary())
+            var problem = new ValidationProblemDetails(exception.Errors.ToDictionary(
+                error => JsonNamingPolicy.CamelCase.ConvertName(error.Key), error => error.Value))
             {
                 Status = StatusCodes.Status400BadRequest
             };

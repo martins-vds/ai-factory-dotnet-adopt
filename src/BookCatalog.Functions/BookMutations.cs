@@ -114,14 +114,14 @@ public sealed class BookMutations(BookCatalogDbContext db)
         return true;
     }
 
-    internal static void Validate(Book book, Dictionary<string, string[]>? bindingErrors = null)
+    internal static void Validate(Book book)
     {
         var results = new List<ValidationResult>();
         Validator.TryValidateObject(book, new ValidationContext(book), results, validateAllProperties: true);
-        var errors = bindingErrors ?? [];
+        var errors = new Dictionary<string, string[]>();
         foreach (var group in results
             .SelectMany(result => result.MemberNames.Select(name => (name, result.ErrorMessage)))
-            .GroupBy(result => JsonNamingPolicy.CamelCase.ConvertName(result.name)))
+            .GroupBy(result => result.name))
         {
             errors.TryAdd(group.Key, group.Select(result => result.ErrorMessage!).ToArray());
         }

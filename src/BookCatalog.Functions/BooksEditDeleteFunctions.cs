@@ -43,14 +43,26 @@ public sealed class BooksEditDeleteFunctions(BookMutations mutations)
             };
             if (bindingErrors.Count > 0)
             {
-                BookMutations.Validate(changes, bindingErrors);
+                try
+                {
+                    BookMutations.Validate(changes);
+                }
+                catch (BookValidationException validationException)
+                {
+                    foreach (var (name, errors) in validationException.Errors)
+                    {
+                        bindingErrors.TryAdd(JsonNamingPolicy.CamelCase.ConvertName(name), errors);
+                    }
+                }
+                throw new BookValidationException(bindingErrors);
             }
             var book = await mutations.UpdateAsync(id, changes, cancellationToken);
             return book is null ? new NotFoundResult() : new OkObjectResult(book);
         }
         catch (BookValidationException exception)
         {
-            return new ProblemResult(new ValidationProblemDetails(exception.Errors.ToDictionary())
+            return new ProblemResult(new ValidationProblemDetails(exception.Errors.ToDictionary(
+                error => JsonNamingPolicy.CamelCase.ConvertName(error.Key), error => error.Value))
             {
                 Status = StatusCodes.Status400BadRequest
             });

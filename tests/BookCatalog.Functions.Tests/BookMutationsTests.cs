@@ -7,17 +7,17 @@ public class BookMutationsTests
 {
     public static IEnumerable<object[]> InvalidBooks()
     {
-        yield return [new Book { Title = null!, Author = "Author" }, "title", "The Title field is required."];
-        yield return [new Book { Title = "", Author = "Author" }, "title", "The Title field is required."];
-        yield return [new Book { Title = "   ", Author = "Author" }, "title", "The Title field is required."];
-        yield return [new Book { Title = new string('x', 201), Author = "Author" }, "title", "The field Title must be a string with a maximum length of 200."];
-        yield return [new Book { Title = "Title", Author = null! }, "author", "The Author field is required."];
-        yield return [new Book { Title = "Title", Author = "" }, "author", "The Author field is required."];
-        yield return [new Book { Title = "Title", Author = "   " }, "author", "The Author field is required."];
-        yield return [new Book { Title = "Title", Author = new string('x', 101) }, "author", "The field Author must be a string with a maximum length of 100."];
-        yield return [new Book { Title = "Title", Author = "Author", ISBN = new string('x', 14) }, "isbn", "The field ISBN must be a string with a maximum length of 13."];
-        yield return [new Book { Title = "Title", Author = "Author", PublishedYear = 1799 }, "publishedYear", "The field Published Year must be between 1800 and 2100."];
-        yield return [new Book { Title = "Title", Author = "Author", PublishedYear = 2101 }, "publishedYear", "The field Published Year must be between 1800 and 2100."];
+        yield return [new Book { Title = null!, Author = "Author" }, nameof(Book.Title), "The Title field is required."];
+        yield return [new Book { Title = "", Author = "Author" }, nameof(Book.Title), "The Title field is required."];
+        yield return [new Book { Title = "   ", Author = "Author" }, nameof(Book.Title), "The Title field is required."];
+        yield return [new Book { Title = new string('x', 201), Author = "Author" }, nameof(Book.Title), "The field Title must be a string with a maximum length of 200."];
+        yield return [new Book { Title = "Title", Author = null! }, nameof(Book.Author), "The Author field is required."];
+        yield return [new Book { Title = "Title", Author = "" }, nameof(Book.Author), "The Author field is required."];
+        yield return [new Book { Title = "Title", Author = "   " }, nameof(Book.Author), "The Author field is required."];
+        yield return [new Book { Title = "Title", Author = new string('x', 101) }, nameof(Book.Author), "The field Author must be a string with a maximum length of 100."];
+        yield return [new Book { Title = "Title", Author = "Author", ISBN = new string('x', 14) }, nameof(Book.ISBN), "The field ISBN must be a string with a maximum length of 13."];
+        yield return [new Book { Title = "Title", Author = "Author", PublishedYear = 1799 }, nameof(Book.PublishedYear), "The field Published Year must be between 1800 and 2100."];
+        yield return [new Book { Title = "Title", Author = "Author", PublishedYear = 2101 }, nameof(Book.PublishedYear), "The field Published Year must be between 1800 and 2100."];
     }
 
     [Theory]
@@ -113,7 +113,7 @@ public class BookMutationsTests
         var error = await Assert.ThrowsAsync<BookValidationException>(
             () => new BookMutations(database.Db).UpdateAsync(int.MaxValue, new Book { Author = "Writer" }));
 
-        Assert.Equal(["The Title field is required."], error.Errors["title"]);
+        Assert.Equal(["The Title field is required."], error.Errors[nameof(Book.Title)]);
         Assert.Empty(await database.Db.Books.AsNoTracking().ToListAsync());
     }
 
@@ -127,7 +127,7 @@ public class BookMutationsTests
         var error = await Assert.ThrowsAsync<BookValidationException>(
             () => new BookMutations(database.Db).CreateAsync(book));
 
-        Assert.Equal(["The Title field is required."], error.Errors["title"]);
+        Assert.Equal(["The Title field is required."], error.Errors[nameof(Book.Title)]);
         Assert.Empty(await database.Db.Books.AsNoTracking().ToListAsync());
     }
 
@@ -141,10 +141,10 @@ public class BookMutationsTests
         var error = await Assert.ThrowsAsync<BookValidationException>(
             () => new BookMutations(database.Db).CreateAsync(book));
 
-        Assert.Equal(["The Title field is required."], error.Errors["title"]);
-        Assert.Equal(["The Author field is required."], error.Errors["author"]);
-        Assert.Equal(["The field ISBN must be a string with a maximum length of 13."], error.Errors["isbn"]);
-        Assert.Equal(["The field Published Year must be between 1800 and 2100."], error.Errors["publishedYear"]);
+        Assert.Equal(["The Title field is required."], error.Errors[nameof(Book.Title)]);
+        Assert.Equal(["The Author field is required."], error.Errors[nameof(Book.Author)]);
+        Assert.Equal(["The field ISBN must be a string with a maximum length of 13."], error.Errors[nameof(Book.ISBN)]);
+        Assert.Equal(["The field Published Year must be between 1800 and 2100."], error.Errors[nameof(Book.PublishedYear)]);
         Assert.Empty(await database.Db.Books.AsNoTracking().ToListAsync());
     }
 
