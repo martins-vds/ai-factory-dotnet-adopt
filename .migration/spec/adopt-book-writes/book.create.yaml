@@ -20,10 +20,10 @@ cases:
         properties:
           id: {type: integer}
           createdDate: {type: string}
-  - title: Missing optional form fields become null values and an inactive book
+  - title: Omitted optional fields become null values and an inactive book
     rule: [optional-fields, missing-active-false, create-response]
     oracle: .migration/characterization/adopt-book-writes.json
-    ruling: martins-vds/ai-factory-dotnet-adopt#21
+    ruling: martins-vds/ai-factory-dotnet-adopt#45
     when:
       replay:
         recording: .migration/characterization/adopt-book-writes.json
@@ -40,10 +40,10 @@ cases:
         properties:
           id: {type: integer}
           createdDate: {type: string}
-  - title: Empty optional form fields become null values
+  - title: Null optional JSON fields remain null
     rule: optional-fields
     oracle: .migration/characterization/adopt-book-writes.json
-    ruling: martins-vds/ai-factory-dotnet-adopt#21
+    ruling: martins-vds/ai-factory-dotnet-adopt#45
     when:
       http:
         method: POST
@@ -52,6 +52,31 @@ cases:
     then:
       status: 201
       json: {title: Empty optional fields, author: Author, isbn: null, publishedYear: null, isActive: false}
+  - title: An empty ISBN is accepted as an empty string
+    rule: [optional-fields, isbn-length]
+    ruling: martins-vds/ai-factory-dotnet-adopt#45
+    when:
+        http:
+          method: POST
+          path: /api/books
+          json: {title: Empty ISBN, author: Author, isbn: ""}
+    then:
+        status: 201
+        json: {isbn: "", publishedYear: null}
+  - title: An empty published year returns a field validation problem
+    rule: [optional-fields, published-year-range]
+    ruling: martins-vds/ai-factory-dotnet-adopt#45
+    when:
+        http:
+          method: POST
+          path: /api/books
+          json: {title: Empty year, author: Author, publishedYear: ""}
+    then:
+        status: 400
+        headers: {Content-Type: application/problem+json}
+        json:
+          errors:
+            publishedYear: ["The value '' is not valid for Published Year."]
   - title: Empty required fields return validation problem details
     rule: [title-required, author-required]
     oracle: .migration/characterization/adopt-book-writes.json

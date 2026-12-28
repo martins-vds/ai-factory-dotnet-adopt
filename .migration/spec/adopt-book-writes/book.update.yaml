@@ -33,6 +33,77 @@ cases:
         isbn: X
         publishedYear: 1800
         isActive: false
+  - title: Omitted optional fields clear the existing values
+    rule: optional-fields
+    ruling: martins-vds/ai-factory-dotnet-adopt#45
+    given:
+      requests:
+        - method: POST
+          path: /api/books
+          json: {title: Before edit, author: Writer, isbn: X, publishedYear: 2000}
+          capture: {id: id}
+    when:
+      http:
+        method: PUT
+        path: /api/books/${id}
+        json: {title: After edit, author: Writer}
+    then:
+      status: 200
+      json: {isbn: null, publishedYear: null}
+  - title: Null optional fields clear the existing values
+    rule: optional-fields
+    ruling: martins-vds/ai-factory-dotnet-adopt#45
+    given:
+      requests:
+        - method: POST
+          path: /api/books
+          json: {title: Before edit, author: Writer, isbn: X, publishedYear: 2000}
+          capture: {id: id}
+    when:
+      http:
+        method: PUT
+        path: /api/books/${id}
+        json: {title: After edit, author: Writer, isbn: null, publishedYear: null}
+    then:
+      status: 200
+      json: {isbn: null, publishedYear: null}
+  - title: An empty ISBN is accepted as an empty string
+    rule: [optional-fields, isbn-length]
+    ruling: martins-vds/ai-factory-dotnet-adopt#45
+    given:
+      requests:
+        - method: POST
+          path: /api/books
+          json: {title: Before edit, author: Writer, isbn: X, publishedYear: 2000}
+          capture: {id: id}
+    when:
+      http:
+        method: PUT
+        path: /api/books/${id}
+        json: {title: After edit, author: Writer, isbn: "", publishedYear: 2000}
+    then:
+      status: 200
+      json: {isbn: "", publishedYear: 2000}
+  - title: An empty published year returns a field validation problem
+    rule: [optional-fields, published-year-range]
+    ruling: martins-vds/ai-factory-dotnet-adopt#45
+    given:
+      requests:
+        - method: POST
+          path: /api/books
+          json: {title: Before edit, author: Writer, isbn: X, publishedYear: 2000}
+          capture: {id: id}
+    when:
+      http:
+        method: PUT
+        path: /api/books/${id}
+        json: {title: After edit, author: Writer, publishedYear: ""}
+    then:
+      status: 400
+      headers: {Content-Type: application/problem+json}
+      json:
+        errors:
+          publishedYear: ["The value '' is not valid for Published Year."]
   - title: A missing id returns not found for a valid update
     rule: missing-id
     oracle: .migration/characterization/adopt-book-writes.json
