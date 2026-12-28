@@ -1,0 +1,16 @@
+role: afs-migrator
+ticket: "48"
+issue: martins-vds/ai-factory-dotnet-adopt#48
+pr: martins-vds/ai-factory-dotnet-adopt#50
+gates:
+  build: null
+  behavior: null
+  idiom: null
+  crap: null
+  mutation_changed: null
+  regression: null
+evidence_logs: [.migration/evidence/runs/48.md]
+ledger_updated: []
+quirk_tickets: []
+new_tickets: []
+handoff: .migration/handoffs/48.md
