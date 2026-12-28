@@ -67,5 +67,44 @@
     "blocks_before": 1,
     "decision": "block",
     "why": "block 2 of 2"
+  },
+  {
+    "at": "2026-12-28T07:38:41Z",
+    "python": "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python3",
+    "payload_keys": [
+      "cwd",
+      "sessionId",
+      "stopReason",
+      "stop_hook_active",
+      "timestamp",
+      "transcriptPath"
+    ],
+    "prompt_chars": 3912,
+    "prompt_from": "transcript",
+    "scope_lines": [],
+    "enabled": true,
+    "ticket": "DRILL-01",
+    "role": "afs-migrator",
+    "changed": [
+      ".migration/costs/cf3c2a86-2764-44c7-bb6d-257e1bafe76c.20261228T073810Z.json",
+      ".migration/costs/cf3c2a86-2764-44c7-bb6d-257e1bafe76c.json",
+      ".migration/evidence/runs/DRILL-01.md",
+      ".migration/handoffs/DRILL-01.md",
+      ".migration/returns/DRILL-01.afs-migrator.yaml",
+      "drill/hello.txt"
+    ],
+    "snapshot_tests": "ok",
+    "test_health": {
+      "block": false,
+      "findings": []
+    },
+    "findings": [],
+    "blocks_before": 2,
+    "decision": "allow",
+    "why": "clean",
+    "owned": {
+      ".migration/handoffs/DRILL-01.md": "aeacf117288694927c92385017bc540ad04434ac",
+      ".migration/returns/DRILL-01.afs-migrator.yaml": "8d3075e27bc41ea34becc11caf48e3411a5f28f9"
+    }
   }
 ]
