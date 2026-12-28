@@ -1,0 +1,45 @@
+[
+  {
+    "at": "2026-12-28T03:15:03Z",
+    "python": "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python3",
+    "payload_keys": [
+      "agentId",
+      "agentType",
+      "cwd",
+      "parentAgentId",
+      "sessionId",
+      "stopReason",
+      "stop_hook_active",
+      "timestamp",
+      "transcriptPath"
+    ],
+    "prompt_chars": 16300,
+    "prompt_from": "transcript",
+    "scope_lines": [],
+    "enabled": false,
+    "ticket": "48",
+    "role": "afs-migrator",
+    "changed": [
+      ".migration/costs/c2844c43-381b-49df-89e4-9756e10a8f38.json",
+      ".migration/evidence/mutants/48.md",
+      ".migration/evidence/runs/48.md",
+      ".migration/returns/48.afs-migrator.yaml",
+      "src/BookCatalog.Functions/BookMutations.cs",
+      "src/BookCatalog.Functions/BooksCreateFunctions.cs",
+      "src/BookCatalog.Functions/BooksEditDeleteFunctions.cs",
+      "tests/BookCatalog.Functions.Tests/BookMutationsTests.cs"
+    ],
+    "snapshot_tests": "ok",
+    "test_health": {
+      "block": false,
+      "findings": []
+    },
+    "findings": [],
+    "blocks_before": 0,
+    "decision": "allow",
+    "why": "clean",
+    "owned": {
+      ".migration/returns/48.afs-migrator.yaml": "6b5c56b0f98dc06d041454cd02f2d7e17a22c6d1"
+    }
+  }
+]

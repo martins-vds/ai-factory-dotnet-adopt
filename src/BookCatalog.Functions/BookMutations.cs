@@ -11,6 +11,31 @@ public sealed class BookValidationException(IReadOnlyDictionary<string, string[]
 
 internal static class BookRequestJson
 {
+    public static void ThrowIfBindingErrors(Book book, Dictionary<string, string[]> bindingErrors)
+    {
+        if (bindingErrors.Count == 0)
+        {
+            return;
+        }
+
+        try
+        {
+            BookMutations.Validate(book);
+        }
+        catch (BookValidationException exception)
+        {
+            foreach (var (name, errors) in exception.Errors)
+            {
+                bindingErrors.TryAdd(JsonNamingPolicy.CamelCase.ConvertName(name), errors);
+            }
+        }
+        throw new BookValidationException(bindingErrors);
+    }
+
+    public static Dictionary<string, string[]> ToJsonErrors(
+        IReadOnlyDictionary<string, string[]> errors) =>
+        errors.ToDictionary(error => JsonNamingPolicy.CamelCase.ConvertName(error.Key), error => error.Value);
+
     public static async Task<(T? Input, Dictionary<string, string[]> Errors)> ReadAsync<T>(
         Stream body, CancellationToken cancellationToken)
     {

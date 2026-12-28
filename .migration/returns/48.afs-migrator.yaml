@@ -16,7 +16,7 @@ new_tickets: []
 handoff: null
 findings:
   - "The sole surviving mutant changes the internal BookValidationException message; adapters do not expose it, and field errors remain covered."
-  - "The CRAP gate exited 0 but reported no C# files to analyze."
+  - "The CRAP gate measured the changed methods below threshold with 100% coverage; generic BookRequestJson.ReadAsync reported N/A coverage and CRAP."
 rules:
   - {capability: book.create, ledger_rule: title-required, rule: "A title is required.", use_case: BookMutations.CreateAsync, test: "tests/BookCatalog.Functions.Tests/BookMutationsTests.cs::CreateAsync_InvalidFieldsRefusedWithoutPersisting", enforced: true}
   - {capability: book.create, ledger_rule: title-length, rule: "A title is at most 200 characters.", use_case: BookMutations.CreateAsync, test: "tests/BookCatalog.Functions.Tests/BookMutationsTests.cs::CreateAsync_InvalidFieldsRefusedWithoutPersisting", enforced: true}
