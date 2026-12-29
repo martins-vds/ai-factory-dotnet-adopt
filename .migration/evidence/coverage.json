@@ -1,0 +1,199 @@
+{
+ "schema": "afs-coverage-evidence/1",
+ "note": "Written by harness_coverage.py --keep: the first evidence seen for each side of each tool and workflow, kept so it outlives GitHub's recent-runs window (ADR-0027).",
+ "paths": {
+  "tool:afs-acceptance": {
+   "fail": "agent session: a18773ea-d032-402f-8322-32ce9261b4e6",
+   "pass": "agent session: a18773ea-d032-402f-8322-32ce9261b4e6"
+  },
+  "tool:afs-adopt": {
+   "pass": "agent session: a18773ea-d032-402f-8322-32ce9261b4e6"
+  },
+  "tool:afs-cost-hook": {
+   "pass": "agent session: a18773ea-d032-402f-8322-32ce9261b4e6"
+  },
+  "tool:afs-costs": {
+   "pass": "https://github.com/martins-vds/ai-factory-dotnet-adopt/actions/runs/52341296068"
+  },
+  "tool:afs-crap": {
+   "pass": "https://github.com/martins-vds/ai-factory-dotnet-adopt/actions/runs/52423084861"
+  },
+  "tool:afs-finish-check": {
+   "fail": "agent session: a18773ea-d032-402f-8322-32ce9261b4e6",
+   "pass": "agent session: a18773ea-d032-402f-8322-32ce9261b4e6"
+  },
+  "tool:afs-flaky": {
+   "pass": "https://github.com/martins-vds/ai-factory-dotnet-adopt/actions/runs/52319168822"
+  },
+  "tool:afs-gates": {
+   "fail": "agent session: 6f842197-92a6-4a18-85b4-77c01fe4af1b",
+   "pass": "agent session: a18773ea-d032-402f-8322-32ce9261b4e6"
+  },
+  "tool:afs-mutation": {
+   "fail": "journal: mutation_changed-0 (.migration/evidence/runs)",
+   "pass": "journal: mutation_full-0 (.migration/evidence/runs)"
+  },
+  "tool:afs-preflight": {
+   "fail": "agent session: a18773ea-d032-402f-8322-32ce9261b4e6",
+   "pass": "agent session: a18773ea-d032-402f-8322-32ce9261b4e6"
+  },
+  "tool:afs-quirk-open": {
+   "fail": "agent session: a18773ea-d032-402f-8322-32ce9261b4e6",
+   "pass": "agent session: a18773ea-d032-402f-8322-32ce9261b4e6"
+  },
+  "tool:afs-record": {
+   "pass": "journal: request-check (.migration/evidence/runs)"
+  },
+  "tool:afs-run": {
+   "fail": "agent session: a18773ea-d032-402f-8322-32ce9261b4e6",
+   "pass": "agent session: a18773ea-d032-402f-8322-32ce9261b4e6"
+  },
+  "tool:afs-services": {
+   "pass": "journal: services (.migration/evidence/runs)"
+  },
+  "tool:afs-session-setup": {
+   "pass": "https://github.com/martins-vds/ai-factory-dotnet-adopt/actions/runs/52238397917"
+  },
+  "tool:afs-source-copy": {
+   "pass": "agent session: 6f842197-92a6-4a18-85b4-77c01fe4af1b"
+  },
+  "tool:afs-spec": {
+   "fail": "journal: spec-check (.migration/evidence/runs)",
+   "pass": "journal: spec-rulings (.migration/evidence/runs)"
+  },
+  "tool:afs-test-health": {
+   "pass": "journal: test-health (.migration/evidence/runs)"
+  },
+  "tool:afs-understand": {
+   "pass": "journal: graph-target-working-tree (.migration/evidence/runs)"
+  },
+  "tool:afs-worktree": {
+   "pass": "agent session: a18773ea-d032-402f-8322-32ce9261b4e6"
+  },
+  "tool:align_domain.py": {
+   "pass": "https://github.com/martins-vds/ai-factory-dotnet-adopt/actions/runs/52238397917"
+  },
+  "tool:check_dispatch_paths.py": {
+   "pass": "https://github.com/martins-vds/ai-factory-dotnet-adopt/actions/runs/52423084861"
+  },
+  "tool:check_entry_points.py": {
+   "pass": "agent session: a18773ea-d032-402f-8322-32ce9261b4e6"
+  },
+  "tool:check_graph_fresh.py": {
+   "pass": "journal: graph-freshness (.migration/evidence/runs)"
+  },
+  "tool:check_inputs.py": {
+   "pass": "agent session: a18773ea-d032-402f-8322-32ce9261b4e6"
+  },
+  "tool:check_installed.py": {
+   "pass": "journal: harness-integrity (.migration/evidence/runs)"
+  },
+  "tool:check_plan.py": {
+   "pass": "agent session: a18773ea-d032-402f-8322-32ce9261b4e6"
+  },
+  "tool:check_pr_hygiene.py": {
+   "fail": "agent session: a18773ea-d032-402f-8322-32ce9261b4e6",
+   "pass": "agent session: a18773ea-d032-402f-8322-32ce9261b4e6"
+  },
+  "tool:check_recordings.py": {
+   "fail": "journal: recording-check (.migration/evidence/runs)",
+   "pass": "journal: recording-check (.migration/evidence/runs)"
+  },
+  "tool:check_return_contract.py": {
+   "fail": "agent session: a18773ea-d032-402f-8322-32ce9261b4e6",
+   "pass": "agent session: a18773ea-d032-402f-8322-32ce9261b4e6"
+  },
+  "tool:check_runtime.py": {
+   "pass": "journal: runtime (.migration/evidence/runs)"
+  },
+  "tool:check_signoff.py": {
+   "fail": "https://github.com/martins-vds/ai-factory-dotnet-adopt/actions/runs/52246648443",
+   "pass": "agent session: a18773ea-d032-402f-8322-32ce9261b4e6"
+  },
+  "tool:check_slice_returns.py": {
+   "fail": "https://github.com/martins-vds/ai-factory-dotnet-adopt/actions/runs/52249054233",
+   "pass": "https://github.com/martins-vds/ai-factory-dotnet-adopt/actions/runs/52404649165"
+  },
+  "tool:check_stack_base.py": {
+   "fail": "https://github.com/martins-vds/ai-factory-dotnet-adopt/actions/runs/52168952755",
+   "pass": "https://github.com/martins-vds/ai-factory-dotnet-adopt/actions/runs/52424869357"
+  },
+  "tool:check_verified_merge.py": {
+   "pass": "agent session: a18773ea-d032-402f-8322-32ce9261b4e6"
+  },
+  "tool:close_gap_issues.py": {
+   "pass": "https://github.com/martins-vds/ai-factory-dotnet-adopt/actions/runs/52424869357"
+  },
+  "tool:crap.py": {
+   "pass": "agent session: a18773ea-d032-402f-8322-32ce9261b4e6"
+  },
+  "tool:enrich_graph.py": {
+   "pass": "agent session: a18773ea-d032-402f-8322-32ce9261b4e6"
+  },
+  "tool:fog_rewalk.py": {
+   "pass": "https://github.com/martins-vds/ai-factory-dotnet-adopt/actions/runs/52404649165"
+  },
+  "tool:graph_gate.py": {
+   "pass": "journal: graph-source (.migration/evidence/runs)"
+  },
+  "tool:preserve_graph.py": {
+   "pass": "agent session: a18773ea-d032-402f-8322-32ce9261b4e6"
+  },
+  "tool:reconcile_epic.py": {
+   "fail": "agent session: a18773ea-d032-402f-8322-32ce9261b4e6",
+   "pass": "agent session: a18773ea-d032-402f-8322-32ce9261b4e6"
+  },
+  "tool:stack_refresh.py": {
+   "pass": "https://github.com/martins-vds/ai-factory-dotnet-adopt/actions/runs/52424869288"
+  },
+  "tool:ticket_guard.py": {
+   "fail": "agent session: a18773ea-d032-402f-8322-32ce9261b4e6",
+   "pass": "agent session: a18773ea-d032-402f-8322-32ce9261b4e6"
+  },
+  "tool:understand.py": {
+   "pass": "https://github.com/martins-vds/ai-factory-dotnet-adopt/actions/runs/52238397917"
+  },
+  "tool:validate.py": {
+   "fail": "agent session: a18773ea-d032-402f-8322-32ce9261b4e6",
+   "pass": "agent session: a18773ea-d032-402f-8322-32ce9261b4e6"
+  },
+  "workflow:afs-acceptance.yml": {
+   "failure": "https://github.com/martins-vds/ai-factory-dotnet-adopt/actions/runs/52235005214",
+   "success": "https://github.com/martins-vds/ai-factory-dotnet-adopt/actions/runs/52238397917"
+  },
+  "workflow:afs-costs.yml": {
+   "success": "https://github.com/martins-vds/ai-factory-dotnet-adopt/actions/runs/52115964296"
+  },
+  "workflow:afs-flaky.yml": {
+   "success": "https://github.com/martins-vds/ai-factory-dotnet-adopt/actions/runs/52319168822"
+  },
+  "workflow:afs-harness-check.yml": {
+   "failure": "https://github.com/martins-vds/ai-factory-dotnet-adopt/actions/runs/52250368188",
+   "success": "https://github.com/martins-vds/ai-factory-dotnet-adopt/actions/runs/52306946792"
+  },
+  "workflow:afs-map-fog.yml": {
+   "failure": "https://github.com/martins-vds/ai-factory-dotnet-adopt/actions/runs/52249054233",
+   "success": "https://github.com/martins-vds/ai-factory-dotnet-adopt/actions/runs/52306139598"
+  },
+  "workflow:afs-signoff.yml": {
+   "failure": "https://github.com/martins-vds/ai-factory-dotnet-adopt/actions/runs/52250368175",
+   "success": "https://github.com/martins-vds/ai-factory-dotnet-adopt/actions/runs/52306946818"
+  },
+  "workflow:afs-spec-mutation.yml": {
+   "success": "https://github.com/martins-vds/ai-factory-dotnet-adopt/actions/runs/52301409458"
+  },
+  "workflow:afs-stack-refresh.yml": {
+   "success": "https://github.com/martins-vds/ai-factory-dotnet-adopt/actions/runs/52306947033"
+  },
+  "workflow:afs-ticket-guard.yml": {
+   "success": "https://github.com/martins-vds/ai-factory-dotnet-adopt/actions/runs/52252351580"
+  },
+  "workflow:afs-understand.yml": {
+   "success": "https://github.com/martins-vds/ai-factory-dotnet-adopt/actions/runs/52221824301"
+  },
+  "workflow:copilot-setup-steps.yml": {
+   "failure": "https://github.com/martins-vds/ai-factory-dotnet-adopt/actions/runs/52212717176",
+   "success": "https://github.com/martins-vds/ai-factory-dotnet-adopt/actions/runs/52306946833"
+  }
+ }
+}
