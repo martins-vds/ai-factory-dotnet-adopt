@@ -28,6 +28,8 @@ The default agent command uses only options in GitHub's Copilot CLI command refe
 sandbox for this session only), `--agent=AGENT` (a custom agent), `--allow-all-tools` (required for non-interactive
 mode), `--no-ask-user` (no pausing for input), `--log-dir` and `-p`. `{agent}` is the ticket's declared role, which
 must exist as `.github/agents/<role>.agent.md` in the clone; `{log_dir}` is the session's own log folder.
+The worker adds `--add-dir=<session folder>` to a `copilot` command that allows no paths, and runs it with
+`COPILOT_ALLOW_ALL=true` so the CLI trusts the folder and runs the target's hooks (M7 adopt#83, #97).
 
 A ticket is an open issue labelled `afs:worker:local` without `afs:claimed`, `afs:delivered` or `afs:handoff`.
 The claim and the lease are labels: `afs:claimed` and `afs:lease:<worker-id>:<YYYYMMDDTHHMMZ>`. Among the lease
@@ -202,6 +204,16 @@ class GitHub:
             return True
         except RuntimeError:
             return False
+
+    def branch_sha(self, repo, branch):
+        try:
+            return (self.gh(f"repos/{repo}/branches/{urllib.parse.quote(branch, safe='')}") or {})["commit"]["sha"]
+        except (RuntimeError, KeyError, TypeError):
+            return None
+
+    def changed_files(self, repo, a, b):
+        doc = self.gh(f"repos/{repo}/compare/{a}...{b}") or {}
+        return [f.get("filename") for f in doc.get("files") or []]
 
     def open_pull(self, repo, branch, base, title, body):
         return self.gh(f"repos/{repo}/pulls", "POST", {"head": branch, "base": base, "title": title, "body": body})
@@ -590,7 +602,9 @@ def run_session(record_path):
         ws.parent.mkdir(parents=True, exist_ok=True)
         subprocess.run(rec["clone"], check=True)
         subprocess.run(["git", "-C", str(ws), "checkout", "-q", rec["base"]], check=True)
-        subprocess.run(["git", "-C", str(ws), "checkout", "-q", "-b", rec["branch"]], check=True)
+        if rec["branch"] != rec["base"]:
+            # a continuation (base is the ticket's own branch) works on it as it is; `-b` would fail
+            subprocess.run(["git", "-C", str(ws), "checkout", "-q", "-b", rec["branch"]], check=True)
     except (OSError, subprocess.CalledProcessError) as e:
         return result(f"setup failed: {e}")
     if not rec.get("role") and rec.get("ticket"):
@@ -616,15 +630,23 @@ def run_session(record_path):
             return result(f"session setup failed (afs-session-setup; see {logs / 'session.log'})")
         env = session_env(os.environ, setup["env"], setup["path"])
         # what the session's own checks compare against (ADR-0096): afs-preflight, afs-gates, the finish check
-        env.update({k: v for k, v in (("AFS_BASE_REF", f"origin/{rec['base']}" if rec.get("base") else ""),
+        env.update({k: v for k, v in (("AFS_BASE_REF", f"origin/{rec.get('pr_base') or rec['base']}" if rec.get("base") else ""),
                                       ("AFS_TICKET", rec.get("ticket") or ""), ("AFS_ROLE", rec.get("role") or ""),
                                       ("AFS_SESSION_TOKEN", rec.get("session_token") or ""),
                                       ("AFS_LOCAL_SERVICES", setup.get("services", "")))
                     if v})
+        # trust the session folder, or the CLI skips the target's hooks (finish check, cost, rtk) without a word
+        # outside its stderr (M7 #97). --allow-all-tools is already given, so this widens no tool permission.
+        env.setdefault("COPILOT_ALLOW_ALL", "true")
+        started = time.time()
         r = subprocess.run(rec["command"], cwd=ws, env=env)
     finally:
         subprocess.run(setup["down"], cwd=ws)
     add_copilot_summary(ws, logs / "session.log")
+    if (ws / ".github/hooks").is_dir() and not hooks_ran(ws, started):
+        print("::error::afs-worker session: the target's hooks wrote no finish-check or cost record: the CLI "
+              "skipped .github/hooks (an untrusted folder?), so this session ran without the finish check",
+              flush=True)
     finish = commit_session_records(ws, rec["branch"], rec["ticket"])
     print(f"afs-worker session: {finish}", flush=True)
     print(f"afs-worker session: {push_cost_records(ws)}", flush=True)
@@ -714,6 +736,9 @@ def session_env(base, env_file, path_file):
 
 
 COST_RECORD = re.compile(r"\.migration/costs/[A-Za-z0-9._-]+\.json")
+# the hooks' per-session records a worker session commits: its cost and its finish-check (M7 adopt#83: only the
+# cost reached the PR, so the finish-check the cloud's agent PRs carry was missing)
+SESSION_RECORD = re.compile(r"\.migration/(?:costs|evidence/finish-check)/[A-Za-z0-9._-]+\.json")
 
 
 SUMMARY_CREDITS = re.compile(r"^\s*AI Credits\s+([\d.,]+)\s*(?:\(([^)]*)\))?", re.M)
@@ -778,11 +803,13 @@ def add_copilot_summary(ws, log):
 def commit_session_records(ws, branch, ticket):
     """The session's own last step, as Copilot's final commit is in the cloud: the cost hook writes
     .migration/costs/<session>.json at sessionEnd, after the agent pushed, so the session commits those records
-    (and nothing else) to its branch and pushes them. The PR check fails an agent PR without one (ADR-0082)."""
+    and its .migration/evidence/finish-check/<session>.json (and nothing else) to its branch and pushes them.
+    The PR check fails an agent PR without one (ADR-0082)."""
     def git(*args, check=True):
         return subprocess.run(["git", "-C", str(ws), *args], capture_output=True, text=True, check=check)
-    status = git("status", "--porcelain", "--untracked-files=all", "--", ".migration/costs").stdout
-    files = [line[3:].strip() for line in status.splitlines() if COST_RECORD.fullmatch(line[3:].strip())]
+    status = git("status", "--porcelain", "--untracked-files=all", "--", ".migration/costs",
+                 ".migration/evidence/finish-check").stdout
+    files = [line[3:].strip() for line in status.splitlines() if SESSION_RECORD.fullmatch(line[3:].strip())]
     if not files:
         return "no session record to commit"
     if git("ls-remote", "--exit-code", "origin", f"refs/heads/{branch}", check=False).returncode:
@@ -857,6 +884,27 @@ def copilot_session_log(workspace, since, home=None):
         if ws in head and (best is None or mtime > best[0]):
             best = (mtime, log)
     return best[1] if best else None
+
+
+def with_session_dir(command, ws):
+    """Copilot CLI's command with the session folder allowed (`--add-dir`), unless the command already allows
+    paths. In a folder outside `trustedFolders` the CLI judges any shell word starting with `/` a path to approve,
+    and with --no-ask-user nobody can (M7 adopt#83: awk's `/^sha:/{print $2}` was "denied, no one to approve")."""
+    if not command or pathlib.Path(command[0]).name not in ("copilot", "copilot.exe"):
+        return command
+    if any(c == "--allow-all-paths" or c == "--add-dir" or c.startswith("--add-dir=") for c in command):
+        return command
+    return [command[0], f"--add-dir={ws}", *command[1:]]
+
+
+def hooks_ran(ws, since):
+    """Whether the target's session hooks wrote anything (the finish check's or the cost hook's record) since the
+    session started. In an untrusted folder the CLI skips `.github/hooks` and says so only on its stderr (M7 #97)."""
+    for sub in OWN_RECORDS:
+        d = pathlib.Path(ws) / sub
+        if d.is_dir() and any(f.stat().st_mtime >= since for f in d.glob("*.json")):
+            return True
+    return False
 
 
 def record_stopped_session(rec):
@@ -1003,14 +1051,34 @@ class Worker:
             problems.append("the worker's lease label was removed during the session")
         if foreign:
             problems.append("other lease labels appeared during the session: " + ", ".join(foreign))
-        pulls = session_pulls(self.t.pulls_for(repo, branch), rec.get("launched_at"))
+        if outcome.startswith(("setup failed", "session setup failed")):
+            # WSL, adopt#83: a session that never ran was judged as one that pushed (the branch was already there)
+            problems.append(f"the session never started: {outcome}")
+            self.release(repo, number, lease, HANDOFF, problems, [])
+            self.records.drop(rec)
+            self.log(f"{repo}#{number}: {ticket} {HANDOFF}")
+            return HANDOFF, problems
+        continuation = branch == base
+        pr_base = rec.get("pr_base") or base
+        handoff_path = f".migration/handoffs/{ticket}.md"
+        if continuation:
+            # the branch's open PR is this session's, whatever its age; "pushed" means a new head
+            pulls = [p for p in self.t.pulls_for(repo, branch) if p.get("state", "open") == "open"]
+            head = self.t.branch_sha(repo, branch)
+            pushed = bool(head) and head != rec.get("start_sha")
+            handoff = pushed and (not rec.get("start_sha") or
+                                  handoff_path in self.t.changed_files(repo, rec["start_sha"], head))
+        else:
+            pulls = session_pulls(self.t.pulls_for(repo, branch), rec.get("launched_at"))
+            pushed = self.t.branch_exists(repo, branch)
+            handoff = pushed and self.t.file_on_branch(repo, handoff_path, branch)
         if len(pulls) > 1:
             problems.append(f"the session opened {len(pulls)} PRs for {branch}")
-        pushed = self.t.branch_exists(repo, branch)
-        handoff = pushed and self.t.file_on_branch(repo, f".migration/handoffs/{ticket}.md", branch)
+        if continuation and not pushed:
+            problems.append(f"the session pushed nothing new to `{branch}` ({outcome})")
         if not pulls and pushed:
             try:
-                pr = self.t.open_pull(repo, branch, base, f"{ticket}: local session",
+                pr = self.t.open_pull(repo, branch, pr_base, f"{ticket}: local session",
                                       f"Ticket #{number} (`{ticket}`), worked locally by `{self.me}` (ADR-0080). "
                                       f"The session pushed `{branch}` but opened no PR; the worker opened it.")
                 self.log(f"{repo}#{number}: opened PR #{pr['number']} for the session")
@@ -1106,11 +1174,24 @@ class Worker:
         ws = root / rec["repo"].replace("/", "__") / name
         logs = root / "logs" / name
         logs.mkdir(parents=True, exist_ok=True)
-        prompt = (f"{rec.get('body') or ''}\n\nWork on branch `{rec['branch']}` (base `{rec['base']}`). When done, "
-                  f"push `{rec['branch']}` and open a PR against `{rec['base']}` that names issue #{rec['number']}. "
-                  "Never change issue labels.")
+        if rec["branch"] == rec["base"]:
+            # a continuation of an earlier session (WSL, adopt#83): the branch and its open PR already exist
+            rec["start_sha"] = self.t.branch_sha(rec["repo"], rec["branch"])
+            open_prs = [p for p in self.t.pulls_for(rec["repo"], rec["branch"]) if p.get("state", "open") == "open"]
+            rec["pr_base"] = ((open_prs[0].get("base") or {}).get("ref") if open_prs and
+                              isinstance(open_prs[0].get("base"), dict) else None) or self.t.default_branch(rec["repo"])
+            pr = f"its PR #{open_prs[0]['number']} is already open" if open_prs else "open a PR"
+            then = "" if open_prs else f" and open a PR that names issue #{rec['number']}"
+            prompt = (f"{rec.get('body') or ''}\n\nThis continues earlier work on branch `{rec['branch']}`; {pr} "
+                      f"against `{rec['pr_base']}`. Commit on `{rec['branch']}` and push it{then}. "
+                      "Never change issue labels.")
+        else:
+            prompt = (f"{rec.get('body') or ''}\n\nWork on branch `{rec['branch']}` (base `{rec['base']}`). When done, "
+                      f"push `{rec['branch']}` and open a PR against `{rec['base']}` that names issue #{rec['number']}. "
+                      "Never change issue labels.")
         command = [part.replace("{agent}", rec.get("role") or "").replace("{log_dir}", str(logs))
-                   .replace("{prompt}", prompt) for part in self.cfg["agent_command"]]
+                   .replace("{workspace}", str(ws)).replace("{prompt}", prompt) for part in self.cfg["agent_command"]]
+        command = with_session_dir(command, ws)
         if self.cfg["sandbox"] == "sbx":
             command = ["sbx", "run", "--workspace", str(ws), "--"] + command
         elif self.cfg["sandbox"] in UNSANDBOXED:
