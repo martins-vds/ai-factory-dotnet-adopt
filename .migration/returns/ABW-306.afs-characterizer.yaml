@@ -1,0 +1,13 @@
+role: afs-characterizer
+ticket: ABW-306
+issue: martins-vds/ai-factory-dotnet-adopt#77
+pr: martins-vds/ai-factory-dotnet-adopt#80
+tier_used: null
+tier_a_skipped: "Setup input check reported three ticket-cited paths missing; characterization was not started."
+suite: null
+predicted_vs_observed: null
+ledger_updated: []
+quirk_tickets: []
+review_only_requests: []
+spec: null
+handoff: .migration/handoffs/ABW-306.md
