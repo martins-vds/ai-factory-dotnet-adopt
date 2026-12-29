@@ -48,6 +48,7 @@ rules:
   - {id: published-year-range, rule: "Published year is optional and, when present, is from 1800 through 2100.", source: "shared-legacy-app/src/BookCatalog.Web/Models/Book.cs:21-23"}
   - {id: optional-fields, kind: interface, rule: "Omitted or null ISBN and published year are represented as null in the JSON API (#45).", source: "martins-vds/ai-factory-dotnet-adopt#45"}
   - {id: invalid-json, kind: interface, rule: "Malformed or missing JSON returns a 400 problem response.", source: "martins-vds/ai-factory-dotnet-adopt#21"}
+  - {id: wrong-type-field, kind: interface, rule: "A wrongly typed field in well-formed JSON returns 400 application/problem+json with errors keyed by the camelCase field and the legacy model-binding message.", source: "martins-vds/ai-factory-dotnet-adopt#39"}
   - id: function-key-authorization
     kind: interface
     rule: "The function endpoint is configured for function-key authorization."
