@@ -1,7 +1,7 @@
 role: afs-planner
 ticket: "9"
 issue: martins-vds/ai-factory-dotnet-adopt#9
-pr: martins-vds/ai-factory-dotnet-adopt#78
+pr: null
 plan: .migration/plan/
 slices:
   - name: adopt-book-reads
@@ -10,7 +10,7 @@ slices:
     blocked_by: []
   - name: adopt-book-writes
     anchor: "POST /Books/Create, POST /Books/Edit and POST /Books/Delete/{id}"
-    tickets: 5
+    tickets: 6
     blocked_by: [adopt-book-reads]
 design_tickets: []
 data_slices: []
