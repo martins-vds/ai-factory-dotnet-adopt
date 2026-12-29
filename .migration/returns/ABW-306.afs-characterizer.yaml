@@ -1,13 +1,17 @@
 role: afs-characterizer
 ticket: ABW-306
-issue: martins-vds/ai-factory-dotnet-adopt#84
-pr: martins-vds/ai-factory-dotnet-adopt#85
-tier_used: null
-tier_a_skipped: "The requested validation title differs from the observed target response; the ticket does not permit the target fix or ledger rule changes."
-suite: null
-predicted_vs_observed: null
+issue: martins-vds/ai-factory-dotnet-adopt#89
+pr: martins-vds/ai-factory-dotnet-adopt#90
+tier_used: {A: 2, B: 0, C: 0}
+suite:
+  path: .migration/spec/adopt-book-writes/
+  cases: 25
+  passing: 25
+  run_log: .migration/evidence/runs/ABW-306.md
+predicted_vs_observed: {match: 0, differs: 0}
 ledger_updated: []
 quirk_tickets: []
 review_only_requests: []
 spec: null
 handoff: .migration/handoffs/ABW-306.md
+notes: "Continuation 2 accepts #89's served-title ruling. Existing tier-A evidence and the unchanged 25-case write spec remain the baseline; no new legacy observations or spec cases were made. Blocked only on the prior handoff's unresolved ledger-rule scope: #39 makes wrong-type JSON a field validation failure, but neither ledger entry has the required binding rule, especially for isActive. No source or target changes; no attempt to kill the equivalent exception-message mutant."
