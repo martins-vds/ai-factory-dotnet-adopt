@@ -75,6 +75,7 @@ cases:
         status: 400
         headers: {Content-Type: application/problem+json}
         json:
+          title: One or more validation errors occurred.
           errors:
             publishedYear: ["The value '' is not valid for Published Year."]
   - title: Empty required fields return validation problem details
@@ -88,7 +89,9 @@ cases:
         json: {title: "", author: ""}
     then:
       status: 400
+      headers: {Content-Type: application/problem+json}
       json:
+        title: One or more validation errors occurred.
         errors:
           title: ["The Title field is required."]
           author: ["The Author field is required."]
@@ -139,7 +142,9 @@ cases:
           publishedYear: 1799
     then:
       status: 400
+      headers: {Content-Type: application/problem+json}
       json:
+        title: One or more validation errors occurred.
         errors:
           title: ["The field Title must be a string with a maximum length of 200."]
           author: ["The field Author must be a string with a maximum length of 100."]
@@ -156,7 +161,9 @@ cases:
         json: {title: Upper year overflow, author: Author, publishedYear: 2101}
     then:
       status: 400
+      headers: {Content-Type: application/problem+json}
       json:
+        title: One or more validation errors occurred.
         errors:
           publishedYear: ["The field Published Year must be between 1800 and 2100."]
   - title: A nonnumeric year returns the recorded field validation message
@@ -170,9 +177,67 @@ cases:
         json: {title: Nonnumeric year, author: Author, publishedYear: not-a-year}
     then:
       status: 400
+      headers: {Content-Type: application/problem+json}
       json:
+        title: One or more validation errors occurred.
         errors:
           publishedYear: ["The value 'not-a-year' is not valid for Published Year."]
+  - title: A wrongly typed title returns a field validation problem
+    rule: wrong-type-field
+    ruling: martins-vds/ai-factory-dotnet-adopt#39
+    when:
+      http:
+        method: POST
+        path: /api/books
+        json: {title: 123, author: Author}
+    then:
+      status: 400
+      headers: {Content-Type: application/problem+json}
+      json:
+        title: One or more validation errors occurred.
+        errors: {title: ["The value '123' is not valid for Title."]}
+  - title: A wrongly typed author returns a field validation problem
+    rule: wrong-type-field
+    ruling: martins-vds/ai-factory-dotnet-adopt#39
+    when:
+      http:
+        method: POST
+        path: /api/books
+        json: {title: Book, author: 123}
+    then:
+      status: 400
+      headers: {Content-Type: application/problem+json}
+      json:
+        title: One or more validation errors occurred.
+        errors: {author: ["The value '123' is not valid for Author."]}
+  - title: A wrongly typed ISBN returns a field validation problem
+    rule: wrong-type-field
+    ruling: martins-vds/ai-factory-dotnet-adopt#39
+    when:
+      http:
+        method: POST
+        path: /api/books
+        json: {title: Book, author: Author, isbn: 123}
+    then:
+      status: 400
+      headers: {Content-Type: application/problem+json}
+      json:
+        title: One or more validation errors occurred.
+        errors: {isbn: ["The value '123' is not valid for ISBN."]}
+  - title: A wrongly typed active flag returns a field validation problem
+    rule: wrong-type-field
+    ruling: martins-vds/ai-factory-dotnet-adopt#39
+    when:
+      http:
+        method: POST
+        path: /api/books
+        json: {title: Book, author: Author, isActive: not-a-boolean}
+    then:
+      status: 400
+      headers: {Content-Type: application/problem+json}
+      json:
+        title: One or more validation errors occurred.
+        errors: {isActive: ["The value 'not-a-boolean' is not valid for Active."]}
   - title: Malformed JSON receives a bad-request problem
     rule: invalid-json
     ruling: martins-vds/ai-factory-dotnet-adopt#21
@@ -184,4 +249,5 @@ cases:
         headers: {Content-Type: application/json}
     then:
       status: 400
+      headers: {Content-Type: application/problem+json}
       json: {title: Invalid JSON request body.}

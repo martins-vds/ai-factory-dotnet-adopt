@@ -1,0 +1,20 @@
+role: afs-characterizer
+ticket: ABW-306
+issue: martins-vds/ai-factory-dotnet-adopt#91
+pr: martins-vds/ai-factory-dotnet-adopt#92
+tier_used: {A: 2, B: 0, C: 0}
+suite:
+  path: .migration/spec/adopt-book-writes/
+  cases: 33
+  passing: 33
+  run_log: .migration/evidence/runs/ABW-306.md
+predicted_vs_observed: {match: 0, differs: 0}
+ledger_updated: [book.create, book.update]
+quirk_tickets: []
+review_only_requests: []
+spec:
+  files: [.migration/spec/adopt-book-writes/book.create.yaml, .migration/spec/adopt-book-writes/book.update.yaml]
+  cases: 30
+  rules_proved: 23
+handoff: .migration/handoffs/ABW-306.md
+notes: "The eight wrong-type cases apply ruling #39 and passed against the adopted API; they are not new legacy observations. Validation titles follow #89. The required CI ruling gate is blocked because #39 has the ruling in its body but no ruling comment. The exception-message mutant is equivalent, and no source or target code changed."

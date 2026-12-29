@@ -102,6 +102,7 @@ cases:
       status: 400
       headers: {Content-Type: application/problem+json}
       json:
+        title: One or more validation errors occurred.
         errors:
           publishedYear: ["The value '' is not valid for Published Year."]
   - title: A missing id returns not found for a valid update
@@ -133,7 +134,9 @@ cases:
         json: {title: "", author: "", isbn: "12345678901234", publishedYear: 1799}
     then:
       status: 400
+      headers: {Content-Type: application/problem+json}
       json:
+        title: One or more validation errors occurred.
         errors:
           title: ["The Title field is required."]
           author: ["The Author field is required."]
@@ -150,9 +153,91 @@ cases:
         json: {title: "", author: Author}
     then:
       status: 400
+      headers: {Content-Type: application/problem+json}
       json:
+        title: One or more validation errors occurred.
         errors:
           title: ["The Title field is required."]
+  - title: A wrongly typed title returns a field validation problem
+    rule: wrong-type-field
+    ruling: martins-vds/ai-factory-dotnet-adopt#39
+    given:
+      requests:
+        - method: POST
+          path: /api/books
+          json: {title: Existing book, author: Author}
+          capture: {id: id}
+    when:
+      http:
+        method: PUT
+        path: /api/books/${id}
+        json: {title: 123, author: Author}
+    then:
+      status: 400
+      headers: {Content-Type: application/problem+json}
+      json:
+        title: One or more validation errors occurred.
+        errors: {title: ["The value '123' is not valid for Title."]}
+  - title: A wrongly typed author returns a field validation problem
+    rule: wrong-type-field
+    ruling: martins-vds/ai-factory-dotnet-adopt#39
+    given:
+      requests:
+        - method: POST
+          path: /api/books
+          json: {title: Existing book, author: Author}
+          capture: {id: id}
+    when:
+      http:
+        method: PUT
+        path: /api/books/${id}
+        json: {title: Book, author: 123}
+    then:
+      status: 400
+      headers: {Content-Type: application/problem+json}
+      json:
+        title: One or more validation errors occurred.
+        errors: {author: ["The value '123' is not valid for Author."]}
+  - title: A wrongly typed ISBN returns a field validation problem
+    rule: wrong-type-field
+    ruling: martins-vds/ai-factory-dotnet-adopt#39
+    given:
+      requests:
+        - method: POST
+          path: /api/books
+          json: {title: Existing book, author: Author}
+          capture: {id: id}
+    when:
+      http:
+        method: PUT
+        path: /api/books/${id}
+        json: {title: Book, author: Author, isbn: 123}
+    then:
+      status: 400
+      headers: {Content-Type: application/problem+json}
+      json:
+        title: One or more validation errors occurred.
+        errors: {isbn: ["The value '123' is not valid for ISBN."]}
+  - title: A wrongly typed active flag returns a field validation problem
+    rule: wrong-type-field
+    ruling: martins-vds/ai-factory-dotnet-adopt#39
+    given:
+      requests:
+        - method: POST
+          path: /api/books
+          json: {title: Existing book, author: Author}
+          capture: {id: id}
+    when:
+      http:
+        method: PUT
+        path: /api/books/${id}
+        json: {title: Book, author: Author, isActive: not-a-boolean}
+    then:
+      status: 400
+      headers: {Content-Type: application/problem+json}
+      json:
+        title: One or more validation errors occurred.
+        errors: {isActive: ["The value 'not-a-boolean' is not valid for Active."]}
   - title: The recorded edited book can be read with its updated values and original creation time
     rule: [editable-fields, preserve-server-fields]
     oracle: .migration/characterization/adopt-book-writes.json
@@ -206,4 +291,5 @@ cases:
         headers: {Content-Type: application/json}
     then:
       status: 400
+      headers: {Content-Type: application/problem+json}
       json: {title: Invalid JSON request body.}
