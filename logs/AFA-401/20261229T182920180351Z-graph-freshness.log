@@ -1,0 +1,2 @@
+AFS-TOOL check_graph_fresh.py exit=0
+graphs OK: fresh = .migration/graphs/source/full, /home/runner/work/ai-factory-dotnet-adopt/ai-factory-dotnet-adopt/.migration/runs/acceptance-52585156152-1/graph/target/full
