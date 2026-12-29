@@ -1,17 +1,19 @@
 role: afs-characterizer
 ticket: ABW-306
-issue: martins-vds/ai-factory-dotnet-adopt#89
-pr: martins-vds/ai-factory-dotnet-adopt#90
+issue: martins-vds/ai-factory-dotnet-adopt#91
+pr: martins-vds/ai-factory-dotnet-adopt#92
 tier_used: {A: 2, B: 0, C: 0}
 suite:
   path: .migration/spec/adopt-book-writes/
-  cases: 25
-  passing: 25
+  cases: 33
+  passing: 33
   run_log: .migration/evidence/runs/ABW-306.md
 predicted_vs_observed: {match: 0, differs: 0}
-ledger_updated: []
+ledger_updated: [book.create, book.update]
 quirk_tickets: []
 review_only_requests: []
-spec: null
-handoff: .migration/handoffs/ABW-306.md
-notes: "Continuation 2 accepts #89's served-title ruling. Existing tier-A evidence and the unchanged 25-case write spec remain the baseline; no new legacy observations or spec cases were made. Blocked only on the prior handoff's unresolved ledger-rule scope: #39 makes wrong-type JSON a field validation failure, but neither ledger entry has the required binding rule, especially for isActive. No source or target changes; no attempt to kill the equivalent exception-message mutant."
+spec:
+  files: [.migration/spec/adopt-book-writes/book.create.yaml, .migration/spec/adopt-book-writes/book.update.yaml]
+  cases: 30
+  rules_proved: 23
+notes: "The eight wrong-type cases apply ruling #39 and passed against the adopted API; they are not new legacy observations. Validation titles follow the served-title ruling in #89. The exception-message mutant is equivalent, and no source or target code changed."
