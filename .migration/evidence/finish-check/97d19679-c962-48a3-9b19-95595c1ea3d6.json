@@ -1,0 +1,43 @@
+[
+  {
+    "at": "2026-12-29T18:49:08Z",
+    "python": "/tmp/claude-1000/s/731775366831/scratchpad/runner-adopt/_work/_temp/afs-work/martins-vds__ai-factory-dotnet-adopt/AFA-401-20261229T184256/.afs-local/venv/bin/python3",
+    "payload_keys": [
+      "cwd",
+      "sessionId",
+      "stopReason",
+      "stop_hook_active",
+      "timestamp",
+      "transcriptPath"
+    ],
+    "prompt_chars": 3361,
+    "prompt_from": "transcript",
+    "scope_lines": [
+      ".migration/evidence/final/report.md"
+    ],
+    "enabled": true,
+    "ticket": "AFA-401",
+    "role": "afs-auditor",
+    "changed": [
+      ".migration/costs/c8584371-7150-4e5d-b9f2-7f3059f621bd.json",
+      ".migration/evidence/acceptance-runs/52585156152-1.json",
+      ".migration/evidence/final/report.md",
+      ".migration/evidence/runs/AFA-401.md",
+      ".migration/handoffs/AFA-401.md",
+      ".migration/returns/AFA-401.afs-auditor.yaml"
+    ],
+    "snapshot_tests": "ok",
+    "test_health": {
+      "block": false,
+      "findings": []
+    },
+    "findings": [],
+    "blocks_before": 0,
+    "decision": "allow",
+    "why": "clean",
+    "owned": {
+      ".migration/handoffs/AFA-401.md": "7728ea95058528f991130e97156476e079cee318",
+      ".migration/returns/AFA-401.afs-auditor.yaml": "7d834fc358f25476bb2eed658006378b9ac8fee0"
+    }
+  }
+]
