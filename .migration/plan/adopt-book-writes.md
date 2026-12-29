@@ -22,6 +22,11 @@ planned here.
    independently review the evidence and spec; strengthen scoped tests if needed.
 4. **ABW-304 — Accept adopted writes** (blocked by ABW-303): run slice acceptance including graph
    ownership, full mutation, independent capability coverage and human sign-off.
+5. **ABW-306 — Tighten adopted writes ProblemDetails spec** (blocked by ABW-301; unblock ABW-302):
+   add customer spec cases for the wrongly typed `title`, `author`, `isbn` and `isActive` fields on
+   create and update, the `Book validation failed.` ProblemDetails title, and
+   `application/problem+json` on create and edit/delete refusals. This closes
+   martins-vds/ai-factory-dotnet-adopt#71.
 
 ## Boundaries and decisions
 
