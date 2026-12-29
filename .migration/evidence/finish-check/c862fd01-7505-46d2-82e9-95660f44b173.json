@@ -35,5 +35,45 @@
     "blocks_before": 0,
     "decision": "block",
     "why": "block 1 of 2"
+  },
+  {
+    "at": "2026-12-29T21:30:03Z",
+    "python": "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python3",
+    "payload_keys": [
+      "cwd",
+      "sessionId",
+      "stopReason",
+      "stop_hook_active",
+      "timestamp",
+      "transcriptPath"
+    ],
+    "prompt_chars": 8931,
+    "prompt_from": "transcript",
+    "scope_lines": [
+      "tests/BookCatalog.Functions.Tests/BookMutationsTests.cs",
+      "tests/BookCatalog.Functions.Tests/SqlTestDatabase.cs"
+    ],
+    "enabled": true,
+    "ticket": "FLK-094",
+    "role": "afs-migrator",
+    "changed": [
+      ".migration/costs/c862fd01-7505-46d2-82e9-95660f44b173.json",
+      ".migration/evidence/runs/FLK-094.md",
+      ".migration/handoffs/FLK-094.md",
+      ".migration/returns/FLK-094.afs-migrator.yaml"
+    ],
+    "snapshot_tests": "ok",
+    "test_health": {
+      "block": false,
+      "findings": []
+    },
+    "findings": [],
+    "blocks_before": 1,
+    "decision": "allow",
+    "why": "clean",
+    "owned": {
+      ".migration/handoffs/FLK-094.md": "70b75eb3b7ae904f46f7e14197f6318649bedecc",
+      ".migration/returns/FLK-094.afs-migrator.yaml": "8fa0a0da4c044be1a9d618acca45374eae4ba30c"
+    }
   }
 ]
