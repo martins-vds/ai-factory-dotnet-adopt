@@ -1,0 +1,14 @@
+[
+  {
+    "at": "2026-12-29T03:55:05Z",
+    "ticket": "9",
+    "role": "afs-planner",
+    "decision": "pass",
+    "why": "clean (by hand)",
+    "owned": {
+      ".migration/plan/adopt-book-writes.md": "fd46006609dc809dc7e43ba1aa8eaf38ed790407",
+      ".migration/plan/adopt-book-writes.tickets.yaml": "08eda138c8e9cecb67d8967c23824d39bbd5e4a3",
+      ".migration/returns/9.afs-planner.yaml": "79ddf8bc15b0855af9e1eded07e0df1b0cea4336"
+    }
+  }
+]
