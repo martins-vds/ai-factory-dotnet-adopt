@@ -66,6 +66,13 @@ tickets:
       - .migration/spec/adopt-book-writes/book.create.yaml
       - .migration/spec/adopt-book-writes/book.update.yaml
     blocked_by: [ABW-301]
+  - id: AFA-401
+    title: Final bidirectional API migration audit
+    role: afs-auditor
+    specialty: null
+    files:
+      - .migration/evidence/final/report.md
+    blocked_by: [ABR-304, ABW-304, ABW-306]
 cross_slice:
   - file: src/BookCatalog.Functions/Book.cs
     slices: [adopt-book-reads, adopt-book-writes]
