@@ -22,6 +22,7 @@ planned here.
    independently review the evidence and spec; strengthen scoped tests if needed.
 4. **ABW-304 — Accept adopted writes** (blocked by ABW-303): run slice acceptance including graph
    ownership, full mutation, independent capability coverage and human sign-off.
+
 ## Boundaries and decisions
 
 - The human ruled **Fix** on martins-vds/ai-factory-dotnet-adopt#6: DELETE of a missing book is
