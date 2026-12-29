@@ -1,0 +1,41 @@
+[
+  {
+    "at": "2026-12-29T14:27:22Z",
+    "python": "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python3",
+    "payload_keys": [
+      "agentId",
+      "agentType",
+      "cwd",
+      "parentAgentId",
+      "sessionId",
+      "stopReason",
+      "stop_hook_active",
+      "timestamp",
+      "transcriptPath"
+    ],
+    "prompt_chars": 6775,
+    "prompt_from": "transcript",
+    "scope_lines": [
+      ".migration/spec/adopt-book-writes/book.create.yaml",
+      ".migration/spec/adopt-book-writes/book.update.yaml"
+    ],
+    "enabled": true,
+    "ticket": "ABW-306",
+    "role": "afs-characterizer",
+    "changed": [
+      ".migration/evidence/runs/ABW-306.md"
+    ],
+    "snapshot_tests": "ok",
+    "test_health": {
+      "block": false,
+      "findings": []
+    },
+    "findings": [
+      "[mechanical] `.migration/returns/ABW-306.afs-characterizer.yaml` exists but this branch didn't update it. Update it with this session's gates and PR, and commit it.",
+      "[stuck] Your return reports a handoff (`.migration/handoffs/ABW-306.md`) but this branch didn't commit it. Write the `## Handoff` section with afs-handoff and commit `.migration/handoffs/ABW-306.md`."
+    ],
+    "blocks_before": 0,
+    "decision": "block",
+    "why": "block 1 of 2"
+  }
+]
