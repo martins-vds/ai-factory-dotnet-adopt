@@ -1,7 +1,7 @@
 role: afs-auditor
 ticket: AFA-401
 issue: martins-vds/ai-factory-dotnet-adopt#83
-pr: null
+pr: martins-vds/ai-factory-dotnet-adopt#97
 handoff: .migration/handoffs/AFA-401.md
 scope: final
 report: null
