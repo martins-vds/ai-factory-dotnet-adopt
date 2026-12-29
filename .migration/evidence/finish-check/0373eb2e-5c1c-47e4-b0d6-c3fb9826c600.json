@@ -1,0 +1,36 @@
+[
+  {
+    "at": "2026-12-29T03:43:34Z",
+    "python": "/home/vinima/repos/ai-factory-dotnet-adopt/.afs-local/venv/bin/python3",
+    "payload_keys": [
+      "cwd",
+      "sessionId",
+      "stopReason",
+      "stop_hook_active",
+      "timestamp",
+      "transcriptPath"
+    ],
+    "prompt_chars": 894,
+    "prompt_from": "transcript",
+    "scope_lines": [],
+    "decision": "allow",
+    "why": "the local orchestrator session: no ticket of its own to check"
+  },
+  {
+    "at": "2026-12-29T04:06:14Z",
+    "python": "/home/vinima/repos/ai-factory-dotnet-adopt/.afs-local/venv/bin/python3",
+    "payload_keys": [
+      "cwd",
+      "sessionId",
+      "stopReason",
+      "stop_hook_active",
+      "timestamp",
+      "transcriptPath"
+    ],
+    "prompt_chars": 3726,
+    "prompt_from": "transcript",
+    "scope_lines": [],
+    "decision": "allow",
+    "why": "the local orchestrator session: no ticket of its own to check"
+  }
+]

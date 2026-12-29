@@ -1,0 +1,1044 @@
+{
+  "activity": [
+    {
+      "at": "2026-12-29T03:41:31.790Z",
+      "tool": "skill"
+    },
+    {
+      "at": "2026-12-29T03:41:33.671Z",
+      "tool": "skill"
+    },
+    {
+      "at": "2026-12-29T03:41:38.035Z",
+      "detail": "rtk bash -lc 'test -d .source && git -C .source rev-parse HEAD; awk '\\''/^sha:/{print $2}'\\'' .migration/source.lock; to\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-29T03:41:48.880Z",
+      "tool": "skill"
+    },
+    {
+      "at": "2026-12-29T03:41:48.880Z",
+      "detail": "rtk gh issue view 71 --repo martins-vds/ai-factory-dotnet-adopt --json number,title,body,url,state",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-29T03:41:48.881Z",
+      "detail": "*.tickets.yaml",
+      "tool": "glob"
+    },
+    {
+      "at": "2026-12-29T03:41:48.881Z",
+      "detail": "*.md",
+      "tool": "glob"
+    },
+    {
+      "at": "2026-12-29T03:41:48.884Z",
+      "detail": "rtk git status --short --branch",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-29T03:41:54.370Z",
+      "detail": "/home/vinima/repos/ai-factory-dotnet-adopt/.migration/plan/adopt-book-writes.tickets.yaml",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-29T03:41:54.370Z",
+      "detail": "**/*",
+      "tool": "glob"
+    },
+    {
+      "at": "2026-12-29T03:41:54.370Z",
+      "detail": "**/*.md",
+      "tool": "glob"
+    },
+    {
+      "at": "2026-12-29T03:41:54.370Z",
+      "detail": "rtk gh issue view 71 --repo martins-vds/ai-factory-dotnet-adopt --json comments --jq '.comments[].body'",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-29T03:41:58.553Z",
+      "detail": "/home/vinima/repos/ai-factory-dotnet-adopt/.migration/spec/adopt-book-writes/book.create.yaml",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-29T03:41:58.553Z",
+      "detail": "/home/vinima/repos/ai-factory-dotnet-adopt/.migration/spec/adopt-book-writes/book.update.yaml",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-29T03:41:58.553Z",
+      "detail": "/home/vinima/repos/ai-factory-dotnet-adopt/.migration/spec/adopt-book-writes/book.delete.yaml",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-29T03:41:58.553Z",
+      "detail": "/home/vinima/repos/ai-factory-dotnet-adopt/.migration/plan/adopt-book-writes.md",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-29T03:41:58.553Z",
+      "detail": "rtk gh issue list --repo martins-vds/ai-factory-dotnet-adopt --state all --limit 20 --json number,title,state,url",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-29T03:42:05.453Z",
+      "detail": "rtk gh issue view 47 --repo martins-vds/ai-factory-dotnet-adopt --json title,body,labels,url",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-29T03:42:05.454Z",
+      "detail": "rtk gh issue view 31 --repo martins-vds/ai-factory-dotnet-adopt --json title,body,labels,url",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-29T03:42:05.454Z",
+      "detail": "rtk sed -n '1,220p' .github/agents/afs-characterizer.agent.md",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-29T03:42:19.471Z",
+      "detail": "rtk git switch -c plan/abw-problemdetails-spec-71",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-29T03:42:23.195Z",
+      "tool": "apply_patch"
+    },
+    {
+      "at": "2026-12-29T03:42:27.552Z",
+      "detail": "rtk gh issue create --repo martins-vds/ai-factory-dotnet-adopt --title 'ABW-306: Tighten adopted writes ProblemDetails s\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-29T03:42:33.748Z",
+      "detail": "rtk git --no-pager diff --stat && rtk git --no-pager diff -- .migration/plan/adopt-book-writes.tickets.yaml .migration/p\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-29T03:42:33.748Z",
+      "detail": "rtk python .migration/harness/tools/validate.py .migration",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-29T03:42:33.748Z",
+      "detail": "rtk gh issue view 77 --repo martins-vds/ai-factory-dotnet-adopt --json number,title,body,state,url",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-29T03:42:40.605Z",
+      "tool": "apply_patch"
+    },
+    {
+      "at": "2026-12-29T03:42:42.214Z",
+      "detail": "rtk python .migration/harness/tools/validate.py .migration",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-29T03:42:47.834Z",
+      "detail": "rtk git add .migration/plan/adopt-book-writes.tickets.yaml .migration/plan/adopt-book-writes.md && rtk git diff --cached\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-29T03:42:51.036Z",
+      "detail": "rtk git push -u origin plan/abw-problemdetails-spec-71 && rtk gh pr create --repo martins-vds/ai-factory-dotnet-adopt --\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-29T03:43:06.518Z",
+      "detail": "rtk python .migration/harness/tools/afs-preflight",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-29T03:43:06.518Z",
+      "detail": "rtk gh pr view 78 --repo martins-vds/ai-factory-dotnet-adopt --json number,title,url,state,headRefName",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-29T03:43:06.519Z",
+      "detail": "rtk git status --short --branch",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-29T03:51:45.813Z",
+      "detail": "rtk git status --short --branch && rtk git --no-pager log -3 --oneline && rtk git --no-pager diff origin/main -- .migrat\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-29T03:51:45.813Z",
+      "detail": "rtk bash -lc 'git rev-parse --is-shallow-repository; python .migration/harness/tools/validate.py .migration; rtk --versi\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-29T03:51:45.813Z",
+      "detail": "rtk gh pr view 78 --repo martins-vds/ai-factory-dotnet-adopt --json headRefName,headRefOid,state,statusCheckRollup,url",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-29T03:51:55.105Z",
+      "detail": "rtk git --no-pager log --oneline HEAD..origin/plan/abw-problemdetails-spec-71 && rtk git --no-pager show --stat origin/p\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-29T03:51:59.329Z",
+      "detail": "rtk bash -lc 'git show origin/plan/abw-problemdetails-spec-71:.migration/costs/0373eb2e-5c1c-47e4-b0d6-c3fb9826c600.json\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-29T03:52:02.245Z",
+      "detail": "rtk git merge --ff-only origin/plan/abw-problemdetails-spec-71",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-29T03:52:06.332Z",
+      "detail": "rtk bypass mv .migration/costs/0373eb2e-5c1c-47e4-b0d6-c3fb9826c600.json /home/vinima/.copilot/session-state/0373eb2e-5c\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-29T03:52:11.403Z",
+      "tool": "apply_patch"
+    },
+    {
+      "at": "2026-12-29T03:52:14.081Z",
+      "detail": "rtk git add .migration/plan/adopt-book-writes.md .migration/plan/adopt-book-writes.tickets.yaml && rtk git diff --cached\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-29T03:52:16.171Z",
+      "detail": "rtk git --no-pager diff origin/main -- .migration/plan/adopt-book-writes.md .migration/plan/adopt-book-writes.tickets.ya\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-29T03:52:18.478Z",
+      "tool": "apply_patch"
+    },
+    {
+      "at": "2026-12-29T03:52:20.788Z",
+      "detail": "rtk git add .migration/plan/adopt-book-writes.md && rtk git commit -m 'Restore plan spacing' -m 'Co-authored-by: Copilot\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-29T03:52:27.853Z",
+      "tool": "task"
+    },
+    {
+      "at": "2026-12-29T03:52:30.799Z",
+      "tool": "skill"
+    },
+    {
+      "at": "2026-12-29T03:52:31.928Z",
+      "tool": "skill"
+    },
+    {
+      "at": "2026-12-29T03:52:34.562Z",
+      "tool": "update_todo"
+    },
+    {
+      "at": "2026-12-29T03:52:38.328Z",
+      "detail": "git rev-parse --is-shallow-repository; git status --short; git branch --show-current; printf '\\nTool availability:\\n'; c\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-29T03:52:38.329Z",
+      "detail": "gh issue view 9 --repo martins-vds/ai-factory-dotnet-adopt --json title,body,url; gh issue view 77 --repo martins-vds/ai\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-29T03:52:38.329Z",
+      "detail": "python .migration/harness/tools/afs-services check --role afs-planner; python .migration/harness/tools/check_runtime.py",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-29T03:52:45.335Z",
+      "detail": "python .migration/harness/tools/validate.py .migration",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-29T03:52:45.335Z",
+      "detail": "gh issue view 9 --repo martins-vds/ai-factory-dotnet-adopt --json body --jq .body | python .migration/harness/tools/chec\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-29T03:52:45.336Z",
+      "detail": "rtk ls .migration/evidence/runs; rtk ls .migration/returns; rtk ls .migration/handoffs; rtk ls .migration/plan; rtk git \u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-29T03:52:54.877Z",
+      "detail": "/home/vinima/repos/ai-factory-dotnet-adopt/.migration/returns/9.afs-planner.yaml",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-29T03:52:54.877Z",
+      "detail": "/home/vinima/repos/ai-factory-dotnet-adopt/.migration/evidence/runs/9.md",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-29T03:52:54.878Z",
+      "detail": "python .migration/harness/tools/afs-finish-check --help; python .migration/harness/tools/afs-run --help; python .migrati\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-29T03:52:54.879Z",
+      "detail": "gh pr view 78 --repo martins-vds/ai-factory-dotnet-adopt --json body,baseRefName,headRefName,url; gh issue view 71 --rep\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-29T03:53:00.740Z",
+      "detail": "rtk grep -n 'session_id\\|SESSION\\|finish-check' .migration/harness/tools/afs-finish-check",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-29T03:53:02.448Z",
+      "detail": "/home/vinima/repos/ai-factory-dotnet-adopt/.migration/harness/tools/afs-finish-check",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-29T03:53:05.272Z",
+      "detail": ".migration/harness/tools/afs-run --ticket 9 --name setup-probe -- true",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-29T03:53:08.290Z",
+      "tool": "skill"
+    },
+    {
+      "at": "2026-12-29T03:53:09.400Z",
+      "tool": "skill"
+    },
+    {
+      "at": "2026-12-29T03:53:11.978Z",
+      "tool": "update_todo"
+    },
+    {
+      "at": "2026-12-29T03:53:17.086Z",
+      "detail": "/home/vinima/repos/ai-factory-dotnet-adopt/.migration/plan/adopt-book-writes.tickets.yaml",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-29T03:53:17.086Z",
+      "detail": "/home/vinima/repos/ai-factory-dotnet-adopt/.migration/plan/adopt-book-writes.md",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-29T03:53:17.086Z",
+      "detail": "/home/vinima/repos/ai-factory-dotnet-adopt/.migration/slices/adopt-book-writes.yaml",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-29T03:53:17.087Z",
+      "detail": "gh api 'repos/martins-vds/ai-factory-dotnet-adopt/issues/71/comments?per_page=100' --jq '.[] | {body: .body}' ; gh api '\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-29T03:53:17.087Z",
+      "detail": "rtk git show 4aadcd2 -- .migration/plan/adopt-book-writes.tickets.yaml .migration/plan/adopt-book-writes.md",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-29T03:53:26.479Z",
+      "tool": "apply_patch"
+    },
+    {
+      "at": "2026-12-29T03:53:30.515Z",
+      "detail": "python .migration/harness/tools/validate.py .migration",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-29T03:53:30.515Z",
+      "detail": "rtk git diff -- .migration/plan/adopt-book-writes.md .migration/plan/adopt-book-writes.tickets.yaml; rtk git status --sh\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-29T03:53:30.516Z",
+      "detail": "gh api 'repos/martins-vds/ai-factory-dotnet-adopt/issues/21/comments?per_page=100' --jq '.[] | {body: .body}'; gh api 'r\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-29T03:53:35.648Z",
+      "detail": "rtk grep -n -A 50 '^gates:' .migration/profile.yaml; rtk git show HEAD:.migration/returns/9.afs-planner.yaml",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-29T03:53:38.876Z",
+      "detail": "rtk grep -n -C 4 'scope\\|skip\\|planner\\|tests\\|services' .migration/harness/tools/afs-gates",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-29T03:53:41.378Z",
+      "tool": "update_todo"
+    },
+    {
+      "at": "2026-12-29T03:53:43.227Z",
+      "detail": ".migration/harness/tools/afs-run --ticket 9 --name graph-source -- python .migration/harness/tools/graph_gate.py --side \u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-29T03:53:46.088Z",
+      "detail": "python .migration/harness/tools/afs-gates --ticket 9",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-29T03:54:08.252Z",
+      "tool": "apply_patch"
+    },
+    {
+      "at": "2026-12-29T03:54:11.244Z",
+      "detail": "python .migration/harness/tools/validate.py .migration",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-29T03:54:11.244Z",
+      "detail": "python .migration/harness/tools/afs-preflight --base origin/main",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-29T03:54:56.299Z",
+      "detail": "git add -- .migration/plan/adopt-book-writes.md .migration/plan/adopt-book-writes.tickets.yaml .migration/returns/9.afs-\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-29T03:55:00.544Z",
+      "detail": "COPILOT_SESSION_ID=planner-9-abw306-20261229 python .migration/harness/tools/afs-finish-check --ticket 9 --role afs-plan\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-29T03:55:08.793Z",
+      "detail": "/home/vinima/repos/ai-factory-dotnet-adopt/.migration/evidence/finish-check/planner-9-abw306-20261229.json",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-29T03:55:08.794Z",
+      "detail": "rtk git status --short; rtk git show --stat --oneline HEAD",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-29T03:55:08.794Z",
+      "detail": "python .migration/harness/tools/validate.py .migration",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-29T03:55:14.113Z",
+      "detail": "git config --get core.hooksPath; rtk ls .git/hooks",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-29T03:55:16.940Z",
+      "detail": "rtk git add -- .migration/evidence/finish-check/planner-9-abw306-20261229.json && rtk git commit -m 'Record planner fini\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-29T03:55:20.430Z",
+      "detail": "rtk git status -sb; git --no-pager log --oneline origin/plan/abw-problemdetails-spec-71..HEAD",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-29T03:55:23.946Z",
+      "detail": "rtk git push origin plan/abw-problemdetails-spec-71",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-29T03:55:30.862Z",
+      "detail": "gh pr edit 78 --repo martins-vds/ai-factory-dotnet-adopt --body $'## Summary\\n\\n- Adds ABW-306, an `afs-characterizer` t\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-29T03:55:42.028Z",
+      "detail": "rtk grep -n -C 3 'path:|route:|method:|DELETE|delete|content-type|Content-Type' .migration/spec/adopt-book-writes/book.c\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-29T03:55:42.029Z",
+      "detail": "gh issue view 39 --repo martins-vds/ai-factory-dotnet-adopt --json title,body,url; gh issue view 21 --repo martins-vds/a\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-29T03:55:42.029Z",
+      "detail": "rtk git status -sb; gh pr view 78 --repo martins-vds/ai-factory-dotnet-adopt --json body,headRefOid --jq '{headRefOid, b\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-29T03:55:51.773Z",
+      "detail": "/home/vinima/repos/ai-factory-dotnet-adopt/.migration/spec/adopt-book-writes/book.delete.yaml",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-29T03:55:51.774Z",
+      "detail": "/home/vinima/repos/ai-factory-dotnet-adopt/.migration/spec/adopt-book-writes/book.update.yaml",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-29T03:55:51.775Z",
+      "detail": "/home/vinima/repos/ai-factory-dotnet-adopt/.migration/spec/adopt-book-writes/book.create.yaml",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-29T03:55:56.667Z",
+      "tool": "update_todo"
+    },
+    {
+      "at": "2026-12-29T03:56:03.462Z",
+      "detail": "rtk git --no-pager log -5 --oneline && rtk git --no-pager diff origin/main -- .migration/plan/adopt-book-writes.md .migr\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-29T03:56:03.464Z",
+      "detail": "rtk gh pr view 78 --repo martins-vds/ai-factory-dotnet-adopt --json headRefOid,statusCheckRollup,url,body",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-29T03:56:03.465Z",
+      "detail": "rtk gh issue view 77 --repo martins-vds/ai-factory-dotnet-adopt --json body,labels,assignees,url && rtk gh issue view 21\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-29T03:56:14.061Z",
+      "detail": "rtk gh pr checks 78 --repo martins-vds/ai-factory-dotnet-adopt --watch --interval 20",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-29T03:58:15.992Z",
+      "tool": "read_bash"
+    },
+    {
+      "at": "2026-12-29T04:00:17.481Z",
+      "tool": "read_bash"
+    },
+    {
+      "at": "2026-12-29T04:02:20.346Z",
+      "detail": "rtk gh pr view 78 --repo martins-vds/ai-factory-dotnet-adopt --json headRefOid,statusCheckRollup --jq '.statusCheckRollu\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-29T04:02:24.841Z",
+      "tool": "read_bash"
+    },
+    {
+      "at": "2026-12-29T04:04:26.913Z",
+      "tool": "read_bash"
+    },
+    {
+      "at": "2026-12-29T04:06:11.735Z",
+      "detail": "rtk gh pr view 78 --repo martins-vds/ai-factory-dotnet-adopt --json headRefOid,statusCheckRollup --jq '.headRefOid, (.st\u2026",
+      "tool": "bash"
+    }
+  ],
+  "activity_truncated": 0,
+  "agent": "afs-planner",
+  "branch": "plan/abw-problemdetails-spec-71",
+  "diagnostics": {
+    "data_keys": {
+      "assistant.message": [
+        "apiCallId",
+        "chunkCount",
+        "chunkIndex",
+        "content",
+        "interactionId",
+        "messageId",
+        "model",
+        "originatingMessageId",
+        "outputTokens",
+        "phase",
+        "providerId",
+        "reasoningBlocks",
+        "reasoningOpaque",
+        "reasoningText",
+        "rte",
+        "serverTools",
+        "toolRequests",
+        "turnId"
+      ],
+      "assistant.turn_end": [
+        "parentToolCallId",
+        "turnId"
+      ],
+      "assistant.turn_start": [
+        "agentMode",
+        "interactionId",
+        "parentToolCallId",
+        "turnId"
+      ],
+      "hook.end": [
+        "hookInvocationId",
+        "hookType",
+        "parentToolCallId",
+        "success"
+      ],
+      "hook.start": [
+        "hookInvocationId",
+        "hookType",
+        "input",
+        "parentToolCallId"
+      ],
+      "instruction.update": [
+        "authority",
+        "boundary",
+        "content",
+        "fallback",
+        "lifetime",
+        "name"
+      ],
+      "session.auto_mode_resolved": [
+        "autoTier",
+        "availableModels",
+        "candidateModels",
+        "categoryScores",
+        "chosenModel",
+        "endToEndLatencyMs",
+        "escalation",
+        "fallback",
+        "hasImage",
+        "routingMethod",
+        "selectionReason"
+      ],
+      "session.context_changed": [
+        "branch",
+        "cwd",
+        "gitRoot",
+        "headCommit",
+        "hostType",
+        "repository",
+        "repositoryHost"
+      ],
+      "session.info": [
+        "infoType",
+        "message"
+      ],
+      "session.model_change": [
+        "contextTier",
+        "managedModelControls",
+        "newModel",
+        "previousModel",
+        "providerRouting",
+        "reasoningEffort",
+        "source"
+      ],
+      "session.permission_grants_recorded": [
+        "urlsRevoked"
+      ],
+      "session.resume": [
+        "alreadyInUse",
+        "autoTier",
+        "context",
+        "contextTier",
+        "eventCount",
+        "eventsFileSizeBytes",
+        "managedModelControls",
+        "providerRouting",
+        "remoteSteerable",
+        "responsesReasoningKept",
+        "responsesReasoningSource",
+        "resumeTime",
+        "selectedModel",
+        "sessionLimits",
+        "sessionWasActive"
+      ],
+      "session.shutdown": [
+        "accountingSnapshot",
+        "agentInvocationCounts",
+        "agentMetrics",
+        "codeChanges",
+        "conversationTokens",
+        "currentModel",
+        "currentTokens",
+        "eventsFileSizeBytes",
+        "modelMetrics",
+        "providerModelMetrics",
+        "sessionStartTime",
+        "shutdownType",
+        "systemTokens",
+        "tokenDetails",
+        "toolDefinitionsTokens",
+        "totalApiDurationMs",
+        "totalNanoAiu",
+        "totalPremiumRequests",
+        "usageAccountingWatermarks"
+      ],
+      "session.start": [
+        "alreadyInUse",
+        "autoTier",
+        "context",
+        "contextTier",
+        "copilotVersion",
+        "managedModelControls",
+        "producer",
+        "providerRouting",
+        "remoteSteerable",
+        "selectedModel",
+        "sessionId",
+        "startTime",
+        "version"
+      ],
+      "session.tool_baseline": [
+        "model",
+        "surface",
+        "tools"
+      ],
+      "session.usage_checkpoint": [
+        "modelCacheState",
+        "promptCacheBreakState",
+        "totalNanoAiu",
+        "totalPremiumRequests"
+      ],
+      "session.usage_record": [
+        "apiCallIdFromUsageId",
+        "usage"
+      ],
+      "skill.context_delivered_ref": [
+        "contentId",
+        "interactionId",
+        "prefix",
+        "source",
+        "suffix"
+      ],
+      "skill.invoked": [
+        "allowedTools",
+        "content",
+        "description",
+        "invokedAtTurn",
+        "model",
+        "name",
+        "path",
+        "source",
+        "trigger"
+      ],
+      "skill.invoked_ref": [
+        "allowedTools",
+        "contentId",
+        "contentLength",
+        "description",
+        "invokedAtTurn",
+        "model",
+        "name",
+        "path",
+        "source",
+        "trigger"
+      ],
+      "subagent.completed": [
+        "agentDisplayName",
+        "agentName",
+        "durationMs",
+        "firstDispatchedModel",
+        "interactionId",
+        "model",
+        "modelSelectionSource",
+        "toolCallId",
+        "totalTokens",
+        "totalToolCalls"
+      ],
+      "subagent.configured": [
+        "model",
+        "multiTurn"
+      ],
+      "subagent.selected": [
+        "agentDisplayName",
+        "agentName",
+        "tools"
+      ],
+      "subagent.started": [
+        "agentDescription",
+        "agentDisplayName",
+        "agentName",
+        "agentType",
+        "executionMode",
+        "interactionId",
+        "model",
+        "modelSelectionSource",
+        "resumable",
+        "taskModelSource",
+        "toolCallId"
+      ],
+      "system.message": [
+        "content",
+        "contentBlocks",
+        "interactionId",
+        "metadata",
+        "role"
+      ],
+      "tool.execution_complete": [
+        "causalDependencies",
+        "fileEdits",
+        "interactionId",
+        "model",
+        "ownerNativeSessionId",
+        "result",
+        "rte",
+        "sandboxEnforcement",
+        "shellExecution",
+        "success",
+        "toolCallId",
+        "toolTelemetry",
+        "turnId"
+      ],
+      "tool.execution_start": [
+        "arguments",
+        "model",
+        "ownerNativeSessionId",
+        "shellToolInfo",
+        "toolCallId",
+        "toolName",
+        "toolTitle",
+        "turnId"
+      ],
+      "user.message": [
+        "causalDependencies",
+        "content",
+        "delivery",
+        "hasSubmittedTask",
+        "interactionId",
+        "messageId",
+        "parentAgentTaskId",
+        "responsesReasoning",
+        "source",
+        "supportedNativeDocumentMimeTypes",
+        "transformedContent",
+        "turnId"
+      ]
+    },
+    "event_types": {
+      "assistant.message": 81,
+      "assistant.turn_end": 71,
+      "assistant.turn_start": 71,
+      "hook.end": 71,
+      "hook.start": 72,
+      "instruction.update": 3,
+      "session.auto_mode_resolved": 2,
+      "session.context_changed": 1,
+      "session.info": 1,
+      "session.model_change": 1,
+      "session.permission_grants_recorded": 2,
+      "session.resume": 1,
+      "session.shutdown": 1,
+      "session.start": 1,
+      "session.tool_baseline": 2,
+      "session.usage_checkpoint": 1,
+      "session.usage_record": 71,
+      "skill.context_delivered_ref": 7,
+      "skill.invoked": 4,
+      "skill.invoked_ref": 3,
+      "subagent.completed": 1,
+      "subagent.configured": 1,
+      "subagent.selected": 1,
+      "subagent.started": 1,
+      "system.message": 3,
+      "tool.execution_complete": 109,
+      "tool.execution_start": 109,
+      "user.message": 3
+    },
+    "events": 695,
+    "usage_fields": [
+      "accountingSnapshot",
+      "agentInvocationCounts",
+      "agentMetrics",
+      "apiCallIdFromUsageId",
+      "codeChanges",
+      "conversationTokens",
+      "currentModel",
+      "currentTokens",
+      "eventsFileSizeBytes",
+      "modelMetrics",
+      "providerModelMetrics",
+      "sessionStartTime",
+      "shutdownType",
+      "systemTokens",
+      "tokenDetails",
+      "toolDefinitionsTokens",
+      "totalApiDurationMs",
+      "totalNanoAiu",
+      "totalPremiumRequests",
+      "usage",
+      "usageAccountingWatermarks"
+    ]
+  },
+  "ended_at": "2026-12-29T04:06:14.795Z",
+  "event": "sessionEnd",
+  "harness_tools": [
+    {
+      "count": 2,
+      "exit": 0,
+      "tool": "afs-finish-check"
+    },
+    {
+      "count": 2,
+      "exit": 0,
+      "tool": "afs-gates"
+    },
+    {
+      "count": 3,
+      "exit": 0,
+      "tool": "afs-preflight"
+    },
+    {
+      "count": 6,
+      "exit": 0,
+      "tool": "afs-run"
+    },
+    {
+      "count": 4,
+      "exit": 0,
+      "tool": "afs-services"
+    },
+    {
+      "count": 1,
+      "exit": 1,
+      "tool": "afs-services"
+    },
+    {
+      "count": 4,
+      "exit": 0,
+      "tool": "afs-spec"
+    },
+    {
+      "count": 1,
+      "exit": 0,
+      "tool": "afs-test-health"
+    },
+    {
+      "count": 2,
+      "exit": 0,
+      "tool": "check_entry_points.py"
+    },
+    {
+      "count": 2,
+      "exit": 0,
+      "tool": "check_graph_fresh.py"
+    },
+    {
+      "count": 1,
+      "exit": 0,
+      "tool": "check_inputs.py"
+    },
+    {
+      "count": 2,
+      "exit": 0,
+      "tool": "check_installed.py"
+    },
+    {
+      "count": 9,
+      "exit": 0,
+      "tool": "check_plan.py"
+    },
+    {
+      "count": 1,
+      "exit": 1,
+      "tool": "check_plan.py"
+    },
+    {
+      "count": 6,
+      "exit": 0,
+      "tool": "check_pr_hygiene.py"
+    },
+    {
+      "count": 2,
+      "exit": 0,
+      "tool": "check_recordings.py"
+    },
+    {
+      "count": 2,
+      "exit": 0,
+      "tool": "check_return_contract.py"
+    },
+    {
+      "count": 5,
+      "exit": 0,
+      "tool": "check_runtime.py"
+    },
+    {
+      "count": 2,
+      "exit": 0,
+      "tool": "check_verified_merge.py"
+    },
+    {
+      "count": 4,
+      "exit": 0,
+      "tool": "graph_gate.py"
+    },
+    {
+      "count": 2,
+      "exit": 0,
+      "tool": "preserve_graph.py"
+    },
+    {
+      "count": 9,
+      "exit": 0,
+      "tool": "validate.py"
+    },
+    {
+      "count": 1,
+      "exit": 1,
+      "tool": "validate.py"
+    },
+    {
+      "count": 1,
+      "exit": 0,
+      "tool": "afs-cost-hook"
+    }
+  ],
+  "log": "session-state/0373eb2e-5c1c-47e4-b0d6-c3fb9826c600/events.jsonl",
+  "models": {
+    "mai-code-2-flash": {
+      "cache_read": 605184,
+      "cache_write": 0,
+      "input": 664334,
+      "output": 5230,
+      "reasoning": 2246,
+      "requests": 17
+    }
+  },
+  "prompt_head": null,
+  "recorded_at": "2026-12-29T04:06:14+00:00",
+  "schema": "afs-cost/1",
+  "session_id": "0373eb2e-5c1c-47e4-b0d6-c3fb9826c600",
+  "shutdown_wait_s": 0.0,
+  "skills_invoked": [
+    {
+      "count": 1,
+      "skill": "afs-evidence"
+    },
+    {
+      "count": 1,
+      "skill": "afs-migration-contract"
+    },
+    {
+      "count": 1,
+      "skill": "afs-setup-check"
+    },
+    {
+      "count": 1,
+      "skill": "afs-to-tickets"
+    }
+  ],
+  "started_at": "2026-12-29T03:41:19.865Z",
+  "surface": "local",
+  "tool_counts": {
+    "apply_patch": 6,
+    "bash": 68,
+    "glob": 4,
+    "read_bash": 4,
+    "skill": 7,
+    "task": 1,
+    "update_todo": 4,
+    "view": 15
+  },
+  "totalApiDurationMs": 64755,
+  "totalPremiumRequests": 1,
+  "usage_checkpoint": {
+    "credits": 0.5104,
+    "nano_aiu": 510364400,
+    "premium_requests": 1,
+    "source": "session.usage_checkpoint (undocumented)",
+    "verified": false
+  },
+  "usage_records": {
+    "credits": 21.2606,
+    "nano_aiu": 21260551900,
+    "records": 71,
+    "source": "session.usage_record (undocumented)",
+    "status": [
+      "complete"
+    ],
+    "verified": false
+  },
+  "usage_source": "session.shutdown.modelMetrics"
+}

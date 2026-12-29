@@ -22,6 +22,10 @@ planned here.
    independently review the evidence and spec; strengthen scoped tests if needed.
 4. **ABW-304 — Accept adopted writes** (blocked by ABW-303): run slice acceptance including graph
    ownership, full mutation, independent capability coverage and human sign-off.
+5. **ABW-306 — Tighten adopted writes ProblemDetails spec** (blocked by ABW-301): add cases for
+   wrongly typed `title`, `author`, `isbn` and `isActive` on create and update, the
+   `Book validation failed.` ProblemDetails title, and `application/problem+json` on each Create
+   and EditDelete refusal route. Assert the responses ruled by #21 and #39; see #71 and issue #77.
 
 ## Boundaries and decisions
 
