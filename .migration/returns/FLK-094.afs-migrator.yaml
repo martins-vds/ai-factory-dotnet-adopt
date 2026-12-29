@@ -1,0 +1,16 @@
+role: afs-migrator
+ticket: FLK-094
+issue: martins-vds/ai-factory-dotnet-adopt#106
+pr: martins-vds/ai-factory-dotnet-adopt#107
+gates:
+  build: 0
+  behavior: null
+  idiom: null
+  crap: null
+  mutation_changed: "n/a: not run, handed off"
+  regression: null
+evidence_logs: [.migration/evidence/runs/FLK-094.md]
+ledger_updated: []
+quirk_tickets: []
+new_tickets: []
+handoff: .migration/handoffs/FLK-094.md
