@@ -1,0 +1,11 @@
+role: afs-auditor
+ticket: AFA-401
+issue: martins-vds/ai-factory-dotnet-adopt#83
+pr: martins-vds/ai-factory-dotnet-adopt#97
+scope: final
+report: .migration/evidence/final/report.md
+capabilities_checked: 5
+gaps: []
+graph_inconsistencies: []
+verdict: complete
+acceptance_run: .migration/evidence/acceptance-runs/52585156152-1.json
