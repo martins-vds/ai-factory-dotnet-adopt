@@ -26,6 +26,59 @@ planned here.
    wrongly typed `title`, `author`, `isbn` and `isActive` on create and update, the
    `Book validation failed.` ProblemDetails title, and `application/problem+json` on each Create
    and EditDelete refusal route. Assert the responses ruled by #21 and #39; see #71 and issue #77.
+6. **AFA-401 — Final bidirectional API migration audit** (blocked by ABR-304, ABW-304 and
+   ABW-306): the whole-migration final audit below, not another writes-slice gate-7 audit. It is
+   recorded here to reuse the existing ticket plan, not to expand this slice's capabilities.
+
+## Draft ticket: AFA-401 — Final bidirectional API migration audit
+
+**Role:** `afs-auditor`, ticket `AFA-401`
+
+### Parent
+
+martins-vds/ai-factory-dotnet-adopt#9
+
+### What to build
+
+Independently verify the whole API-only migration in both directions and write the final A–G
+report. This is final verification, not the ABR-304 or ABW-304 slice gate-7 audit.
+
+### Acceptance criteria
+
+- [ ] Confirm the source graph is fresh for the pinned source SHA; check the source graph gate.
+  Audit a fresh gated target graph for the exact audited commit, following the Auditor procedure.
+- [ ] Sweep top-down from every source screen, route and workflow and bottom-up from every non-UI
+  capability. Re-prove the five Book API capabilities against code, graphs and verified evidence;
+  investigate suspected graph gaps in code. Account for approved divergences and exclusions,
+  rather than silently treating UI delivery as complete.
+- [ ] Apply the API-only destination in #67 and #68: legacy UI delivery, deployment and live
+  function-key enforcement, and production data/cutover are excluded. Do not expand the destination.
+- [ ] Use the durable Actions acceptance procedure to verify service-backed evidence for the
+  audited execution inputs, including the final ABW-306 spec. A prior slice acceptance alone is
+  not evidence for changed inputs. If a matching complete run is unavailable, hand off; do not
+  substitute mocks, partial results or a green workflow conclusion for verified artifacts.
+  Run only services-free checks locally; the Auditor runs no tests in its own session.
+- [ ] Account for the operator's #71 spec-mutation follow-up and its result; report missing or
+  unresolved evidence honestly. Do not run service-backed mutation in the Auditor session.
+- [ ] Classify and file each actual gap with its fix's `AFS-SCOPE` paths and dependencies. Write
+  `.migration/evidence/final/report.md` with exactly sections A–G from final-verification.md,
+  citing inspected or verified evidence and the audited commit.
+- [ ] Commit the final Auditor return with `scope: final`, report, checked count, gaps, graph
+  inconsistencies and an evidence-supported verdict. Do not edit code, tests, specs or ledger.
+
+### Blocked by
+
+- ABR-304 — read slice acceptance.
+- ABW-304 — write slice acceptance.
+- ABW-306 — #77 must finish and its spec changes must be merged; #80 is only a blocked handoff.
+
+The orchestrator must arrange any matching fresh service-backed acceptance evidence and the #71
+spec-mutation report after ABW-306; these are prerequisites to a supported final verdict, not
+local Auditor tests. Missing evidence is a blocker, not an assumed pass.
+
+### Scope
+
+AFS-SCOPE: .migration/evidence/final/report.md
 
 ## Boundaries and decisions
 
