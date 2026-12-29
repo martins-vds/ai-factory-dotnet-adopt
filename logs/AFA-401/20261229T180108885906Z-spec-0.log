@@ -1,0 +1,81 @@
+afs-spec http: start: p=$(git ls-files '*.csproj' | xargs grep -l -E 'Azure\.Functions\.Sdk|Microsoft\.Azure\.Functions\.Worker' | grep -v -i test | head -1); [ -n "$p" ] || { echo 'no Azure Functions project in the repository' >&2; exit 1; }; cd "$(dirname "$p")" && exec func start --port 7071
+afs-spec http: ready: GET / -> 200
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+afs-spec http: reset (default): dotnet run --project tests/BookCatalog.SpecReset -- default
+AFS-TOOL afs-spec exit=0
+afs-spec: 58 exchange(s) written to /home/runner/work/ai-factory-dotnet-adopt/ai-factory-dotnet-adopt/.migration/runs/acceptance-52579946345-1/exchanges/spec-0.json
+PASS .migration/spec/adopt-book-reads/book.list-active.yaml#1: Active books appear in title order and inactive books are omitted
+PASS .migration/spec/adopt-book-reads/book.list-active.yaml#2: Collation orders case variants by id and accents as SQL Server defines
+PASS .migration/spec/adopt-book-reads/book.read.yaml#1: An active book can be read by id
+PASS .migration/spec/adopt-book-reads/book.read.yaml#2: An inactive book can be read by id
+PASS .migration/spec/adopt-book-reads/book.read.yaml#3: A missing id returns not found with no response body
+PASS .migration/spec/adopt-book-writes/book.create.yaml#1: A short arbitrary ISBN is accepted and the API returns the created book
+PASS .migration/spec/adopt-book-writes/book.create.yaml#2: Omitted optional fields become null values and an inactive book
+PASS .migration/spec/adopt-book-writes/book.create.yaml#3: Null optional JSON fields remain null
+PASS .migration/spec/adopt-book-writes/book.create.yaml#4: An empty ISBN is accepted as an empty string
+PASS .migration/spec/adopt-book-writes/book.create.yaml#5: An empty published year returns a field validation problem
+PASS .migration/spec/adopt-book-writes/book.create.yaml#6: Empty required fields return validation problem details
+PASS .migration/spec/adopt-book-writes/book.create.yaml#7: Fields at their maximum lengths and the upper year boundary are accepted
+PASS .migration/spec/adopt-book-writes/book.create.yaml#8: A year at the lower boundary is accepted
+PASS .migration/spec/adopt-book-writes/book.create.yaml#9: Values beyond the title author ISBN and lower year limits return field errors
+PASS .migration/spec/adopt-book-writes/book.create.yaml#10: A year above the upper limit returns a field error
+PASS .migration/spec/adopt-book-writes/book.create.yaml#11: A nonnumeric year returns the recorded field validation message
+PASS .migration/spec/adopt-book-writes/book.create.yaml#12: A wrongly typed title returns a field validation problem
+PASS .migration/spec/adopt-book-writes/book.create.yaml#13: A wrongly typed author returns a field validation problem
+PASS .migration/spec/adopt-book-writes/book.create.yaml#14: A wrongly typed ISBN returns a field validation problem
+PASS .migration/spec/adopt-book-writes/book.create.yaml#15: A wrongly typed active flag returns a field validation problem
+PASS .migration/spec/adopt-book-writes/book.create.yaml#16: Malformed JSON receives a bad-request problem
+PASS .migration/spec/adopt-book-writes/book.delete.yaml#1: Deleting an existing book succeeds with no response body
+PASS .migration/spec/adopt-book-writes/book.delete.yaml#2: A missing book returns not found with no response body
+PASS .migration/spec/adopt-book-writes/book.delete.yaml#3: Deleting a book makes it unavailable afterward
+PASS .migration/spec/adopt-book-writes/book.update.yaml#1: An update changes editable fields and preserves the generated identity and creation time
+PASS .migration/spec/adopt-book-writes/book.update.yaml#2: Omitted optional fields clear the existing values
+PASS .migration/spec/adopt-book-writes/book.update.yaml#3: Null optional fields clear the existing values
+PASS .migration/spec/adopt-book-writes/book.update.yaml#4: An empty ISBN is accepted as an empty string
+PASS .migration/spec/adopt-book-writes/book.update.yaml#5: An empty published year returns a field validation problem
+PASS .migration/spec/adopt-book-writes/book.update.yaml#6: A missing id returns not found for a valid update
+PASS .migration/spec/adopt-book-writes/book.update.yaml#7: Invalid editable fields return the legacy validation messages as problem details
+PASS .migration/spec/adopt-book-writes/book.update.yaml#8: Invalid fields are rejected before the missing id is looked up
+PASS .migration/spec/adopt-book-writes/book.update.yaml#9: A wrongly typed title returns a field validation problem
+PASS .migration/spec/adopt-book-writes/book.update.yaml#10: A wrongly typed author returns a field validation problem
+PASS .migration/spec/adopt-book-writes/book.update.yaml#11: A wrongly typed ISBN returns a field validation problem
+PASS .migration/spec/adopt-book-writes/book.update.yaml#12: A wrongly typed active flag returns a field validation problem
+PASS .migration/spec/adopt-book-writes/book.update.yaml#13: The recorded edited book can be read with its updated values and original creation time
+PASS .migration/spec/adopt-book-writes/book.update.yaml#14: Malformed update JSON receives a bad-request problem
+AFS-RESULT gate=spec cases=38 failed=0 pending=0
