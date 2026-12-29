@@ -1,0 +1,13 @@
+[
+  {
+    "at": "2026-12-29T05:26:20Z",
+    "ticket": "ABW-306",
+    "role": "afs-characterizer",
+    "decision": "pass",
+    "why": "clean (by hand)",
+    "owned": {
+      ".migration/handoffs/ABW-306.md": "826fda0663c08bc26d37c7905f44a3c5896bc0a7",
+      ".migration/returns/ABW-306.afs-characterizer.yaml": "28a6049e093f9758994e4c1d603131c98307aaae"
+    }
+  }
+]
