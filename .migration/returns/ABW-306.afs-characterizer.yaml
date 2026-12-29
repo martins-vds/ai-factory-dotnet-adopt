@@ -1,9 +1,9 @@
 role: afs-characterizer
 ticket: ABW-306
-issue: martins-vds/ai-factory-dotnet-adopt#77
-pr: martins-vds/ai-factory-dotnet-adopt#80
+issue: martins-vds/ai-factory-dotnet-adopt#84
+pr: martins-vds/ai-factory-dotnet-adopt#85
 tier_used: null
-tier_a_skipped: "Setup input check reported three ticket-cited paths missing; characterization was not started."
+tier_a_skipped: "The requested validation title differs from the observed target response; the ticket does not permit the target fix or ledger rule changes."
 suite: null
 predicted_vs_observed: null
 ledger_updated: []
