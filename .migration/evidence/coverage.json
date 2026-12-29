@@ -49,6 +49,7 @@
    "pass": "agent session: a18773ea-d032-402f-8322-32ce9261b4e6"
   },
   "tool:afs-services": {
+   "fail": "agent session: 0373eb2e-5c1c-47e4-b0d6-c3fb9826c600",
    "pass": "journal: services (.migration/evidence/runs)"
   },
   "tool:afs-session-setup": {
@@ -67,6 +68,10 @@
   "tool:afs-understand": {
    "pass": "journal: graph-target-working-tree (.migration/evidence/runs)"
   },
+  "tool:afs-worker": {
+   "fail": "https://github.com/martins-vds/ai-factory-dotnet-adopt/actions/runs/52447191214",
+   "pass": "https://github.com/martins-vds/ai-factory-dotnet-adopt/actions/runs/52588385760"
+  },
   "tool:afs-worktree": {
    "pass": "agent session: a18773ea-d032-402f-8322-32ce9261b4e6"
   },
@@ -83,12 +88,14 @@
    "pass": "journal: graph-freshness (.migration/evidence/runs)"
   },
   "tool:check_inputs.py": {
+   "fail": "agent session: 9c516182-1ee7-4d87-aa22-286158951c1a",
    "pass": "agent session: a18773ea-d032-402f-8322-32ce9261b4e6"
   },
   "tool:check_installed.py": {
    "pass": "journal: harness-integrity (.migration/evidence/runs)"
   },
   "tool:check_plan.py": {
+   "fail": "agent session: 0373eb2e-5c1c-47e4-b0d6-c3fb9826c600",
    "pass": "agent session: a18773ea-d032-402f-8322-32ce9261b4e6"
   },
   "tool:check_pr_hygiene.py": {
@@ -174,6 +181,10 @@
   "workflow:afs-map-fog.yml": {
    "failure": "https://github.com/martins-vds/ai-factory-dotnet-adopt/actions/runs/52249054233",
    "success": "https://github.com/martins-vds/ai-factory-dotnet-adopt/actions/runs/52306139598"
+  },
+  "workflow:afs-self-hosted.yml": {
+   "failure": "https://github.com/martins-vds/ai-factory-dotnet-adopt/actions/runs/52447191214",
+   "success": "https://github.com/martins-vds/ai-factory-dotnet-adopt/actions/runs/52588385760"
   },
   "workflow:afs-signoff.yml": {
    "failure": "https://github.com/martins-vds/ai-factory-dotnet-adopt/actions/runs/52250368175",
