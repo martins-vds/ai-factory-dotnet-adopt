@@ -20,5 +20,18 @@
       ".migration/handoffs/ABW-306.md": "6918a3a58ab7574addff640afe9f5dd678d446a0",
       ".migration/returns/ABW-306.afs-characterizer.yaml": "e932f11aadb6c6268078c594cd2afe0644bb9c19"
     }
+  },
+  {
+    "at": "2026-12-29T14:52:10Z",
+    "ticket": "ABW-306",
+    "role": "afs-characterizer",
+    "decision": "pass",
+    "why": "clean (by hand)",
+    "owned": {
+      ".migration/handoffs/ABW-306.md": "6f2a96276ea8a842414a1e150939a2a96e85d488",
+      ".migration/returns/ABW-306.afs-characterizer.yaml": "5cd61de6542c667e36033d2c979b7027c9e05b67",
+      ".migration/spec/adopt-book-writes/book.create.yaml": "e58b9f682f6870e85cf3af563cd4c461ed657b0a",
+      ".migration/spec/adopt-book-writes/book.update.yaml": "ff5bc3956e642eb2b67729557f2ad07d5a69c8f9"
+    }
   }
 ]
