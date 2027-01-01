@@ -1,0 +1,384 @@
+{
+  "activity": [
+    {
+      "at": "2026-12-28T23:02:39.571Z",
+      "tool": "skill"
+    },
+    {
+      "at": "2026-12-28T23:02:42.142Z",
+      "tool": "skill"
+    },
+    {
+      "at": "2026-12-28T23:02:45.186Z",
+      "tool": "skill"
+    },
+    {
+      "at": "2026-12-28T23:02:45.186Z",
+      "tool": "skill"
+    },
+    {
+      "at": "2026-12-28T23:02:49.667Z",
+      "detail": "/home/vinima/repos/ai-factory-dotnet-adopt/.github/agents/afs-program-orchestrator.agent.md",
+      "tool": "view"
+    },
+    {
+      "at": "2026-12-28T23:02:52.455Z",
+      "detail": "rtk bash -lc 'shallow=$(git rev-parse --is-shallow-repository) || { echo \"ERROR: cannot inspect target Git history\"; exi\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-28T23:03:00.239Z",
+      "detail": "rtk gh issue list --repo martins-vds/ai-factory-dotnet-adopt --state open --label wayfinder:map --json number,title,url,\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-28T23:03:00.239Z",
+      "detail": "rtk gh issue list --repo martins-vds/ai-factory-dotnet-adopt --state open --label wayfinder:task --json number,title,url\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-28T23:03:00.240Z",
+      "detail": "rtk gh issue list --repo martins-vds/ai-factory-dotnet-adopt --state open --label wayfinder:grilling --json number,title\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-28T23:03:09.082Z",
+      "detail": "rtk gh issue view 67 --repo martins-vds/ai-factory-dotnet-adopt --json number,title,body,state,url,comments",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-28T23:03:09.082Z",
+      "detail": "rtk gh issue view 68 --repo martins-vds/ai-factory-dotnet-adopt --json number,title,body,state,url,labels,assignees,comm\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-28T23:03:09.083Z",
+      "detail": "rtk gh issue view 70 --repo martins-vds/ai-factory-dotnet-adopt --json number,title,body,state,url,labels,assignees,comm\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-28T23:03:09.084Z",
+      "detail": "rtk gh issue list --repo martins-vds/ai-factory-dotnet-adopt --state all --label wayfinder:grilling --json number,title,\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-28T23:03:09.084Z",
+      "detail": "rtk gh issue list --repo martins-vds/ai-factory-dotnet-adopt --state all --label wayfinder:task --json number,title,stat\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-28T23:03:29.105Z",
+      "detail": "rtk gh issue comment 68 --repo martins-vds/ai-factory-dotnet-adopt --body 'Resolution: API only. The remaining migration\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-28T23:03:29.105Z",
+      "detail": "rtk gh issue comment 70 --repo martins-vds/ai-factory-dotnet-adopt --body 'Resolution: not planned. The scope decision i\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-28T23:03:45.665Z",
+      "detail": "rtk gh issue edit 67 --repo martins-vds/ai-factory-dotnet-adopt --body-file - <<'EOF' ## Destination Modernize the pinne\u2026",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-28T23:03:50.613Z",
+      "detail": "rtk gh issue view 68 --repo martins-vds/ai-factory-dotnet-adopt --json number,title,state,comments",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-28T23:03:50.613Z",
+      "detail": "rtk gh issue view 70 --repo martins-vds/ai-factory-dotnet-adopt --json number,title,state,comments",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-28T23:03:50.613Z",
+      "detail": "rtk gh issue view 67 --repo martins-vds/ai-factory-dotnet-adopt --json number,title,state,body",
+      "tool": "bash"
+    },
+    {
+      "at": "2026-12-28T23:03:50.614Z",
+      "detail": "rtk gh issue list --repo martins-vds/ai-factory-dotnet-adopt --state open --label 'wayfinder:map,wayfinder:task,wayfinde\u2026",
+      "tool": "bash"
+    }
+  ],
+  "activity_truncated": 0,
+  "agent": null,
+  "branch": "main",
+  "diagnostics": {
+    "data_keys": {
+      "assistant.message": [
+        "apiCallId",
+        "chunkCount",
+        "chunkIndex",
+        "content",
+        "interactionId",
+        "messageId",
+        "model",
+        "originatingMessageId",
+        "outputTokens",
+        "phase",
+        "providerId",
+        "reasoningBlocks",
+        "reasoningOpaque",
+        "reasoningText",
+        "rte",
+        "serverTools",
+        "toolRequests",
+        "turnId"
+      ],
+      "assistant.turn_end": [
+        "turnId"
+      ],
+      "assistant.turn_start": [
+        "agentMode",
+        "interactionId",
+        "turnId"
+      ],
+      "hook.end": [
+        "hookInvocationId",
+        "hookType",
+        "success"
+      ],
+      "hook.start": [
+        "hookInvocationId",
+        "hookType",
+        "input"
+      ],
+      "instruction.update": [
+        "authority",
+        "boundary",
+        "content",
+        "fallback",
+        "lifetime",
+        "name"
+      ],
+      "session.auto_mode_resolved": [
+        "autoTier",
+        "availableModels",
+        "candidateModels",
+        "categoryScores",
+        "chosenModel",
+        "endToEndLatencyMs",
+        "escalation",
+        "fallback",
+        "hasImage",
+        "routingMethod",
+        "selectionReason"
+      ],
+      "session.context_changed": [
+        "branch",
+        "cwd",
+        "gitRoot",
+        "headCommit",
+        "hostType",
+        "repository",
+        "repositoryHost"
+      ],
+      "session.info": [
+        "infoType",
+        "message"
+      ],
+      "session.model_change": [
+        "contextTier",
+        "managedModelControls",
+        "newModel",
+        "previousModel",
+        "providerRouting",
+        "reasoningEffort",
+        "source"
+      ],
+      "session.permission_grants_recorded": [
+        "urlsRevoked"
+      ],
+      "session.start": [
+        "alreadyInUse",
+        "autoTier",
+        "context",
+        "contextTier",
+        "copilotVersion",
+        "managedModelControls",
+        "producer",
+        "providerRouting",
+        "remoteSteerable",
+        "selectedModel",
+        "sessionId",
+        "startTime",
+        "version"
+      ],
+      "session.tool_baseline": [
+        "model",
+        "surface",
+        "tools"
+      ],
+      "session.usage_record": [
+        "apiCallIdFromUsageId",
+        "usage"
+      ],
+      "skill.context_delivered_ref": [
+        "contentId",
+        "interactionId",
+        "prefix",
+        "source",
+        "suffix"
+      ],
+      "skill.invoked": [
+        "allowedTools",
+        "content",
+        "description",
+        "invokedAtTurn",
+        "model",
+        "name",
+        "path",
+        "source",
+        "trigger"
+      ],
+      "system.message": [
+        "content",
+        "interactionId",
+        "metadata",
+        "role"
+      ],
+      "tool.execution_complete": [
+        "interactionId",
+        "model",
+        "result",
+        "rte",
+        "sandboxEnforcement",
+        "shellExecution",
+        "success",
+        "toolCallId",
+        "toolTelemetry",
+        "turnId"
+      ],
+      "tool.execution_start": [
+        "arguments",
+        "model",
+        "shellToolInfo",
+        "toolCallId",
+        "toolName",
+        "toolTitle",
+        "turnId"
+      ],
+      "user.message": [
+        "content",
+        "delivery",
+        "hasSubmittedTask",
+        "interactionId",
+        "messageId",
+        "parentAgentTaskId",
+        "supportedNativeDocumentMimeTypes",
+        "transformedContent",
+        "turnId"
+      ]
+    },
+    "event_types": {
+      "assistant.message": 13,
+      "assistant.turn_end": 11,
+      "assistant.turn_start": 11,
+      "hook.end": 11,
+      "hook.start": 12,
+      "instruction.update": 1,
+      "session.auto_mode_resolved": 1,
+      "session.context_changed": 1,
+      "session.info": 1,
+      "session.model_change": 1,
+      "session.permission_grants_recorded": 1,
+      "session.start": 1,
+      "session.tool_baseline": 1,
+      "session.usage_record": 11,
+      "skill.context_delivered_ref": 4,
+      "skill.invoked": 4,
+      "system.message": 1,
+      "tool.execution_complete": 21,
+      "tool.execution_start": 21,
+      "user.message": 1
+    },
+    "events": 129,
+    "usage_fields": [
+      "apiCallIdFromUsageId",
+      "usage"
+    ]
+  },
+  "ended_at": "2026-12-28T23:04:16.676Z",
+  "event": "sessionEnd",
+  "harness_tools": [
+    {
+      "count": 1,
+      "exit": 0,
+      "tool": "afs-services"
+    },
+    {
+      "count": 1,
+      "exit": 0,
+      "tool": "check_plan.py"
+    },
+    {
+      "count": 1,
+      "exit": 0,
+      "tool": "check_runtime.py"
+    },
+    {
+      "count": 1,
+      "exit": 0,
+      "tool": "validate.py"
+    },
+    {
+      "count": 1,
+      "exit": 0,
+      "tool": "afs-cost-hook"
+    }
+  ],
+  "log": "session-state/f6aef15f-7646-417f-8e64-87d62fa8939a/events.jsonl",
+  "models": {
+    "mai-code-2-flash": {
+      "cache_read": 330240,
+      "cache_write": 0,
+      "input": 374956,
+      "output": 4900,
+      "reasoning": 1989,
+      "requests": 11
+    }
+  },
+  "prompt_head": null,
+  "recorded_at": "2026-12-28T23:04:16+00:00",
+  "schema": "afs-cost/1",
+  "session_id": "f6aef15f-7646-417f-8e64-87d62fa8939a",
+  "shutdown_wait_s": null,
+  "skills_invoked": [
+    {
+      "count": 1,
+      "skill": "afs-handoff"
+    },
+    {
+      "count": 1,
+      "skill": "afs-migration-contract"
+    },
+    {
+      "count": 1,
+      "skill": "afs-setup-check"
+    },
+    {
+      "count": 1,
+      "skill": "afs-wayfinder"
+    }
+  ],
+  "started_at": "2026-12-28T23:02:32.572Z",
+  "surface": "local",
+  "tool_counts": {
+    "bash": 16,
+    "skill": 4,
+    "view": 1
+  },
+  "usage_records": {
+    "credits": 0.3578,
+    "nano_aiu": 357840000,
+    "records": 11,
+    "source": "session.usage_record (undocumented)",
+    "status": [
+      "complete"
+    ],
+    "verified": false
+  },
+  "usage_source": "session.usage_record"
+}
